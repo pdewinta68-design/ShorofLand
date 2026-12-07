@@ -1,0 +1,43 @@
+:root{--forest:#1f6b4f;--sea:#26a6b8;--sand:#f4e3b5;--ink:#23352d;--coral:#e8643c;--gold:#f2b630;--paper:#fffaf0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(#d9f3f0,var(--paper) 360px);line-height:1.6}
+[lang=ar],.ar{font-family:Amiri,serif}
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:8px 18px;background:var(--forest);color:#fff}
+.top a{color:#fff;text-decoration:none}.brand{font:800 1.2rem "Baloo 2"}.brand small{display:block;font-size:.9rem;color:var(--gold);font-weight:400}
+nav{display:flex;gap:12px;flex-wrap:wrap;font-weight:700;font-size:.92rem}nav a{padding:2px 6px;border-radius:8px}nav a.on,nav a:hover{background:#ffffff26}
+.hud{background:#0003;padding:2px 12px;border-radius:20px}
+main{max-width:1020px;margin:auto;padding:0 16px}.page{display:none;padding:32px 0 48px}.page.on{display:block}
+h1{font:800 clamp(2.6rem,8vw,4.6rem) "Baloo 2";color:var(--forest);margin:0;line-height:1.1}h2{font-family:"Baloo 2";color:var(--forest)}
+.lead{font-size:1.3rem}.hint{color:#5a6b63}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;min-height:68vh}
+.btn,.tabs button,.mini{border:0;font:800 1rem Nunito;cursor:pointer;border-radius:12px;padding:10px 18px;background:var(--forest);color:#fff;text-decoration:none;display:inline-block}
+.btn:hover{background:#154f3a}.btn.ghost{background:#fff;color:var(--forest);border:2px solid var(--forest)}
+.mini{padding:2px 10px;background:var(--gold);color:var(--ink)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.name-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+input{font:700 1.1rem Nunito;padding:8px 12px;border:2px solid var(--forest);border-radius:10px}
+.card{background:#fff;border:2px solid #e3ecdf;border-radius:16px;padding:16px;margin:16px 0}
+.bar{height:14px;background:#e3ecdf;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral);width:0;transition:width .5s}
+.guide{position:relative;display:grid;justify-items:center;gap:10px;background:radial-gradient(circle at 50% 70%,var(--sand),#cfeee0);border-radius:28px;padding:20px;min-height:360px;align-content:end}
+.guide svg{width:190px;animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.bubble{background:#fff;border:3px solid var(--forest);border-radius:18px;padding:10px 16px;text-align:center}.bubble span{display:block;font-size:1.6rem}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.tabs button{background:#fff;color:var(--forest);border:2px solid var(--forest)}.tabs button.on{background:var(--forest);color:#fff}.tabs button:disabled{opacity:.45;cursor:not-allowed}
+#mapBox{position:relative;border-radius:22px;overflow:hidden;border:4px solid var(--forest);background:#7fd3dc}
+#mapBox svg.sea{display:block;width:100%;height:auto}
+.node{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;border:4px solid #fff;background:var(--gold);font:800 1.2rem "Baloo 2";color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #0003}
+.node.lock{background:#aab;cursor:not-allowed}.node.done{background:#3cb371;color:#fff}
+.node span{position:absolute;top:50px;left:50%;transform:translateX(-50%);font:700 .72rem Nunito;background:#fff;padding:0 6px;border-radius:6px;white-space:nowrap}
+#avatar{position:absolute;width:44px;transform:translate(-50%,-112%);transition:left .6s,top .6s;pointer-events:none}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden}th,td{padding:8px 12px;border-bottom:1px solid #e3ecdf;text-align:start}th{background:var(--sand)}
+td.ar,.big{font-size:1.5rem}tr.click{cursor:pointer}tr.click:hover{background:#fff4d0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.opts button{padding:12px;border:2px solid var(--forest);background:#fff;border-radius:12px;font:700 1.3rem Amiri,Nunito;cursor:pointer}
+.opts button.ok{background:#c9efd2}.opts button.no{background:#f9d3c8}
+.q{font-size:1.15rem}.q .ar{font-size:2.2rem;color:var(--forest);display:block}
+.tile{display:inline-grid;place-items:center;width:56px;height:56px;margin:4px;border-radius:12px;background:var(--gold);font:700 2rem Amiri;border:0;cursor:pointer}
+.slot{display:inline-grid;place-items:center;width:56px;height:56px;margin:4px;border:3px dashed var(--forest);border-radius:12px;font:700 2rem Amiri}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat div{background:#fff;border-radius:14px;padding:12px;text-align:center;border:2px solid #e3ecdf}.stat b{display:block;font:800 2rem "Baloo 2";color:var(--forest)}
+.badge{display:inline-block;background:var(--gold);padding:2px 12px;border-radius:20px;margin:3px;font-weight:700}
+footer{text-align:center;padding:22px;background:var(--forest);color:#d3eadf}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.node{width:38px;height:38px;font-size:1rem}.node span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
