@@ -1,153 +1,55 @@
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const sh=a=>[...a].sort(()=>Math.random()-.5);
-const KEY="shorofland.v1";
-let S={name:"",coins:0,unlocked:1,best:{},right:0,wrong:0,log:[],badges:[],puz:0,sel:1};
-try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}hud()};
-function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function hud(){$("#coins").textContent=S.coins;$("#lvl").textContent=S.unlocked;
- const done=LEVELS.reduce((a,l)=>a+Math.min(100,S.best[l.n]||0),0)/LEVELS.length;
- $("#bar").style.width=done+"%";$("#barText").textContent="Penguasaan materi: "+Math.round(done)+"%"}
-function badge(b){if(!S.badges.includes(b))S.badges.push(b)}
+const names=['Shighat Match','Wazan Puzzle','Bina’ Detective','Word Builder','Wazan Explorer','Tashrif Lab','Dhamir Match','Word Transformer','Gesture Battle'];const icons=['📚','⚖️','🔎','🧩','🚪','🧪','👥','⚙️','⚔️'];const desc=['Tebak bentuk dan makna','Temukan huruf asli','Klasifikasi kata','Mujarrad dan mazid','Enam bab wazan','Susun perubahan kata','Tebak pelaku','Ubah fi’il','Duel dua pemain'];const $=id=>document.getElementById(id),main=$('main');let xp=0;try{xp=Number(localStorage.getItem('shorof-game-xp'))||0}catch{};const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const ar=s=>/[\u0600-\u06ff]/.test(s)?'arabic':'';let games=[],stream,tracker,active=false,epoch=0;function points(){ $('points').textContent='★ '+xp+' XP';try{localStorage.setItem('shorof-game-xp',xp)}catch{}}points();$('menu').innerHTML='<a href="#">⌂ Beranda</a><small>ARENA PERMAINAN</small>'+names.map((n,i)=>`<a href="#g${i}">${icons[i]} ${n}</a>`).join('');function home(){main.innerHTML=`<section class="hero"><small>GAME BASED LEARNING • MTs</small><h1>Petualangan Shorof</h1><p>Taklukkan tantangan kata Arab, kumpulkan XP dan ajak temanmu berduel.</p><button onclick="location.hash='g8'">⚔ Mulai duel</button></section><h2>Pilih arena permainan</h2><div class="grid">${names.map((n,i)=>`<a class="tile" href="#g${i}" style="--t:${['#dcebd9','#f6e4b9','#dce9f7','#f2d9e2'][i%4]}"><div class="emoji">${icons[i]}</div><h3>${n}</h3><p>${desc[i]}</p><strong>Main →</strong></a>`).join('')}</div>`}function game(i,bank,name){return {i,qs:shuffle(bank).slice(0,10),name,n:0,score:0,selected:[],locked:false}}function start(bank,duel=false){games=[game(0,bank,duel?$('p1').value||'Pemain 1':'Pemain')];if(duel)games.push(game(1,bank,$('p2').value||'Pemain 2'));main.innerHTML='<div class="toolbar"><button onclick="route()">← Kembali</button><button onclick="camera()">Aktifkan kamera</button><button onclick="stopCamera()">Matikan kamera</button><button onclick="document.documentElement.requestFullscreen?.().catch(()=>{})">Layar penuh</button></div><p id="camstatus">Mouse/touch tersedia. Gesture: arahkan telunjuk, cubit lalu lepaskan pada kartu.</p><div id="boards" class="'+(duel?'battle':'')+'"></div>';renderAll()}function renderAll(){ $('boards').innerHTML=games.map(g=>`<section class="panel" id="board${g.i}"></section>`).join('');games.forEach(render); }function render(g){let el=$('board'+g.i);if(!el)return;if(g.n>=g.qs.length){el.innerHTML=`<h2>${esc(g.name)}</h2><h1>🏆 ${g.score} poin</h1><p>Selesai!</p>`;if(games.every(x=>x.n>=x.qs.length)&&games.length===2){let [a,b]=games;let h=document.createElement('h2');h.textContent=a.score===b.score?'Hasil seri!':'Pemenang: '+(a.score>b.score?a.name:b.name);$('boards').after(h)}return}let q=g.qs[g.n];g.options=shuffle(q.o);el.innerHTML=`<small>${esc(g.name)} • SOAL ${g.n+1}/${g.qs.length} • SKOR ${g.score}</small><progress value="${g.n}" max="${g.qs.length}"></progress><h2 class="${ar(q.p)}">${esc(q.p)}</h2>${Array.isArray(q.a)?'<div class="slots" id="slots'+g.i+'"></div>':''}<div class="choices">${g.options.map((x,j)=>`<button data-game="${g.i}" data-choice="${j}" class="${ar(x)}" onclick="choose(${g.i},${j})">${esc(x)}</button>`).join('')}</div><div class="status" id="status${g.i}" aria-live="polite"></div>`}function choose(i,j){let g=games[i];if(!g||g.locked)return;let q=g.qs[g.n],v=g.options[j];if(Array.isArray(q.a)){g.selected.push(v);document.querySelector(`[data-game="${i}"][data-choice="${j}"]`).disabled=true;$('slots'+i).innerHTML=g.selected.map(x=>`<button class="arabic" disabled>${esc(x)}</button>`).join('');if(g.selected.length<q.a.length)return;finish(g,g.selected.join('|')===q.a.join('|'))}else finish(g,v===q.a)}function finish(g,ok){g.locked=true;let q=g.qs[g.n];if(ok){g.score+=10;xp+=10;points()}let s=$('status'+g.i);s.textContent=ok?'✓ Benar! +10':'Jawaban: '+(Array.isArray(q.a)?q.a.join(' • '):q.a);s.className='status '+(ok?'good':'bad');let e=epoch;setTimeout(()=>{if(e!==epoch)return;g.n++;g.selected=[];g.locked=false;render(g)},1600)}function setup(){main.innerHTML=`<div class="hero"><h1>Gesture Battle</h1><p>Dua pemain, 10 soal acak, tanpa timer.</p></div><div class="panel"><label>Pemain 1 <input id="p1" value="Pemain 1"></label> <label>Pemain 2 <input id="p2" value="Pemain 2"></label><p>Pilih arena</p><select id="mode"><option value="all">Mixed Battle</option>${names.slice(0,8).map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select><p>☝ Arahkan • 🤏 Cubit • 🖐 Lepaskan pada kartu</p><button onclick="start($('mode').value==='all'?BANK.flat():BANK[+$('mode').value],true)">Mulai pertandingan</button></div>`}function route(){epoch++;stopCamera();games=[];let h=location.hash.slice(1);if(h==='g8')setup();else if(h==='g0')shHome();else if(/^sh(?:[0-9]|1[01])$/.test(h))shStart(+h.slice(2));else if(/^g[0-7]$/.test(h))start(BANK[+h[1]]);else home()}window.addEventListener('hashchange',route);
+let handsState=[false,false],last=[0,0];function loadScript(src){return new Promise((resolve,reject)=>{let s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.head.append(s)})}async function camera(){let status=$('camstatus');if(!status||active)return;let e=epoch;try{status.textContent='Memuat kamera dan MediaPipe…';if(!window.Hands)await loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js');if(e!==epoch)return;stream=await navigator.mediaDevices.getUserMedia({video:{width:960,height:540},audio:false});if(e!==epoch){stopCamera();return}let v=$('cam');v.srcObject=stream;await v.play();tracker=new Hands({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/'+f});tracker.setOptions({maxNumHands:2,modelComplexity:0,minDetectionConfidence:.6,minTrackingConfidence:.6});tracker.onResults(results=>{if(!active)return;let seen=[false,false];$('cursors').innerHTML='';for(let hand of results.multiHandLandmarks||[]){let x=(1-hand[8].x)*innerWidth,y=hand[8].y*innerHeight,i=games.length===2?(x<innerWidth/2?0:1):0;seen[i]=true;let pin=Math.hypot(hand[8].x-hand[4].x,hand[8].y-hand[4].y)<.045;let c=document.createElement('div');c.className='cursor';c.style.left=x+'px';c.style.top=y+'px';c.style.background=pin?'#ffdb65':'transparent';$('cursors').append(c);if(handsState[i]&&!pin&&Date.now()-last[i]>400){let target=document.elementFromPoint(x,y)?.closest('button[data-game],button[data-sh]');if(target&&(target.hasAttribute('data-sh')||+target.dataset.game===i)&&!target.disabled){target.click();last[i]=Date.now()}}handsState[i]=pin}seen.forEach((v,i)=>{if(!v)handsState[i]=false})});active=true;document.body.classList.add('camera');status.textContent='Kamera aktif. Cubit lalu lepaskan di atas kartu.';async function frame(){if(!active||e!==epoch)return;try{await tracker.send({image:v});requestAnimationFrame(frame)}catch(err){stopCamera();status.textContent='Deteksi gagal. Gunakan mouse/touch.'}}frame()}catch(err){stopCamera();status.textContent='Kamera/MediaPipe gagal dimuat. Mouse/touch tetap tersedia.'}}function stopCamera(){active=false;handsState=[false,false];if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(tracker){tracker.close()?.catch?.(()=>{});tracker=null}document.body.classList.remove('camera');$('cursors').innerHTML='';let s=$('camstatus');if(s)s.textContent='Mode mouse/touch aktif.'}
 
-// Karakter 2D penjelajah (SVG)
-const CHAR=`<svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="164" rx="34" ry="5" fill="#0003"/>
-<rect x="38" y="112" width="18" height="46" rx="8" fill="#6b4a2b"/><rect x="64" y="112" width="18" height="46" rx="8" fill="#6b4a2b"/>
-<rect x="34" y="150" width="24" height="12" rx="6" fill="#3d2a17"/><rect x="62" y="150" width="24" height="12" rx="6" fill="#3d2a17"/>
-<rect x="30" y="68" width="60" height="52" rx="16" fill="#e8a735"/><rect x="18" y="72" width="16" height="42" rx="8" fill="#e8a735"/><rect x="86" y="72" width="16" height="42" rx="8" fill="#e8a735"/>
-<path d="M30 74l60 36" stroke="#6b4a2b" stroke-width="7"/><rect x="52" y="104" width="30" height="20" rx="5" fill="#a9703a"/>
-<circle cx="60" cy="46" r="30" fill="#f3cba5"/><ellipse cx="46" cy="52" rx="5" ry="3.5" fill="#f0a08c"/><ellipse cx="74" cy="52" rx="5" ry="3.5" fill="#f0a08c"/>
-<circle cx="49" cy="44" r="4" fill="#222"/><circle cx="71" cy="44" r="4" fill="#222"/><circle cx="50.5" cy="42.5" r="1.4" fill="#fff"/><circle cx="72.5" cy="42.5" r="1.4" fill="#fff"/>
-<path d="M50 56q10 9 20 0" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>
-<ellipse cx="60" cy="26" rx="44" ry="9" fill="#b98545"/><path d="M30 26q0-26 30-26t30 26z" fill="#c99a56"/><rect x="30" y="20" width="60" height="7" fill="#1f6b4f"/></svg>`;
-$("#heroChar").innerHTML=CHAR;
-$("#hello").onclick=()=>speak("مَرْحَبًا يَا بَطَلُ! هَلْ أَنْتَ مُسْتَعِدٌّ؟");
 
-// Router
-function route(){let h=location.hash.slice(1);if(!$("#"+h)||!$("#"+h).classList.contains("page"))h="home";
- $$(".page").forEach(p=>p.classList.toggle("on",p.id===h));$$("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h));
- ({map:drawMap,learn:drawLearn,lab:drawLab,arena:drawArena,progress:drawProgress,teacher:drawTeacher}[h]||(()=>{}))()}
-addEventListener("hashchange",route);
+const modes=[['🎣','Shighat Fishing','Tangkap ikan yang tepat'],['🚂','Shighat Express','Susun gerbong tashrif'],['🍳','Shighat Kitchen','Sajikan pesanan kata'],['🃏','Memory Flip','Temukan pasangan tersembunyi'],['🎈','Shighat Balloon','Pecahkan balon jawaban'],['⚔️','Gesture Battle','Duel dua pemain'],['🏀','Basketball Shorof','Pilih ring kategori'],['🍉','Shighat Slice','Potong buah jawaban'],['🚀','Shighat Rocket','Isi bahan bakar roket'],['🕹️','Shighat Claw Machine','Capit kartu yang tepat'],['🧱','Shighat Blocks','Susun balok tashrif'],['📦','Shighat Sorting','Pilah paket kata']];
+const forms=['Fi’il Madhi','Fi’il Mudhari’','Fi’il Amr','Mashdar','Isim Fa’il','Isim Maf’ul','Isim Zaman','Isim Makan'];const families=[['نَصَرَ','يَنْصُرُ','اُنْصُرْ','نَصْرًا','نَاصِرٌ','مَنْصُورٌ','مَنْصَرٌ','مَنْصَرٌ'],['فَتَحَ','يَفْتَحُ','اِفْتَحْ','فَتْحًا','فَاتِحٌ','مَفْتُوحٌ','مَفْتَحٌ','مَفْتَحٌ']];let sh;
+function shHome(){main.innerHTML=`<section class="hero"><small>ARENA 01 • VISUAL GAMES</small><h1>Shighat Match</h1><p>Enam mode utama dan enam arena bonus. Pilih petualanganmu!</p></section><h2>Mode utama</h2>${tiles(0,6)}<h2>Arena bonus</h2>${tiles(6,12)}`}
+function tiles(a,b){return '<div class="grid">'+modes.slice(a,b).map((m,i)=>`<a class="tile" href="#sh${a+i}"><div class="emoji" style="background:${['#dcebd9','#f6e4b9','#dce9f7','#f2d9e2'][i%4]}">${m[0]}</div><h3>${m[1]}</h3><p>${m[2]}</p><strong>Main →</strong></a>`).join('')+'</div>'}
+function shStart(m){stopCamera();epoch++;if(m===5){main.innerHTML=`<div class="hero"><h1>⚔️ Gesture Battle</h1><p>Dua pemain • tanpa timer</p></div><div class="panel"><label>Pemain 1 <input id="p1" value="Pemain 1"></label><label>Pemain 2 <input id="p2" value="Pemain 2"></label><p><button onclick="start(BANK[0],true)">Mulai duel</button></p><a href="#">Kembali</a></div>`;return}sh={m,n:0,score:0,locked:false,qs:shuffle(BANK[0]).slice(0,10),picked:[],matched:[],open:[]};if(m===3){sh.deck=shuffle(families[0].slice(0,6).flatMap((w,i)=>[{i,t:w},{i,t:forms[i]}]))}main.innerHTML=`<div class="toolbar"><button onclick="location.hash=''">← Pilih mode</button><button onclick="camera()">Aktifkan kamera</button><button onclick="stopCamera()">Matikan kamera</button><button onclick="document.documentElement.requestFullscreen?.().catch(()=>{})">Layar penuh</button></div><p id="camstatus">Mouse/touch atau cubit dan lepaskan di atas kartu.</p><section class="panel" id="shboard"></section>`;nextSh()}
+function sb(t,fn,c='',disabled=false){return `<button data-sh class="${c} ${ar(t)}" onclick="${fn}" ${disabled?'disabled':''}>${esc(t)}</button>`}
+function nextSh(){sh.picked=[];sh.locked=false;let f=families[sh.n%2];sh.seq=f.slice(0,6);sh.order=shuffle(sh.seq);let k=sh.n%8;sh.cat=k;sh.word=f[k];sh.options=shuffle(forms);if(sh.qs[sh.n])sh.opts=shuffle(sh.qs[sh.n].o);drawSh()}
+function drawSh(){let m=sh.m,total=m===3?6:10,n=m===3?sh.matched.length:sh.n,b=$('shboard');let h=`<small>${modes[m][0]} ${modes[m][1]} • SKOR ${sh.score} • ${n}/${total}</small><progress max="${total}" value="${n}"></progress>`;if(n>=total){b.innerHTML=h+`<h1>🏆 ${sh.score} poin</h1><button onclick="shStart(${m})">Main lagi</button> <a href="#">Mode lain</a>`;return}let c='';if(m===3){c='<h2>Temukan pasangan kata dan shighat</h2><div class="memory-grid">'+sh.deck.map((d,i)=>sb(sh.open.includes(i)||sh.matched.includes(d.i)?d.t:'؟',`flipSh(${i})`,'memory',sh.open.includes(i)||sh.matched.includes(d.i))).join('')+'</div>'}else if(m===1||m===10){c=`<h2>Susun enam bentuk tashrif dari kanan</h2><p>Mulai dari madhi hingga isim maf’ul.</p><div class="sequence" dir="rtl">${sh.seq.map((_,i)=>`<span>${esc(sh.picked[i]||'…')}</span>`).join('')}</div><div class="choices">${sh.order.map((w,i)=>sb(w,`pickSh(${i})`,m===1?'train':'block',sh.picked.includes(w))).join('')}</div><button data-sh onclick="sh.picked=[];drawSh()">Ulang susunan</button>`}else if(m===6||m===11){let opts=sh.cat>=6?forms.slice(0,6).concat(['Isim Zaman / Makan']):forms.slice(0,6);c=`<h2>Kelompokkan kata berikut</h2><div class="word-display arabic">${sh.word}</div><div class="choices">${opts.map((v,i)=>sb((m===6?'🏀 ':'📦 ')+v,`gradeSh(${i===Math.min(sh.cat,6)})`,m===6?'hoop':'parcel')).join('')}</div>`}else{let q=sh.qs[sh.n];c=`<h2>${esc(q.p)}</h2><div class="scene scene${m}"><div class="scenery">${modes[m][0]}</div><div class="choices">${sh.opts.map((w,i)=>sb(w,`gradeSh(${w===q.a})`,'object obj'+i)).join('')}</div>${m===8?`<div class="fuel">Bahan bakar <progress max="100" value="${sh.score}"></progress></div>`:''}</div>`}b.innerHTML=h+c+'<p id="shmsg" class="status" aria-live="polite"></p>'}
+function gainSh(){sh.score+=10;xp+=10;points()}
+function gradeSh(ok){if(sh.locked)return;sh.locked=true;if(ok)gainSh();$('shmsg').textContent=ok?'✓ Benar! +10 XP':'Belum tepat. '+([6,11].includes(sh.m)?(sh.cat>=6?'Isim Zaman / Makan':forms[sh.cat]):[1,10].includes(sh.m)?sh.seq.join(' • '):sh.qs[sh.n].a);let e=epoch;setTimeout(()=>{if(e!==epoch)return;sh.n++;nextSh()},1400)}
+function pickSh(i){if(sh.locked)return;sh.picked.push(sh.order[i]);drawSh();if(sh.picked.length===6)gradeSh(sh.picked.join('|')===sh.seq.join('|'))}
+function flipSh(i){if(sh.locked)return;sh.open.push(i);drawSh();if(sh.open.length===2){sh.locked=true;let [a,b]=sh.open.map(j=>sh.deck[j]);if(a.i===b.i){sh.matched.push(a.i);gainSh()}let e=epoch;setTimeout(()=>{if(e!==epoch)return;sh.open=[];sh.locked=false;drawSh()},850)}}
+const roles=['Pemancing','Masinis','Koki','Teman belajar','Penjaga balon','Kapten duel','Atlet','Penjual buah','Astronaut','Operator mesin','Arsitek','Petugas gudang','Ahli wazan','Detektif','Perakit kata','Penjelajah','Ilmuwan','Pemandu dhamir','Teknisi'];
+let avatar='Zaid';try{avatar=localStorage.getItem('shorof-avatar')||'Zaid'}catch{};
+function person(role=0,mood='idle',who=avatar){let girl=who==='Aisyah',colors=['#44866b','#416c9d','#bf7750','#8b78ad','#c68a43'],c=colors[role%5];return `<svg class="person ${mood}" viewBox="0 0 120 145" role="img" aria-label="${who}, ${roles[role]}"><ellipse cx="60" cy="137" rx="39" ry="6" fill="#24483b" opacity=".13"/><path d="M43 109v23h15v-23m5 0v23h15v-23" stroke="#344b49" stroke-width="12" stroke-linecap="round"/><path d="M35 76Q60 65 85 76L90 117H30Z" fill="${c}"/><path d="M35 80L19 101M85 80L101 101" stroke="${c}" stroke-width="15" stroke-linecap="round"/><circle cx="18" cy="103" r="8" fill="#e8b58e"/><circle cx="102" cy="103" r="8" fill="#e8b58e"/>${girl?'<path d="M22 47Q22 5 60 5Q98 5 98 47L103 85H17Z" fill="'+c+'"/>':''}<ellipse cx="60" cy="47" rx="31" ry="34" fill="#f1c5a0"/>${girl?'':'<path d="M28 35Q24 7 60 7Q96 7 92 35L79 22L40 26Z" fill="#47382e"/>'}<circle cx="48" cy="47" r="3.6" fill="#263b36"/><circle cx="72" cy="47" r="3.6" fill="#263b36"/><circle cx="40" cy="58" r="5" fill="#e99c90" opacity=".6"/><circle cx="80" cy="58" r="5" fill="#e99c90" opacity=".6"/><path d="${mood==='bad'?'M53 65Q60 58 67 65':mood==='good'?'M49 60Q60 78 71 60Z':'M52 60Q60 68 68 60'}" stroke="#874e43" stroke-width="2.5" fill="${mood==='good'?'#874e43':'none'}" stroke-linecap="round"/><path d="M28 26Q30 3 60 3Q90 3 92 26Z" fill="${role===2?'#fff8e8':c}" stroke="#ffffff" stroke-width="2"/><text x="60" y="22" text-anchor="middle" font-size="16">${['🎣','🚂','🍳','★','🎈','⚔','🏀','🍉','🚀','★','▣','▤','⚖','🔎','🧩','★','🧪','★','⚙'][role]}</text><path d="M43 83H77V108H43Z" fill="#fff6df" opacity=".85"/><text x="60" y="100" text-anchor="middle" font-size="12" fill="#254c3e">${who==='Zaid'?'Z':'A'}</text></svg>`}
+function npc(role,mood='idle',msg='Pilih jawaban yang tepat!',who=avatar){return `<div class="npc">${person(role,mood,who)}<div class="speech"><small>${who} • ${roles[role]}</small><div>${esc(msg)}</div></div></div>`}
+function setAvatar(v){avatar=v;try{localStorage.setItem('shorof-avatar',v)}catch{};home()}
+const oldHome=home;home=function(){oldHome();main.insertAdjacentHTML('afterbegin',`<div class="avatar-picker"><strong>Avatar kamu</strong>${['Zaid','Aisyah'].map(w=>`<button class="${avatar===w?'chosen':''}" onclick="setAvatar('${w}')">${person(3,'idle',w)}${w}</button>`).join('')}</div>`)};
+const oldDraw=drawSh;drawSh=function(){oldDraw();let b=$('shboard');if(b)b.insertAdjacentHTML('afterbegin',npc(sh.m,sh.n>=10||sh.m===3&&sh.matched.length===6?'good':'idle',sh.n>=10||sh.m===3&&sh.matched.length===6?'Hebat! Tantangan selesai.':modes[sh.m][2]));};
+function react(el,role,ok,who=avatar){let n=el?.querySelector('.npc');if(n)n.outerHTML=npc(role,ok?'good':'bad',ok?'Ahsanta! Jawaban benar!':'Coba lagi, kamu pasti bisa!',who)}
+const oldGrade=gradeSh;gradeSh=function(ok){if(sh.locked)return;oldGrade(ok);if(sh.m===1)playSfx(ok?"correct":"wrong");react($('shboard'),sh.m,ok)};
+const oldFlip=flipSh;flipSh=function(i){if(sh.locked)return;let prior=sh.open[0];oldFlip(i);if(prior!==undefined)react($('shboard'),3,sh.deck[prior].i===sh.deck[i].i)};
+function arenaRole(){let h=location.hash;return h==='#sh5'||h==='#g8'?5:Math.min(18,11+Number(h.slice(2)||1))}
+const oldRender=render;render=function(g){oldRender(g);let el=$('board'+g.i);if(el)el.insertAdjacentHTML('afterbegin',npc(arenaRole(),g.n>=g.qs.length?'good':'idle',g.n>=g.qs.length?'Permainan selesai!':'Ayo selesaikan tantangan ini!',games.length===2?(g.i?'Aisyah':'Zaid'):avatar))};
+const oldFinish=finish;finish=function(g,ok){oldFinish(g,ok);playSfx(ok?"correct":"wrong");react($('board'+g.i),arenaRole(),ok,games.length===2?(g.i?'Aisyah':'Zaid'):avatar)};
+ 
+const roster=['Zaid','Aisyah','Umar','Maryam','Hasan','Fatimah','Ali','Khadijah','Yusuf','Hafshah','Bilal','Salma','Hamzah','Nadia','Faris','Hana'];
+const palette=['#44866b','#416c9d','#bf7750','#8b78ad','#c68a43','#267b83','#a64e68','#657b39'];
+let outfit=0;try{outfit=Number(localStorage.getItem('shorof-outfit'))||0}catch{};
+const basePerson=person;
+person=function(role=0,mood='idle',who=avatar){let idx=Math.max(0,roster.indexOf(who)),girl=idx%2===1;let svg=basePerson(role,mood,girl?'Aisyah':'Zaid');let original=['#44866b','#416c9d','#bf7750','#8b78ad','#c68a43'][role%5];let color=palette[(idx+role+outfit)%palette.length];return svg.replaceAll(original,color).replaceAll('#f1c5a0',['#f1c5a0','#d9a47d','#b77e56','#edbc98'][Math.floor(idx/2)%4]).replaceAll('#e8b58e',['#e8b58e','#d9a47d','#b77e56','#edbc98'][Math.floor(idx/2)%4]).replace('aria-label="'+(girl?'Aisyah':'Zaid')+',','aria-label="'+who+',').replace('>'+ (girl?'A':'Z')+'</text>','>'+who[0]+'</text>');};
+function avatarStudio(){main.innerHTML=`<section class="hero"><small>KOLEKSI KARAKTER 2D</small><h1>Avatar Studio</h1><p>Pilih satu dari 16 karakter dan delapan warna kostum. Pilihan tersimpan di browser.</p></section><div class="panel"><h2>Warna kostum</h2><div class="swatches">${palette.map((c,i)=>`<button aria-label="Warna ${i+1}" class="${outfit===i?'chosen':''}" style="background:${c}" onclick="setOutfit(${i})">${outfit===i?'✓':''}</button>`).join('')}</div><h2>Karakter</h2><div class="avatar-grid">${roster.map(w=>`<button class="${avatar===w?'chosen':''}" onclick="pickAvatar('${w}')">${person(3,'idle',w)}<strong>${w}</strong>${avatar===w?'<small>Terpilih ✓</small>':''}</button>`).join('')}</div></div><a href="#">← Beranda</a>`}
+function setOutfit(i){outfit=i;try{localStorage.setItem('shorof-outfit',i)}catch{};avatarStudio()}
+function pickAvatar(w){avatar=w;try{localStorage.setItem('shorof-avatar',w)}catch{};avatarStudio()}
+const previousHome=home;home=function(){previousHome();let el=main.querySelector('.avatar-picker');if(el)el.innerHTML=`${person(3,'idle',avatar)}<div><strong>Halo, ${esc(avatar)}!</strong><p>16 avatar • 8 warna • 19 profesi</p><a href="#avatars">Buka Avatar Studio →</a></div>`;};
+const previousRoute=route;window.removeEventListener('hashchange',previousRoute);route=function(){if(location.hash==='#avatars'){epoch++;stopCamera();games=[];avatarStudio()}else previousRoute()};window.addEventListener('hashchange',route);$('menu').insertAdjacentHTML('beforeend','<a href="#avatars">☺ Avatar Studio</a>');
+window.removeEventListener('hashchange',route);
+home=function(){main.innerHTML=`<section class="hero"><small>GAME BASED LEARNING • MTs</small><h1>Shorof Studio</h1><p>Dua petualangan kata Arab: memancing dan menyusun kereta tashrif.</p></section><div class="avatar-picker">${person(3,'idle',avatar)}<div><strong>Halo, ${esc(avatar)}!</strong><p>16 avatar • 8 warna</p><a href="#avatars">Avatar Studio →</a></div></div><h2>Pilih permainan</h2>${tiles(0,2)}`};
+route=function(){epoch++;stopCamera();games=[];switch(location.hash){case '#sh0':shStart(0);break;case '#sh1':shStart(1);break;case '#avatars':avatarStudio();break;default:home()}};
+$('menu').innerHTML='<a href="#">⌂ Beranda</a><small>PERMAINAN</small><a href="#sh0">🎣 Shighat Fishing</a><a href="#sh1">🚂 Shighat Express</a><a href="#avatars">☺ Avatar Studio</a>';
+window.addEventListener('hashchange',route);
 
-// Beranda
-const DAILY=["Selesaikan 1 kuis level hari ini.","Coba 3 kata baru di Laboratorium Tashrif.","Menangkan satu Tashrif Race.","Susun 2 kata di Puzzle Wazan.","Ulangi level dengan nilai terendah."];
-$("#daily").textContent=DAILY[new Date().getDate()%DAILY.length];
-$("#pname").value=S.name;$("#pname").oninput=e=>{S.name=e.target.value.slice(0,20);save()};
-
-// Peta
-const NODES=[[11,80],[25,64],[18,40],[34,26],[50,42],[65,60],[80,44],[89,22]];
-function drawMap(){
- const lines=NODES.map(n=>n.map(v=>v*8).join(",")).map((p,i)=>{const [x,y]=NODES[i];return `${x*8},${y*5}`}).join(" ");
- $("#mapBox").innerHTML=`<svg class="sea" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe0e6"/><stop offset="1" stop-color="#3fb0c4"/></linearGradient></defs>
- <rect width="800" height="500" fill="url(#g)"/><path d="M40 360Q20 220 130 130T380 70 650 120 770 250 700 430 400 470 120 450Z" fill="#7bd36b" stroke="#f4e3b5" stroke-width="14"/>
- <circle cx="560" cy="70" r="34" fill="#fff" opacity=".7"/><circle cx="600" cy="80" r="26" fill="#fff" opacity=".7"/><path d="M300 150l35-55 35 55z" fill="#8b7355"/><path d="M590 330l30-45 30 45z" fill="#8b7355"/>
- <polyline points="${lines}" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/></svg>`+
- LEVELS.map((l,i)=>{const lock=l.n>S.unlocked,done=(S.best[l.n]||0)>=60;
-  return `<button class="node ${lock?"lock":done?"done":""}" style="left:${NODES[i][0]}%;top:${NODES[i][1]}%" data-n="${l.n}" ${lock?"disabled":""} aria-label="Level ${l.n}: ${l.t}">${done?"✓":l.n}<span>${l.t}</span></button>`}).join("")+
- `<div id="avatar" style="left:${NODES[Math.min(S.unlocked,8)-1][0]}%;top:${NODES[Math.min(S.unlocked,8)-1][1]}%">${CHAR}</div>`;
- $$("#mapBox .node").forEach(b=>b.onclick=()=>{S.sel=+b.dataset.n;save();location.hash="learn"})}
-
-// Ruang Belajar
-const COLS={2:["m"],3:["m","d"],4:["d","a"],5:["m","d","s"],7:["w","m"],8:["m","f","o"]};
-const HEAD={m:"Madhi",d:"Mudhari'",a:"Amr",s:"Mashdar",f:"Fa'il",o:"Maf'ul",w:"Wazan"};
-function drawLearn(){
- $("#levelTabs").innerHTML=LEVELS.map(l=>`<button data-n="${l.n}" class="${S.sel===l.n?"on":""}" ${l.n>S.unlocked?"disabled":""}>Level ${l.n}</button>`).join("");
- $$("#levelTabs button").forEach(b=>b.onclick=()=>{S.sel=+b.dataset.n;drawLearn()});
- const l=LEVELS[S.sel-1];let tb="";
- if(COLS[l.n])tb=`<div style="overflow-x:auto"><table><tr>${COLS[l.n].map(c=>`<th>${HEAD[c]}</th>`).join("")}<th>Arti</th></tr>${VERBS.map(v=>`<tr class="click" data-s="${v[COLS[l.n][0]]}">${COLS[l.n].map(c=>`<td class="ar">${v[c]}</td>`).join("")}<td>${v.t}</td></tr>`).join("")}</table></div>`;
- if(l.n===6)tb=`<table><tr><th>Dhamir</th><th>Madhi</th></tr>${lughawi(VERBS[0]).map((w,i)=>`<tr class="click" data-s="${w}"><td class="ar">${PRON[i][0]} <small>${PRON[i][1]}</small></td><td class="ar">${w}</td></tr>`).join("")}</table>`;
- $("#lesson").innerHTML=`<h3>${l.n}. ${l.t} <span class="ar" lang="ar">${l.ar}</span></h3><p>${l.p}</p><p class="big ar" lang="ar">${l.ex}</p>${tb}<p><a class="btn" href="#arena" id="toQuiz">Mulai latihan level ${l.n}</a></p>`;
- $$("#lesson tr.click").forEach(r=>r.onclick=()=>speak(r.dataset.s));
- $("#toQuiz").onclick=()=>{arenaMode="level";save()}}
-
-// Laboratorium
-let curV=VERBS[0];
-const norm=t=>t.replace(/[\u064B-\u0652\u0640\s]/g,"");
-function drawLab(){
- $("#chips").innerHTML=VERBS.map((v,i)=>`<button data-i="${i}" lang="ar" class="${v===curV?"on":""}">${v.m}</button>`).join("");
- $$("#chips button").forEach(b=>b.onclick=()=>{curV=VERBS[b.dataset.i];drawLab()});
- const v=curV;
- $("#labOut").innerHTML=`<div class="card"><h3>${v.m} — ${v.t} <small>(wazan ${v.w})</small></h3><table>${FORMS.map(f=>`<tr class="click" data-f="${f[0]}"><th>${f[1]}</th><td class="ar" lang="ar">${v[f[0]]}</td></tr>`).join("")}</table><p id="expl" class="hint">Klik sebuah bentuk untuk penjelasan dan suara.</p></div>
- <div class="card"><h3>Tashrif lughawi (madhi)</h3><div style="overflow-x:auto"><table>${lughawi(v).map((w,i)=>`<tr class="click" data-s="${w}"><td class="ar">${PRON[i][0]}</td><td>${PRON[i][1]}</td><td class="ar">${w}</td></tr>`).join("")}</table></div></div>`;
- $$("#labOut tr[data-f]").forEach(r=>r.onclick=()=>{const f=FORMS.find(x=>x[0]===r.dataset.f);$("#expl").innerHTML=`<b>${f[1]}:</b> ${f[2]}`;speak(v[f[0]])});
- $$("#labOut tr[data-s]").forEach(r=>r.onclick=()=>speak(r.dataset.s))}
-$("#goRoot").onclick=()=>{const q=norm($("#root").value),v=VERBS.find(v=>v.r.join("")===q);
- if(v){curV=v;drawLab()}else alert("Akar kata belum tersedia. Pilih salah satu kata di bawah.")};
-
-// Mesin soal
-function mk(q,ar,right,wrong){const o=sh([...new Set([right,...sh(wrong.filter(w=>w!==right))].slice(0,4))]);return{q,ar,opts:o,a:o.indexOf(right)}}
-const pick=(n=1)=>sh(VERBS).slice(0,n);
-function gen(n){const v=pick()[0],others=k=>VERBS.filter(x=>x!==v&&x[k]!=="—").map(x=>x[k]);
- switch(n){
- case 2:return mk("Bentuk madhi dari kata kerja “"+v.t+"” adalah…","",v.m,others("m"));
- case 3:return mk("Bentuk mudhari' dari","  "+v.m,v.d,others("d"));
- case 4:return mk("Bentuk amr dari",v.d,v.a,others("a"));
- case 5:return mk("Mashdar dari",v.m,v.s,others("s"));
- case 6:{const i=[0,1,2,3,5,6,8,12,13][Math.floor(Math.random()*9)],L=lughawi(v);return mk(`Bentuk madhi ${v.m} untuk ${PRON[i][0]} (${PRON[i][1]}) adalah…`,"",L[i],L)}
- case 7:return mk("Wazan dari",v.m,v.w,["فَعَلَ","فَعِلَ","فَعُلَ","فَاعِلٌ"]);
- case 8:{const w=VERBS.filter(x=>x.o!=="—"),u=sh(w)[0];return Math.random()<.5?mk("Isim fa'il dari",u.m,u.f,w.map(x=>x.f)):mk("Isim maf'ul dari",u.m,u.o,w.map(x=>x.o))}}}
-function gen1(){const all=[
- mk("Ilmu shorof mempelajari…","","perubahan bentuk kata",["susunan kalimat","tanda baca","cara membaca syair"]),
- mk("Manakah yang termasuk fi'il?","","كَتَبَ",["كِتَابٌ","قَلَمٌ","بَابٌ"]),
- mk("Huruf asli dari كَتَبَ adalah…","","ك – ت – ب",["ي – ك – ت","أ – ك – ت","ك – ت – ا"]),
- mk("Manakah yang termasuk isim?","","قَلَمٌ",["ذَهَبَ","يَكْتُبُ","اُكْتُبْ"]),
- mk("Shorof membahas perubahan…","","bentuk kata",["urutan kalimat","tanda baca","gaya tulisan"])];return all}
-function levelQs(n){if(n===1)return gen1();return Array.from({length:5},()=>gen(n))}
-
-// Sesi kuis
-function runQuiz(title,qs,sec,end){
- let i=0,ok=0,t=null;const box=$("#arenaBox");
- function show(){clearInterval(t);if(i>=qs.length)return end(ok,qs.length);
-  const q=qs[i];let left=sec;
-  box.innerHTML=`<h3>${title} <small>${i+1}/${qs.length}</small></h3>${sec?`<div class="bar"><i id="tm" style="width:100%"></i></div>`:""}<p class="q">${esc(q.q)}<span class="ar" lang="ar">${q.ar||""}</span></p><div class="opts">${q.opts.map((o,k)=>`<button data-k="${k}" lang="ar">${esc(o)}</button>`).join("")}</div>`;
-  const ans=k=>{clearInterval(t);const good=k===q.a;S[good?"right":"wrong"]++;S.log.unshift({q:q.q+" "+(q.ar||""),ok:good});S.log=S.log.slice(0,20);if(good)ok++;
-   $$("#arenaBox .opts button").forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("ok");else if(j===k)b.classList.add("no")});save();i++;setTimeout(show,900)};
-  $$("#arenaBox .opts button").forEach(b=>b.onclick=()=>ans(+b.dataset.k));
-  if(sec)t=setInterval(()=>{left-=.1;$("#tm").style.width=(left/sec*100)+"%";if(left<=0)ans(-1)},100)}
- show()}
-function result(ok,n,msg){return `<h3>Hasil: ${ok} / ${n} benar</h3><p>${msg}</p><button class="btn" id="again">Main lagi</button>`}
-
-// Arena
-let arenaMode="level";
-function drawArena(){
- $$("#arenaTabs button").forEach(b=>{b.classList.toggle("on",b.dataset.m===arenaMode);b.onclick=()=>{arenaMode=b.dataset.m;drawArena()}});
- const box=$("#arenaBox");
- if(arenaMode==="level"){const n=Math.min(S.sel,S.unlocked),l=LEVELS[n-1];
-  box.innerHTML=`<h3>Level ${n}: ${l.t}</h3><p>5 soal. Nilai minimal 60 untuk membuka level berikutnya. Nilai terbaikmu: ${S.best[n]||0}.</p><button class="btn" id="go">Mulai</button>`;
-  $("#go").onclick=()=>runQuiz("Level "+n,levelQs(n),0,(ok,t)=>{const sc=Math.round(ok/t*100);S.best[n]=Math.max(S.best[n]||0,sc);let m="Belum lulus. Pelajari lagi materinya, lalu coba kembali.";
-   if(sc>=60){S.coins+=sc/10;badge("Penguasa "+l.t);m="Lulus! +"+sc/10+" koin.";if(n===S.unlocked&&n<8){S.unlocked++;m+=" Level "+S.unlocked+" terbuka.";S.sel=S.unlocked}}
-   save();box.innerHTML=result(ok,t,m)+` <a class="btn ghost" href="#map">Ke peta</a>`;$("#again").onclick=drawArena})}
- if(arenaMode==="race"){box.innerHTML=`<h3>Tashrif Race</h3><p>5 soal, 10 detik tiap soal.</p><button class="btn" id="go">Mulai balapan</button>`;
-  $("#go").onclick=()=>runQuiz("Tashrif Race",Array.from({length:5},()=>gen(2+Math.floor(Math.random()*Math.min(S.unlocked,4)))),10,(ok,t)=>{S.coins+=ok;if(ok===t)badge("Kilat Tashrif");save();box.innerHTML=result(ok,t,"+"+ok+" koin.");$("#again").onclick=drawArena})}
- if(arenaMode==="puzzle")puzzle(box);
- if(arenaMode==="match")match(box)}
-function puzzle(box){const v=pick()[0];let pos=0;
- box.innerHTML=`<h3>Puzzle Wazan</h3><p>Pola: <span class="ar big" lang="ar">فَعَلَ</span> (ف = huruf 1, ع = 2, ل = 3). Susun huruf asli untuk membentuk fi'il madhi yang berarti “${v.t}”.</p><div id="sl">${v.r.map(()=>`<span class="slot"></span>`).join("")}</div><div id="tl">${sh(v.r.map((c,i)=>[c,i])).map(([c,i])=>`<button class="tile" data-i="${i}">${c}</button>`).join("")}</div><p id="pm"></p>`;
- $$("#tl .tile").forEach(b=>b.onclick=()=>{if(+b.dataset.i===pos){$$("#sl .slot")[pos].textContent=b.textContent;b.remove();pos++;
-  if(pos===3){S.puz++;S.coins++;if(S.puz>=3)badge("Penyusun Huruf");save();$("#pm").innerHTML=`<b>Benar!</b> <span class="big ar" lang="ar">${v.m}</span> <button class="btn" id="nx">Soal baru</button>`;speak(v.m);$("#nx").onclick=()=>puzzle(box)}}
-  else{$("#pm").textContent="Belum tepat, urutkan sesuai ف‑ع‑ل.";S.wrong++;save()}})}
-function match(box){const vs=pick(4);let sel=null,left=4;
- const A=sh(vs),B=sh(vs);
- box.innerHTML=`<h3>Pasangkan kata dan artinya</h3><div class="opts">${A.map(v=>`<button data-k="${v.m}" data-c="a" lang="ar">${v.m}</button>`).join("")}</div><div class="opts">${B.map(v=>`<button data-k="${v.m}" data-c="b">${v.t}</button>`).join("")}</div><p id="mm"></p>`;
- $$("#arenaBox .opts button").forEach(b=>b.onclick=()=>{if(b.classList.contains("ok"))return;
-  if(!sel||sel.dataset.c===b.dataset.c){sel=b;return}
-  if(sel.dataset.k===b.dataset.k){sel.classList.add("ok");b.classList.add("ok");S.right++;left--;if(!left){S.coins+=2;save();$("#mm").innerHTML=`Mantap! +2 koin. <button class="btn" id="nx">Main lagi</button>`;$("#nx").onclick=()=>match(box)}}
-  else{S.wrong++;b.classList.add("no");setTimeout(()=>b.classList.remove("no"),500)}sel=null;save()})}
-
-// Perkembangan
-function drawProgress(){const tot=S.right+S.wrong,acc=tot?Math.round(S.right/tot*100):0;
- const redo=LEVELS.filter(l=>l.n<=S.unlocked&&(S.best[l.n]||0)<60);
- $("#progBox").innerHTML=`<div class="stat"><div><b>${Math.round(LEVELS.reduce((a,l)=>a+(S.best[l.n]||0),0)/8)}%</b>penguasaan</div><div><b>${S.right}</b>jawaban benar</div><div><b>${S.wrong}</b>jawaban salah</div><div><b>${acc}%</b>akurasi</div></div>
- <div class="card"><h3>Nilai tiap level</h3><table>${LEVELS.map(l=>`<tr><td>${l.n}. ${l.t}</td><td>${S.best[l.n]??"—"}</td></tr>`).join("")}</table></div>
- <div class="card"><h3>Perlu diulang</h3><p>${redo.length?redo.map(l=>`<a href="#learn" data-n="${l.n}">${l.t}</a>`).join(", "):"Belum ada. Bagus!"}</p></div>
- <div class="card"><h3>Lencana</h3>${S.badges.length?S.badges.map(b=>`<span class="badge">🏅 ${esc(b)}</span>`).join(""):"Belum ada lencana."}</div>
- <div class="card"><h3>Riwayat jawaban</h3><ul>${S.log.map(e=>`<li>${e.ok?"✅":"❌"} ${esc(e.q)}</li>`).join("")||"<li>Belum ada.</li>"}</ul></div>`;
- $$("#progBox a[data-n]").forEach(a=>a.onclick=()=>{S.sel=+a.dataset.n})}
-
-// Ruang Guru
-function drawTeacher(){$("#tBox").innerHTML=`<table><tr><th>Nama</th><th>Level</th><th>Koin</th><th>Benar</th><th>Salah</th></tr><tr><td>${esc(S.name||"—")}</td><td>${S.unlocked}</td><td>${S.coins}</td><td>${S.right}</td><td>${S.wrong}</td></tr></table>`}
-$("#csv").onclick=()=>{const rows=[["nama","level","koin","benar","salah",...LEVELS.map(l=>"nilai_L"+l.n)],[S.name,S.unlocked,S.coins,S.right,S.wrong,...LEVELS.map(l=>S.best[l.n]||0)]];
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n")],{type:"text/csv"}));a.download="rekap-shorofland.csv";a.click()};
-$("#reset").onclick=()=>{if(confirm("Hapus semua data di perangkat ini?")){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
-hud();route();
+window.removeEventListener('hashchange',route);
+const allowedGames=[0,1,2,3,4,6];
+names[2]="Tebak Bina’ (Detektif)";
+function soundToolbar(){let t=main.querySelector('.toolbar');if(t&&!t.querySelector('[data-sfx]'))t.insertAdjacentHTML('beforeend',`<button data-sfx aria-pressed="${soundOn}" onclick="toggleSound()">${soundOn?'🔊 Sound ON':'🔇 Sound OFF'}</button>`)}
+home=function(){main.innerHTML=`<section class="hero"><small>GAME BASED LEARNING • MTs</small><h1>Shorof Studio</h1><p>Enam arena, tujuh permainan shorof.</p></section><div class="avatar-picker">${person(3,'idle',avatar)}<div><strong>Halo, ${esc(avatar)}!</strong><p><a href="#avatars">Avatar Studio →</a></p></div></div><h2>Pilih arena permainan</h2><div class="grid">${allowedGames.map(i=>`<a class="tile" href="#g${i}" style="--t:${['#dcebd9','#f6e4b9','#dce9f7','#f2d9e2'][i%4]}"><div class="emoji">${icons[i]}</div><h3>${names[i]}</h3><p>${i===0?'Fishing dan Express':desc[i]}</p><strong>Main →</strong></a>`).join('')}</div>`};
+shHome=function(){main.innerHTML=`<section class="hero"><h1>Shighat Match</h1><p>Pilih Fishing atau Express.</p><a href="#">← Beranda</a></section>${tiles(0,2)}`};
+route=function(){epoch++;stopCamera();games=[];let h=location.hash;if(h==='#g0')shHome();else if(h==='#sh0'||h==='#sh1'){shStart(+h.slice(3));soundToolbar()}else if(h==='#avatars')avatarStudio();else if(/^#g[12346]$/.test(h)){start(BANK[+h[2]]);let back=main.querySelector('.toolbar button');if(back)back.onclick=()=>{location.hash=''};soundToolbar()}else home()};
+$('menu').innerHTML='<a href="#">⌂ Beranda</a><small>ARENA PERMAINAN</small>'+allowedGames.map(i=>`<a href="#g${i}">${icons[i]} ${names[i]}</a>`).join('')+'<a href="#avatars">☺ Avatar Studio</a>';
+window.addEventListener('hashchange',route);
