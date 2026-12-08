@@ -1,45 +1,21 @@
-SHOROF LAND — PEMBARUAN ARENA GAME GABUNGAN
-=========================================
-Ini ZIP pembaruan untuk repo Shorofland yang telah ada, bukan ZIP seluruh
-repo. Jangan hapus file atau folder lama. Terutama assets/ dan arena/
-(yang tidak disertakan dalam unggahan sumber) harus tetap ada.
+SHOROF LAND — REVISI SHIGHAT EXPRESS REGULER
+===========================================
+Pembaruan ini untuk repository Shorofland yang sudah ada, bukan seluruh repo.
 
-CARA PASANG
-1. Backup repo Shorofland lama (GitHub > Code > Download ZIP).
-2. Ekstrak ZIP pembaruan ini. Buka repo yang dipakai shorofland.vercel.app.
-3. Add file > Upload files. Unggah index.html, app.js, data.js, style.css
-   serta seluruh folder arena-gabungan/ ke root repo. Pertahankan nama dan
-   lokasi folder. Jangan menimpa folder arena/ atau assets/.
-4. Commit changes. Vercel akan deploy ulang jika GitHub sudah terhubung.
-5. Setelah deploy berhasil, buka https://shorofland.vercel.app/ dan klik
-   Arena Game. URL baru yang diharapkan:
-   https://shorofland.vercel.app/arena-gabungan/
+PERUBAHAN
+- Shighat Express Gesture dihapus dari menu; tombol Shighat Express reguler membuka arena/ asli.
+- arena-gabungan/shighat.html sekarang hanya mengalihkan alamat lama ke arena/; tidak mengandung kode kamera, bank soal tambahan, atau MediaPipe.
+- Arabic Gesture Versus (versus.html dan versus-asli.html) tetap sama seperti versi pembaruan sebelumnya.
+- index.html, app.js, data.js dan style.css dari ZIP gabungan sebelumnya dipertahankan tanpa perubahan.
 
-PENGATURAN BUILD
-Pembaruan ini HTML/CSS/JS statis, tidak perlu npm baru atau database.
-Jangan salin package.json/tsconfig/vite.config dari Arabic Gesture Versus
-ke root Shorofland. Pertahankan konfigurasi deployment Shorofland lama.
-Jika proyek lama memakai proses build ke dist, pastikan folder
-arena-gabungan/ ikut disalin ke output deployment, beserta style.css,
-app.js, data.js dan seluruh aset lama. Untuk repo HTML statis, unggah
-langsung ke root sesuai petunjuk di atas.
+CARA PASANG (JIKA ZIP GABUNGAN SUDAH DIUNGGAH)
+1. Ekstrak ZIP ini.
+2. Buka folder arena-gabungan/ dalam repository GitHub Shorofland.
+3. Unggah dua file saja dari folder arena-gabungan/ hasil ekstrak: index.html dan shighat.html. Ganti file lama yang bernama sama.
+4. Commit changes. Pastikan Vercel berhasil deploy ulang.
+5. Buka Arena Game, pilih Shighat Express reguler, lalu pilih Shighat Express pada arena asli. Alamat shighat.html lama juga akan mengarah ke arena asli.
 
-ISI DAN BATASAN
-- index.html dan app.js: tautan Arena Game diarahkan ke arena-gabungan/.
-- data.js dan style.css: sama persis dengan file yang diunggah.
-- arena-gabungan/index.html: menu baru; permainan lama tetap di arena/.
-- shighat.html: mode klik/pinch, 10 soal contoh, urutan mengikuti modul
-  Tashrif Istilahi yang diunggah (madhi, mudhari', amr, mashdar, isim fa'il,
-  isim maf'ul), bukan klaim menyalin bank soal arena asli.
-- versus.html: implementasi lokal baru berdasarkan aturan README Arabic
-  Gesture Versus; 20 kalimat contoh, dua deck berbeda, 10 soal per pemain,
-  skor +10/+0, otomatis lanjut, tanpa timer, mouse/touch dan kamera.
-- versus-asli.html: iframe untuk versi asli arabversusdew.vercel.app,
-  dengan alternatif versi lokal apabila iframe/kamera diblokir browser.
-- Kamera memakai MediaPipe CDN; perlu HTTPS/localhost, internet dan izin
-  pengguna. Tidak mengirim atau menyimpan video melalui aplikasi.
-- Skor permainan baru belum diintegrasikan dengan XP Ruang Prestasi lama.
-- Uji sintaks dan simulasi DOM Chromium lulus untuk halaman utama,
-  Shighat (10 soal/100 poin), Versus (20 soal, benar/salah, hasil 100-90,
-  reset dan drag mouse). Navigasi HTTP langsung, kamera fisik, iframe
-  eksternal, aset/arena asli dan deployment Vercel belum teruji.
+Jika ZIP gabungan sebelumnya belum dipasang, unggah seluruh isi ZIP ini ke root repo lama, dengan struktur folder tetap. Jangan menghapus folder arena/ dan assets/ ataupun mengubah konfigurasi build lama.
+
+BATASAN
+Folder arena/ dan assets/ asli tidak disertakan dalam file sumber yang dikirim, sehingga harus tetap ada pada repository. ZIP ini tidak membangun ulang atau mengubah permainan asli di dalam arena/. Arabic Gesture Versus masih memerlukan HTTPS, izin kamera, dan internet untuk model deteksi. Skor Versus belum terhubung ke Ruang Prestasi. Deployment langsung dan kamera fisik tidak diuji.
