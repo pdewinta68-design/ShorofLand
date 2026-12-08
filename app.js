@@ -26,7 +26,7 @@ const oldGrade=gradeSh;gradeSh=function(ok){if(sh.locked)return;oldGrade(ok);if(
 const oldFlip=flipSh;flipSh=function(i){if(sh.locked)return;let prior=sh.open[0];oldFlip(i);if(prior!==undefined)react($('shboard'),3,sh.deck[prior].i===sh.deck[i].i)};
 function arenaRole(){let h=location.hash;return h==='#sh5'||h==='#g8'?5:Math.min(18,11+Number(h.slice(2)||1))}
 const oldRender=render;render=function(g){oldRender(g);let el=$('board'+g.i);if(el)el.insertAdjacentHTML('afterbegin',npc(arenaRole(),g.n>=g.qs.length?'good':'idle',g.n>=g.qs.length?'Permainan selesai!':'Ayo selesaikan tantangan ini!',games.length===2?(g.i?'Aisyah':'Zaid'):avatar))};
-const oldFinish=finish;finish=function(g,ok){oldFinish(g,ok);playSfx(ok?"correct":"wrong");react($('board'+g.i),arenaRole(),ok,games.length===2?(g.i?'Aisyah':'Zaid'):avatar)};
+const oldFinish=finish;finish=function(g,ok){oldFinish(g,ok);react($('board'+g.i),arenaRole(),ok,games.length===2?(g.i?'Aisyah':'Zaid'):avatar)};
  
 const roster=['Zaid','Aisyah','Umar','Maryam','Hasan','Fatimah','Ali','Khadijah','Yusuf','Hafshah','Bilal','Salma','Hamzah','Nadia','Faris','Hana'];
 const palette=['#44866b','#416c9d','#bf7750','#8b78ad','#c68a43','#267b83','#a64e68','#657b39'];
@@ -42,14 +42,4 @@ window.removeEventListener('hashchange',route);
 home=function(){main.innerHTML=`<section class="hero"><small>GAME BASED LEARNING • MTs</small><h1>Shorof Studio</h1><p>Dua petualangan kata Arab: memancing dan menyusun kereta tashrif.</p></section><div class="avatar-picker">${person(3,'idle',avatar)}<div><strong>Halo, ${esc(avatar)}!</strong><p>16 avatar • 8 warna</p><a href="#avatars">Avatar Studio →</a></div></div><h2>Pilih permainan</h2>${tiles(0,2)}`};
 route=function(){epoch++;stopCamera();games=[];switch(location.hash){case '#sh0':shStart(0);break;case '#sh1':shStart(1);break;case '#avatars':avatarStudio();break;default:home()}};
 $('menu').innerHTML='<a href="#">⌂ Beranda</a><small>PERMAINAN</small><a href="#sh0">🎣 Shighat Fishing</a><a href="#sh1">🚂 Shighat Express</a><a href="#avatars">☺ Avatar Studio</a>';
-window.addEventListener('hashchange',route);
-
-window.removeEventListener('hashchange',route);
-const allowedGames=[0,1,2,3,4,6];
-names[2]="Tebak Bina’ (Detektif)";
-function soundToolbar(){let t=main.querySelector('.toolbar');if(t&&!t.querySelector('[data-sfx]'))t.insertAdjacentHTML('beforeend',`<button data-sfx aria-pressed="${soundOn}" onclick="toggleSound()">${soundOn?'🔊 Sound ON':'🔇 Sound OFF'}</button>`)}
-home=function(){main.innerHTML=`<section class="hero"><small>GAME BASED LEARNING • MTs</small><h1>Shorof Studio</h1><p>Enam arena, tujuh permainan shorof.</p></section><div class="avatar-picker">${person(3,'idle',avatar)}<div><strong>Halo, ${esc(avatar)}!</strong><p><a href="#avatars">Avatar Studio →</a></p></div></div><h2>Pilih arena permainan</h2><div class="grid">${allowedGames.map(i=>`<a class="tile" href="#g${i}" style="--t:${['#dcebd9','#f6e4b9','#dce9f7','#f2d9e2'][i%4]}"><div class="emoji">${icons[i]}</div><h3>${names[i]}</h3><p>${i===0?'Fishing dan Express':desc[i]}</p><strong>Main →</strong></a>`).join('')}</div>`};
-shHome=function(){main.innerHTML=`<section class="hero"><h1>Shighat Match</h1><p>Pilih Fishing atau Express.</p><a href="#">← Beranda</a></section>${tiles(0,2)}`};
-route=function(){epoch++;stopCamera();games=[];let h=location.hash;if(h==='#g0')shHome();else if(h==='#sh0'||h==='#sh1'){shStart(+h.slice(3));soundToolbar()}else if(h==='#avatars')avatarStudio();else if(/^#g[12346]$/.test(h)){start(BANK[+h[2]]);let back=main.querySelector('.toolbar button');if(back)back.onclick=()=>{location.hash=''};soundToolbar()}else home()};
-$('menu').innerHTML='<a href="#">⌂ Beranda</a><small>ARENA PERMAINAN</small>'+allowedGames.map(i=>`<a href="#g${i}">${icons[i]} ${names[i]}</a>`).join('')+'<a href="#avatars">☺ Avatar Studio</a>';
 window.addEventListener('hashchange',route);
