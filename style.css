@@ -24,6 +24,3 @@
 .painted-angler{left:13%;top:10%;width:18%;height:23%;pointer-events:none}.painted-angler.celebrate::after,.painted-angler.disappointed::after{position:absolute;top:0;right:0;font-size:32px;content:'✨';filter:drop-shadow(0 2px 3px #fff)}.painted-angler.disappointed::after{content:'💧'}.fishbucket{left:5%;top:36%;background:#173e35b0;padding:4px 10px;border-radius:12px}.rival{right:3%;top:7%;background:#fff9dfbb;border-radius:18px;height:26%;padding:5px}.swimfish span{top:78%;font-size:clamp(14px,1.45vw,20px)}
 @media(max-width:600px){.pond::before{height:43%}.swimfish span{font-size:12px}.rival{width:20%}}
 @media(prefers-reduced-motion:reduce){.pond::after{animation:none}}
-
-/* V16: transparent illustrated NPC, without the old flat avatar panel. */
-.rival{background:none;box-shadow:none;top:5%;right:3%;height:31%;width:16%;padding:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.rival .npc-cute{display:block;object-fit:contain;width:100%;height:82%;filter:drop-shadow(0 5px 4px #173e3560);transform-origin:bottom center}.rival b{background:#fff9e9ef;color:#174c3b;padding:6px 10px;box-shadow:0 2px 8px #173e3540;white-space:nowrap;font-size:clamp(10px,1.2vw,15px)}@media(max-width:600px){.rival{width:23%;height:27%;right:2%}.rival b{padding:4px;font-size:10px}}

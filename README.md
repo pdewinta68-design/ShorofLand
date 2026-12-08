@@ -14,6 +14,3 @@ V14: ikan kartun SVG dengan sirip, mata, corak dan gradasi; ukuran desktop 9% le
 
 ## V15
 Ilustrasi pemandangan dan pemancing 2D bertekstur tersedia lokal sebagai fishing-landscape.webp. Pemancing utama menyatu dengan ilustrasi statis; ikan dan tali interaktif tetap terpisah. NPC menggunakan avatar lama. Efek suara dan dua permainan dari V14 dipertahankan. Tidak ada multiplayer online.
-
-
-V16: NPC Umar memakai ilustrasi karakter dari gambar referensi pengguna, dengan latar transparan dan animasi CSS. Tiga aset karakter tambahan disertakan sebagai cadangan, belum terhubung ke pemilih avatar.
