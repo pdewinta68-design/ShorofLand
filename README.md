@@ -1,3 +1,3 @@
-SHOROF LAND + STUDIO V16
+SHOROF LAND + Arena V18
 
-Deploy isi ZIP ke root repository Vercel, preset Other, tanpa build command. Beranda di index.html, game di arena/index.html. Paket rekonstruksi berbasis Shorof World V2 dan Studio V16, bukan salinan kode Shorof Land live. Progres lokal, tanpa akun online.
+Upload seluruh isi ZIP ke root repository Shorof Land. Arena berisi enam kategori dan tujuh game. Untuk memperbarui arena saja, ganti folder arena. Efek suara Web Audio memerlukan interaksi pengguna.
