@@ -1,3 +1,3 @@
-SHOROF LAND + Arena V18
+SHOROF LAND V20 — Visual Dhamir Match
 
-Upload seluruh isi ZIP ke root repository Shorof Land. Arena berisi enam kategori dan tujuh game. Untuk memperbarui arena saja, ganti folder arena. Efek suara Web Audio memerlukan interaksi pengguna.
+Upload seluruh isi ZIP ke root repository. Dhamir Match mencakup 14 soal visual, dua arah, dengan efek suara.
