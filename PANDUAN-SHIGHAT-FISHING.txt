@@ -1,0 +1,26 @@
+SHIGHAT FISHING — PILIHAN LEVEL SOAL
+====================================
+
+CARA MEMBUKA
+1. Buka Arena Game Shorof Land.
+2. Pilih Shighat Match.
+3. Pilih Shighat Fishing.
+
+PILIH LEVEL
+- Easy: latihan bentuk shighat dasar.
+- Normal: latihan wazan dan pembentukan kata.
+- Hard: latihan klasifikasi bina' dan dhamir.
+
+CARA BERMAIN
+1. Pilih satu level soal: Easy, Normal, atau Hard.
+2. Tekan Mulai memancing.
+3. Tangkap ikan yang membawa jawaban tepat.
+4. Selesaikan 10 soal untuk melihat hasil.
+5. Tekan Main lagi untuk mengulang level atau Pilih level lain.
+
+PERUBAHAN
+- Pemilih Materi sudah dihapus.
+- Mode VS NPC sudah dihapus.
+- Shighat Fishing sekarang hanya permainan solo.
+- Tidak ada skor lawan, panel NPC, atau waktu balasan NPC.
+- XP jawaban benar tetap ditambahkan ke penyimpanan XP Arena lama.

@@ -1,46 +1,66 @@
-SHOROF LAND — PAKET GABUNGAN + HAPUS KONTROL KAMERA/SUARA
+SHOROF LAND — CATATAN PERUBAHAN ZIP GABUNGAN TERBARU
 
-Pembaruan:
-- Tombol Aktifkan kamera dihapus dari permainan arena.
-- Tombol Matikan kamera dihapus dari permainan arena.
-- Tombol Sound ON/OFF dihapus dari permainan arena.
-- Instruksi gesture kamera, lapisan video kamera, dan kursor gesture dihapus.
-- Perubahan berlaku pada Shighat Match/Fishing, Shighat Express, Wazan Puzzle,
-  Tebak Bina’, Word Builder, Wazan Explorer, dan Dhamir Match.
-- Tombol Pilih mode/Kembali dan Layar penuh tetap tersedia.
-- Interaksi permainan menggunakan klik dan sentuhan.
-- Efek audio jawaban tetap menjadi umpan balik otomatis; tidak ada tombol Sound ON/OFF.
+DASAR PENGGABUNGAN
+- Paket dasar: Shorof Land dengan fitur Pasangkan Klasifikasi Tebak Bina'.
+- File website utama diperbarui menggunakan file terbaru yang diunggah:
+  app.js, data.js, index.html, dan style.css.
+- Seluruh folder assets/, arena/, dan arena-gabungan/ dari paket dasar dipertahankan.
+- Susun Kalimat Arab Player 1 tetap dipertahankan.
 
-Berkas yang diperbarui:
-- arena/app.js
+PERUBAHAN 1 — WAZAN PUZZLE
+- Latihan pilihan ganda pada Wazan Puzzle dihapus dari rute permainan.
+- Klik Wazan Puzzle sekarang langsung membuka Kereta Huruf Fi'il.
+- Mode Kereta Huruf Fi'il memiliki 10 soal per perjalanan.
+- Pemain menempatkan huruf ke gerbong Fa' fi'il, 'Ain fi'il, dan Lam fi'il.
+- Mendukung drag-and-drop dan klik kartu lalu gerbong.
+- Jawaban benar memberi +10 poin dan +10 XP.
+- Skor terbaik disimpan pada localStorage `shorof-wazan-train-best`.
+- Wazan Puzzle dikeluarkan dari pilihan Mixed Battle supaya bank pilihan ganda lama tidak dapat diakses melalui menu duel.
+
+PERUBAHAN 2 — SHIGHAT FISHING
+- Mode Solo/VS NPC dihapus; permainan sekarang hanya satu pemain.
+- Pemilih Materi dihapus seluruhnya.
+- Panel lawan, skor NPC, timer NPC, dan logika balasan NPC dihapus.
+- Menu awal hanya menyisakan pilihan level soal Easy, Normal, dan Hard.
+- Easy: bentuk shighat dasar.
+- Normal: wazan dan pembentukan kata.
+- Hard: klasifikasi bina' dan dhamir.
+- Satu sesi terdiri dari 10 soal.
+
+PERUBAHAN 3 — SHIGHAT EXPRESS
+- Ditambahkan modul Shighat Express Kereta Tashrif empat stasiun.
+- Stasiun 1: mengenali shighat.
+- Stasiun 2: menyusun enam gerbong dengan label.
+- Stasiun 3: melengkapi bentuk yang hilang.
+- Stasiun 4: menyusun enam bentuk tanpa label petunjuk.
+- Contoh kata dasar: كَتَبَ، نَصَرَ، فَتَحَ، ضَرَبَ.
+- Urutan gerbong: Fi'il Madhi, Fi'il Mudhari', Mashdar, Isim Fa'il, Isim Maf'ul, Fi'il Amr.
+- Mendukung klik, sentuh, drag-and-drop.
+- Hasil menampilkan waktu, skor, kesalahan, bintang, dan progres empat stasiun.
+- XP memakai penyimpanan Arena lama `shorof-game-xp`.
+
+PERUBAHAN 4 — BINA' DETECTIVE
+- Mode Pasangkan Klasifikasi tetap ada.
+- Materi Mudha'af, Mahmuz, Mitsal/Ajwaf, Naqis/Lafif tetap ada.
+- Kuis lama Bina' tetap ada.
+
+FILE MODUL BARU/DIUBAH
 - arena/fishing.js
+- arena/app.js
 - arena/index.html
-- arena/style.css
-- arena/sfx.js
-
-Fitur dan materi lain, avatar, progres/XP, assets, serta halaman Shorof Land tetap dipertahankan.
-
-FITUR BARU — KERETA HURUF FI'IL DI WAZAN PUZZLE
-- Wazan Puzzle kini membuka menu dua mode: pilihan ganda lama dan Kereta Huruf Fi'il.
-- Mode baru menyediakan tepat 10 soal tentang fa' fi'il, 'ain fi'il, dan lam fi'il.
-- Kosakata utama: فَتَحَ، حَسِبَ، حَمِدَ; kosakata tambahan: كَتَبَ، نَصَرَ، ضَرَبَ، جَلَسَ.
-- Pemain mengisi gerbong dengan drag-and-drop atau klik kartu lalu pilih gerbong.
-- Kereta bergerak saat jawaban benar; saat salah, kereta berhenti dan memberi petunjuk.
-- Jawaban benar menambah 10 poin dan 10 XP ke penyimpanan XP Arena lama.
-- Skor terbaik mode baru memakai localStorage terpisah: shorof-wazan-train-best.
-- Tidak menambahkan kamera, mikrofon, atau tombol Sound ON/OFF.
-
-Berkas tambahan:
 - arena/wazan-train.js
 - arena/wazan-train.css
-- arena/index.html (menautkan modul baru)
-- arena/app.js (navigasi Wazan Puzzle ke menu dua mode)
+- arena/shighat-express.js
+- arena/shighat-express.css
+- arena-gabungan/index.html
+- arena-gabungan/shighat.html
+- README.md
+- PANDUAN-INSTALASI.txt
+- PANDUAN-SHIGHAT-FISHING.txt
+- PANDUAN-KERETA-HURUF-FIIL.txt
+- PANDUAN-PATCH-SHIGHAT-EXPRESS.txt
 
-
-INTEGRASI KE DALAM ZIP GABUNGAN
-- File website utama index.html, app.js, data.js, dan style.css diperbarui menggunakan versi terbaru yang diunggah.
-- Modul Shighat Express Kereta Tashrif dari ZIP sebelumnya dipertahankan.
-- Modul Kereta Huruf Fi'il dibuat dan ditambahkan sebagai arena/wazan-train.js serta arena/wazan-train.css.
-- Wazan Puzzle kini membuka menu dua mode: pilihan ganda lama dan Kereta Huruf Fi'il.
-- Script dan stylesheet kedua game kereta ditautkan di arena/index.html.
-- Menu Arena Game Terpadu dan panduan pemasangan diperbarui.
+KONTROL
+- Tidak menambahkan tombol kamera atau Sound ON/OFF.
+- Kontrol kembali/pilih mode dan layar penuh tetap tersedia.
+- Efek suara jawaban otomatis yang lama tetap dipertahankan.

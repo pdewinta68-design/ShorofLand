@@ -1,0 +1,49 @@
+/* Bina' Detective matching exercise */
+.bina-hero{margin-bottom:16px}
+.bina-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 28px}
+.bina-mode-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;background:#fffdf6;color:#183e35;border:1px solid #dcd6c4;border-radius:20px;padding:22px;min-height:190px;box-shadow:0 8px 20px #183e3510}
+.bina-mode-card:hover,.bina-topic-card button:hover{transform:translateY(-2px)}
+.bina-mode-icon{font-size:38px}
+.bina-mode-card strong{font-size:20px}
+.bina-mode-card span:not(.bina-mode-icon){color:#58716a;font-weight:400}
+.bina-mode-card b{margin-top:auto;color:#24614f}
+.bina-topic-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.bina-topic-card{background:#fffdf6;border:1px solid #dcd6c4;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.bina-topic-card small{color:#6a8579;font-weight:800;letter-spacing:1px}
+.bina-topic-card h3{margin:0;font-size:18px}
+.bina-topic-card p{margin:0;color:#58716a;font-size:14px;line-height:1.5;flex:1}
+.bina-topic-card span{font-size:12px;color:#6a8579}
+.bina-topic-card button{padding:10px;font-size:13px;margin-top:5px}
+.bina-match-header{background:linear-gradient(120deg,#164e40,#397b65);color:white;border-radius:22px;padding:25px;margin-bottom:16px}
+.bina-match-header h1{font-size:clamp(25px,4vw,36px);margin:8px 0}
+.bina-match-header p{margin:0;color:#e4f0e8}
+.bina-tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 0 12px;margin-bottom:8px}
+.bina-tab{white-space:nowrap;background:#e7eee8;color:#214d40;border:1px solid #cbd8ce;padding:10px 14px;border-radius:999px}
+.bina-tab.active{background:#205d4c;color:#fff;border-color:#205d4c}
+.bina-theory{background:#f7f0df;border:1px solid #e0d4b8;border-radius:15px;padding:14px 17px;margin:12px 0 18px;color:#284d41}
+.bina-theory summary{font-weight:800;cursor:pointer}
+.bina-theory p{line-height:1.6;margin:10px 0 0}
+.bina-theory .bina-hint{font-size:13px;color:#6a7d72}
+.bina-match-panel{background:#fffdf6;border:1px solid #dcd6c4;border-radius:22px;padding:clamp(14px,3vw,24px);box-shadow:0 8px 20px #183e3510}
+.bina-match-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.bina-match-title h2{margin:0 0 4px}
+.bina-match-title p{margin:0;color:#668076;font-size:14px}
+.bina-progress-pill{background:#e7eee8;color:#285b49;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.bina-match-list{display:grid;gap:10px}
+.bina-match-row{display:grid;grid-template-columns:minmax(120px,.8fr) minmax(220px,1.2fr);gap:10px 16px;align-items:center;border:1px solid #e2ded3;border-radius:15px;padding:10px 14px;background:#fff}
+.bina-match-word{display:flex;align-items:center;gap:12px;min-width:0}
+.bina-row-number{display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;background:#f1f0e9;color:#62786d;border-radius:50%;font-size:12px;font-weight:800}
+.bina-match-word .arabic{font-size:34px;line-height:1.5;color:#173f35}
+.bina-match-select{width:100%;min-width:0;border:1px solid #d5d5d5;border-radius:999px;background:#fff;padding:12px 16px;color:#344b43}
+.bina-match-row.is-correct{border-color:#83b99a;background:#f5fbf5}
+.bina-match-row.is-wrong{border-color:#d9a39b;background:#fff8f6}
+.bina-row-feedback{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;padding:9px 12px;background:#f4f5ef;border-radius:10px;color:#36584b;font-size:13px;line-height:1.5}
+.bina-match-row.is-wrong .bina-row-feedback{background:#f9ece9;color:#77453e}
+.bina-row-feedback .arabic{font-size:21px}
+.bina-match-notice{padding:10px 12px;background:#f7f0df;border-radius:10px;color:#795a2e;font-size:14px}
+.bina-result{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;background:#e8f2e9;color:#245640;border-radius:13px;padding:14px;margin:16px 0}
+.bina-check-button{width:100%;margin-top:16px;padding:15px;border-radius:13px}
+.bina-footer-note{color:#6b8077;font-size:12px;line-height:1.5;margin:12px 2px}
+@media(max-width:900px){.bina-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bina-mode-grid{grid-template-columns:1fr}.bina-topic-grid{grid-template-columns:1fr 1fr}.bina-match-row{grid-template-columns:1fr;gap:8px}.bina-match-select{width:100%}.bina-match-title{align-items:flex-start;flex-direction:column}.bina-match-panel{padding:12px}.bina-match-word .arabic{font-size:32px}}
+@media(max-width:390px){.bina-topic-grid{grid-template-columns:1fr}.bina-tab{font-size:13px;padding:9px 11px}}
