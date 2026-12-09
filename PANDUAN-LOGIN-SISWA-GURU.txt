@@ -1,0 +1,13 @@
+SHOROF LAND — PANDUAN LOGIN SISWA/GURU
+======================================
+
+1. Saat membuka website, pengguna masuk ke halaman Gerbang Masuk.
+2. Pilih peran: Siswa atau Guru.
+3. Siswa mengisi nama dan kelas (VII, VIII, IX); nama sekolah opsional.
+4. Guru mengisi nama dan email; mata pelajaran opsional.
+5. Tekan “Masuk ke Shorof Land”. Beranda akan menampilkan tampilan sesuai peran.
+6. Siswa melihat XP, level, misi harian, dan kartu permainan. Guru melihat Mode Mengajar, Mode Proyektor, pilihan permainan kelas, dan panduan guru.
+7. Tombol Keluar menghapus profil lokal dan mengembalikan pengguna ke halaman login.
+8. Jika seseorang membuka /arena/ tanpa profil, website mengarahkannya ke halaman login terlebih dahulu.
+
+CATATAN: Ini adalah login profil lokal, bukan autentikasi online yang aman. Profil tersimpan pada browser/perangkat yang sama. Tidak ada verifikasi email/password, daftar akun online, atau sinkronisasi lintas perangkat. Supabase Auth + Row Level Security diperlukan untuk autentikasi dan pembatasan akses Siswa/Guru yang sesungguhnya.

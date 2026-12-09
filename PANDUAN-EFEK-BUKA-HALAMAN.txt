@@ -1,0 +1,9 @@
+SHOROF LAND — EFEK BUKA HALAMAN BUKU
+====================================
+
+- Dari login menuju beranda: halaman lama terlipat dan terbuka seperti lembar buku.
+- Dari beranda menuju Arena Game dan kembali: transisi halaman buku 3D.
+- Dari satu permainan ke permainan berikutnya: perubahan hash di Arena memicu animasi halaman lama terbalik dan membuka halaman baru.
+- Efek memakai CSS 3D transform, bayangan, sisi belakang kertas, dan perspektif.
+- Pengguna yang mengaktifkan “Reduce Motion” di sistem operasi mendapat transisi tanpa animasi 3D.
+- Di layar kecil, efek tetap aktif dengan ukuran menyesuaikan perangkat.

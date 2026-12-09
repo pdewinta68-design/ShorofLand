@@ -1,32 +1,29 @@
-PANDUAN INI ADALAH RIWAYAT VERSI SEBELUMNYA. Untuk fitur saat ini, baca PANDUAN-PEMBARUAN-AVATAR-KOPER-BUBBLE.txt.
+SHOROF LAND — FITUR TERBARU
+===========================
 
-SHOROF LAND — PANDUAN FITUR TERBARU
-===================================
+A. GERBANG MASUK DAN BERANDA
+- Halaman pertama wajib memilih peran Siswa atau Guru.
+- Siswa mengisi nama dan kelas; Guru mengisi nama dan email.
+- Beranda Siswa menampilkan XP, level, misi harian, permainan terakhir, dan daftar arena.
+- Beranda Guru menampilkan Mode Mengajar, mode proyektor, pilihan permainan untuk kelas, dan panduan guru.
+- Profil tersimpan di browser lokal. Lihat catatan autentikasi pada README.
 
-1. TEBAK BINA’
-- Buka Arena Game > Bina’ Detective.
-- Halaman hanya menampilkan empat materi: Mudha’af, Mahmuz, Mitsal dan Ajwaf, Naqis dan Lafif.
-- Pilih salah satu materi, tentukan klasifikasi kata pada tiap baris, lalu periksa jawaban.
+B. EFEK PERPINDAHAN HALAMAN
+- Efek halaman buku 3D pada login → beranda, beranda → arena, kembali ke beranda, dan perpindahan antar game.
+- Mendukung prefers-reduced-motion.
 
-2. WORD X-RAY (WORD BUILDER)
-- Buka Word Builder > Rakit Akar Kata / Word X-Ray.
-- Mesin menampilkan huruf satu per satu. Tekan huruf yang muncul, lalu pilih posisi Fa’ fi’il, ‘Ain fi’il, Lam fi’il (atau Lam pertama/kedua untuk Ruba’i).
-- Setelah semua huruf diidentifikasi, jalankan pemindaian. Mesin menampilkan jumlah huruf asli dan jenis Tsulatsi/Ruba’i Mujarrad.
+C. PERMAINAN YANG DIPERTAHANKAN
+- Shighat Fishing solo: Easy, Normal, Hard.
+- Shighat Express: kereta enam gerbong dan empat stasiun.
+- Wazan Puzzle: Kereta Huruf Fi’il.
+- Bina’ Detective: empat materi klasifikasi.
+- Word Builder: Word X-Ray dan Wazan Garden sesuai kode pada paket dasar.
+- Wazan Explorer: Wazan Bubble.
+- Dhamir Match, Avatar Studio, dan Arabic Movie Maker.
+- XP, musik, efek suara benar/salah, dan efek visual dari paket dasar tetap dipertahankan.
 
-3. WAZAN BUBBLE (WAZAN EXPLORER)
-- Buka Wazan Explorer > Wazan Bubble.
-- Amati kata Madhi-Mudhari’ dan pola bab.
-- Pilih gelembung Fathah, Kasrah, atau Dhammah, kemudian tekan Tembak gelembung.
-- Jawaban benar memecahkan gelembung sewarna dan memberi 10 XP; jawaban salah mengurangi nyawa. Tiga nyawa tersedia; selesaikan 10 ronde.
-- Suara pemandu dapat dipilih laki-laki/perempuan.
+D. MODE GURU
+- Tombol Mode Proyektor menyembunyikan panel samping untuk tampilan kelas lebih luas.
+- Tersedia tautan permainan untuk sesi kelas dan panduan alur pembelajaran.
 
-4. ARABIC MOVIE MAKER
-- Buka kartu Arabic Movie Maker di Arena Game.
-- Amati ilustrasi dan petunjuk bahasa Indonesia.
-- Susun kartu kata Arab dari kanan ke kiri dengan klik atau drag-and-drop.
-- Jawaban benar menghidupkan gerakan karakter dan membuka adegan berikutnya. Ada enam adegan.
-
-5. AUDIO DAN EFEK
-- Musik latar orisinal dimulai setelah interaksi pertama (klik/sentuhan/keyboard), mengikuti batasan autoplay browser.
-- Jawaban benar dan salah menghasilkan suara berbeda. Jawaban benar menampilkan sparkle dan efek confetti/star burst/particle burst; jawaban salah memberi animasi umpan balik.
-- Suara gender menggunakan text-to-speech Arab yang tersedia di browser/perangkat. Jika perangkat tidak memiliki suara Arab, browser dapat memakai suara fallback.
+CATATAN: ZIP ini adalah paket statis. Login lokal bukan verifikasi identitas guru/siswa yang aman. Supabase Auth + RLS diperlukan untuk akun online dan pembatasan peran yang sesungguhnya.

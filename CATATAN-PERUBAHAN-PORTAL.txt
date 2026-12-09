@@ -1,0 +1,14 @@
+PEMBARUAN SHOROF LAND — GERBANG SISWA/GURU & INTERACTIVE LEARNING BOOK
+
+1. Root index.html sekarang menjadi halaman pertama wajib login, bukan lagi langsung mengarahkan ke /arena/.
+2. Ditambahkan pemilihan peran Siswa/Guru dan profil lokal dengan penyimpanan browser.
+3. Beranda Siswa menampilkan XP, level, target harian, permainan terakhir, dan daftar game.
+4. Beranda Guru menampilkan Mode Mengajar, tautan mode proyektor, permainan untuk kelas, dan panduan sesi.
+5. Akses langsung ke /arena/ tanpa profil diarahkan ke gerbang login. Header Arena menampilkan nama/peran dan tombol Keluar.
+6. Ditambahkan animasi buka halaman buku 3D untuk navigasi root dan perpindahan game melalui hash.
+7. Ditambahkan mode proyektor untuk Guru.
+8. Semua permainan dan aset dalam ZIP dasar dipertahankan. XP lama tidak dihapus.
+
+BATASAN: login ini merupakan profil lokal, bukan autentikasi akun online. Untuk akun dan otorisasi guru/siswa yang aman dibutuhkan Supabase Auth + RLS. Website online belum diubah; ZIP harus diunggah ke GitHub lalu dideploy melalui Vercel.
+
+STATUS FILE SUMBER: Empat file root terbaru yang diunggah identik dengan root ZIP dasar. Panduan Avatar Plus/Sortir Koper yang diunggah hanya berisi dokumentasi; kode implementasinya tidak tersedia dalam lampiran, sehingga fitur itu tidak diklaim masuk ke paket ini.

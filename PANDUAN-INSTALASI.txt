@@ -1,22 +1,14 @@
-Untuk versi Avatar Plus terbaru, ikuti PANDUAN-PEMBARUAN-AVATAR-KOPER-BUBBLE.txt. Petunjuk di bawah merupakan riwayat versi lama.
-
-SHOROF LAND — ARENA GAME + WAZAN GARDEN
+SHOROF LAND — PANDUAN INSTALASI LOGIN & INTERACTIVE LEARNING BOOK
+==================================================================
 
 1. Cadangkan repository GitHub yang terhubung ke Vercel.
-2. Ekstrak ZIP. Unggah isi ZIP (bukan ZIP-nya) ke root repository.
-3. Timpa file dengan nama yang sama; pertahankan struktur arena/, arena-gabungan/, assets/ dan konfigurasi build lama.
-4. Commit changes. Setelah Vercel sukses deploy, buka shorofland.vercel.app dan tekan Ctrl+F5.
+2. Ekstrak ZIP terbaru.
+3. Unggah seluruh ISI ZIP ke root repository, bukan ZIP sebagai satu file.
+4. Timpa file yang bernama sama. Pertahankan folder arena/, arena-gabungan/, assets/, serta konfigurasi Vercel yang sudah ada.
+5. Commit changes dan tunggu deployment Vercel selesai.
+6. Buka https://shorofland.vercel.app/ dan tekan Ctrl+F5.
+7. Halaman pertama menampilkan pilihan peran Siswa/Guru. Setelah masuk, beranda akan disesuaikan dengan peran.
+8. Akses langsung ke /arena/ tanpa profil akan diarahkan ke login. Tombol Keluar menghapus profil lokal.
+9. Navigasi beranda dan permainan memakai efek buka halaman buku 3D.
 
-Website langsung membuka Arena Game. Menu Arena Game Terpadu lama otomatis dialihkan ke Arena Game. Arabic Movie Maker tersedia sebagai kartu permainan untuk menyusun adegan cerita Arab.
-Word Builder > Rakit Akar Kata atau Wazan Garden.
-Wazan Garden: pilih pot, pilih pola madhi dan mudhari', tanam & siram, lalu panen buah. 15 XP per panen pertama. Enam tanaman tersimpan secara lokal.
-Tidak perlu memasang patch lama lagi. Data pengguna yang ada tidak direset.
-
-
-PEMBARUAN PERMAINAN TERBARU
-1. Unggah seluruh isi ZIP terbaru ke root repository, timpa file yang sama.
-2. Pastikan folder arena/ ikut terunggah, termasuk new-features.js, new-features.css, dan global-audio.js.
-3. Commit changes dan tunggu Vercel selesai deployment.
-4. Musik latar dimulai setelah klik/sentuhan pertama karena browser membatasi autoplay.
-5. Suara pelafalan gender memakai fitur text-to-speech browser; ketersediaan suara Arab bergantung pada perangkat/browser.
-6. Wazan Explorer sekarang Wazan Bubble; Word Builder > Rakit Akar Kata sekarang Word X-Ray; kartu Susun Kalimat Arab diarahkan ke Arabic Movie Maker.
+CATATAN LOGIN: profil Siswa/Guru pada paket ini disimpan lokal di browser. Belum ada autentikasi online, verifikasi email/password, database kelas, atau sinkronisasi lintas perangkat. Untuk login aman diperlukan Supabase Auth dan Row Level Security.

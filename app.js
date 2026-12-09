@@ -1,3 +1,2 @@
 'use strict';
-// One canonical arena; old academic links no longer open learning pages.
-location.replace('arena/');
+// Legacy entry point retained for compatibility. The role-aware portal is initialized by portal.js.

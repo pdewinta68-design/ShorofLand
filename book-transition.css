@@ -1,0 +1,13 @@
+/* Page-turn transition inspired by opening a paper book */
+.book-turn-stage{position:fixed;inset:0;z-index:99999;perspective:1800px;pointer-events:none;overflow:hidden;background:rgba(15,39,31,.10)}
+.book-turn-sheet{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;box-shadow:16px 0 35px rgba(25,42,31,.25);will-change:transform;animation:shorofBookTurn .78s cubic-bezier(.66,.03,.25,1) forwards}
+.book-turn-front,.book-turn-back{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.book-turn-front{background:#f7f0df;color:#203b35;padding:0;box-shadow:inset -14px 0 22px rgba(66,48,23,.12)}
+.book-turn-front>*{max-height:100%;overflow:hidden}
+.book-turn-back{transform:rotateY(180deg);background:linear-gradient(90deg,#d5c29b 0,#f8f1df 7%,#fffaf0 52%,#e7d8b7 100%);border-left:12px solid #b18a4c;box-shadow:inset 14px 0 24px rgba(76,54,26,.13)}
+.book-turn-back:after{content:"✦  SHOROF LAND  ✦";position:absolute;inset:0;display:grid;place-items:center;font:900 13px Georgia,serif;letter-spacing:4px;color:rgba(35,83,62,.35)}
+.book-turn-sheet:before{content:"";position:absolute;z-index:3;right:0;top:0;bottom:0;width:42px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.46),rgba(95,70,34,.18));backface-visibility:hidden}
+.book-page-arrival{transform-origin:left center;animation:shorofBookArrival .68s cubic-bezier(.2,.8,.2,1) both}
+@keyframes shorofBookTurn{0%{transform:rotateY(0deg);filter:brightness(1)}42%{transform:rotateY(-68deg);filter:brightness(.92)}75%{transform:rotateY(-145deg);filter:brightness(.84)}100%{transform:rotateY(-180deg);filter:brightness(.8)}}
+@keyframes shorofBookArrival{0%{opacity:.35;transform:perspective(1400px) rotateY(12deg) translateX(22px)}100%{opacity:1;transform:perspective(1400px) rotateY(0) translateX(0)}}
+@media(prefers-reduced-motion:reduce){.book-turn-stage{display:none!important}.book-page-arrival{animation:none!important}}
