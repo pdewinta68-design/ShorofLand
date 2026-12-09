@@ -10,7 +10,7 @@ const B=[
 ];
 const words=[['نَصَرَ','نصر','menolong'],['فَتَحَ','فتح','membuka'],['كَتَبَ','كتب','menulis'],['حَمِدَ','حمد','memuji'],['جَلَسَ','جلس','duduk'],['دَحْرَجَ','دحرج','menggelindingkan'],['زَلْزَلَ','زلزل','mengguncangkan'],['بَعْثَرَ','بعثر','menghamburkan'],['زَخْرَفَ','زخرف','menghias'],['بَسْمَلَ','بسمل','mengucapkan basmalah']];
 const seed=shuffle(['فَعَلَ','فَعِلَ','فَعُلَ']), water=shuffle(['يَفْعُلُ','يَفْعِلُ','يَفْعَلُ']);
-const key='shorof-word-garden-v1'; let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{};
+const gardenProfile=(()=>{try{return JSON.parse(localStorage.getItem('shorofland-profile-v1')||'null')}catch{return null}})(); const gardenIdentity=encodeURIComponent(String(gardenProfile?.email||'guest').trim().toLowerCase()); const key='shorof-word-garden-v1:'+gardenIdentity; let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{};
 let plot=0,selSeed='',selWater='',msg='',status='',growing=false,root=null;
 function keep(){try{localStorage.setItem(key,JSON.stringify(saved))}catch{}}
 function award(n){xp+=n;points()}

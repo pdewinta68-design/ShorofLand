@@ -128,8 +128,12 @@ function binaCheckMatch(groupId) {
   }
   state.correct = group.items.filter((item, i) => state.answers[i] === item.type).length;
   state.checked = true;
+  try {
+    group.items.forEach((item, i) => window.ShoroStudentStore?.recordAnswer(state.answers[i] === item.type, 5));
+  } catch (_) {}
 
-  const bestKey = "shorof-bina-match-best-" + groupId;
+  const activeEmail = encodeURIComponent(String(window.SHOROF_PROFILE?.email || 'guest').trim().toLowerCase());
+  const bestKey = "shorof-bina-match-best-" + activeEmail + "-" + groupId;
   let previousBest = 0;
   try { previousBest = Number(localStorage.getItem(bestKey)) || 0; } catch {}
   const gained = Math.max(0, state.correct - previousBest) * 5;

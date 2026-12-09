@@ -16,8 +16,12 @@
   const positionNames = ["Fa' fi'il","'Ain fi'il","Lam fi'il"];
   let state = null;
 
+  function bestKey() {
+    const email = encodeURIComponent(String(window.SHOROF_PROFILE?.email || 'guest').trim().toLowerCase());
+    return `shorof-wazan-train-best-5q:${email}`;
+  }
   function bestScore() {
-    try { return Number(localStorage.getItem("shorof-wazan-train-best-5q")) || 0; }
+    try { return Number(localStorage.getItem(bestKey())) || 0; }
     catch { return 0; }
   }
   function toolbar() {
@@ -159,7 +163,7 @@
   function finish() {
     const old = bestScore();
     const best = Math.max(old,state.score);
-    try { localStorage.setItem("shorof-wazan-train-best-5q",String(best)); } catch {}
+    try { localStorage.setItem(bestKey(),String(best)); } catch {}
     main.innerHTML = `${toolbar()}
       <section class="wt-result">
         <div class="wt-result-train">🚂</div>

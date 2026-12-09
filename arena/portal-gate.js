@@ -3,7 +3,7 @@
   const KEY='shorofland-profile-v1';
   let profile=null;
   try { profile=JSON.parse(localStorage.getItem(KEY)||'null'); } catch (_) {}
-  if (!profile || !profile.name || !['siswa','guru'].includes(profile.role)) {
+  if (!profile || !profile.name || !profile.email || !['siswa','guru'].includes(profile.role)) {
     const next=location.pathname+location.search+location.hash;
     location.replace('/?next='+encodeURIComponent(next));
     return;

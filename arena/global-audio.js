@@ -55,6 +55,9 @@
   const baseSfx=window.playSfx;
   window.playSfx=function(kind){
     if(typeof baseSfx==='function')baseSfx(kind);
+    if(kind==='correct'||kind==='wrong'){
+      try{window.ShoroStudentStore?.recordAnswer(kind==='correct',Number(window.__shorofAnswerPoints)||10)}catch{}
+    }
     if(kind==='correct')successFx();
     else if(kind==='win'||kind==='combo')winFx();
     else if(kind==='wrong')wrongFx();

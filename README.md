@@ -40,3 +40,13 @@ File JavaScript diperiksa dengan `node --check`. Pengujian browser lokal tidak d
 - Dhamir Match berisi 5 soal acak per sesi.
 - Saat situs dibuka kembali atau halaman Arena dimuat ulang, sesi permainan kembali ke halaman awal dan soal aktif dimulai dari nomor 1. XP, rekor, dan hasil koleksi kebun tetap disimpan.
 - Tautan permainan dari kartu beranda memakai parameter satu kali `launch=1`; parameter dibersihkan setelah permainan dibuka.
+
+
+## Pembaruan: Wazan Jungle Adventure dan profil siswa per email
+
+- Wazan Explorer (#g4) dikembangkan menjadi Wazan Jungle Adventure dengan enam zona bab, dadu 1–6, 10 soal, petak khusus, XP, koin, bintang, dan pembahasan.
+- Avatar Studio Plus tetap tersedia dengan kostum dan aksesori yang disimpan per email; jalur avatar penjelajah berjalan tidak diaktifkan kembali.
+- Login siswa kini meminta email; XP, level, skor, nilai, koin, dan bintang dipisahkan per email pada browser/perangkat yang sama.
+- Sesi permainan yang belum selesai dimulai ulang saat dibuka kembali; progres akun tetap tersimpan.
+- XP global dari profil lama tanpa email dapat dimigrasikan satu kali jika nama dan kelas cocok dengan profil baru.
+- Lihat `PANDUAN-WAZAN-JUNGLE-EMAIL-SISWA.txt` untuk petunjuk dan batasan login lokal.

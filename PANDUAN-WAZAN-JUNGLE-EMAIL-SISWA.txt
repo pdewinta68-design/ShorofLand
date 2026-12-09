@@ -1,0 +1,67 @@
+PANDUAN PEMBARUAN — WAZAN JUNGLE ADVENTURE & PROFIL EMAIL SISWA
+================================================================
+
+A. WAZAN EXPLORER — WAZAN JUNGLE ADVENTURE
+-----------------------------------------
+Wazan Explorer (#g4) kini menggunakan board game petualangan original Shorof Land.
+Permainan lain tetap dipertahankan.
+
+Enam zona:
+1. Bab 1: فَعَلَ – يَفْعُلُ (نَصَرَ – يَنْصُرُ)
+2. Bab 2: فَعَلَ – يَفْعِلُ (ضَرَبَ – يَضْرِبُ)
+3. Bab 3: فَعَلَ – يَفْعَلُ (فَتَحَ – يَفْتَحُ)
+4. Bab 4: فَعِلَ – يَفْعَلُ (حَمِدَ – يَحْمَدُ)
+5. Bab 5: فَعُلَ – يَفْعُلُ (كَرُمَ – يَكْرُمُ)
+6. Bab 6: فَعِلَ – يَفْعِلُ (حَسِبَ – يَحْسِبُ)
+
+Alur:
+- Pilih Easy, Normal, atau Hard.
+- Lempar dadu 1–6; pion avatar bergerak pada jalur berkelok.
+- Petak menentukan zona/bab dan soal yang muncul.
+- Ada 10 soal per sesi.
+- Variasi soal: tebak mudhari', tentukan bab, lengkapi pola, cocokkan madhi–mudhari', dan temukan kesalahan pasangan.
+- Petak khusus: bonus koin, jebakan, gerbang bab, dan peti harta.
+- Setelah menjawab, pembahasan pola wazan ditampilkan.
+- Jawaban benar memberi XP, skor sesi, koin, dan bintang sesuai tingkat kesulitan.
+- Animasi dadu, pion, magic dust, sparkling/confetti, efek benar/salah, serta backsound menggunakan sistem audio Shorof Land.
+
+B. LOGIN EMAIL SISWA DAN PROFIL TERPISAH
+----------------------------------------
+- Form Siswa meminta nama, email, dan kelas.
+- Email dinormalisasi ke huruf kecil dan menjadi identitas profil.
+- Email yang sama membuka kembali progres siswa yang sama.
+- Email berbeda membuat profil progres yang berbeda.
+- Jika profil lama tanpa email masih tersimpan, XP dan pilihan avatar/kostum lama dipindahkan satu kali hanya jika nama dan kelas cocok dengan siswa yang pertama kali memakai email tersebut.
+- Dashboard menampilkan XP, level, skor kumulatif, nilai persentase, koin, dan bintang.
+- Avatar Studio tetap tersedia dengan pilihan model baju, celana, sepatu, rambut/jilbab, aksesori, warna, dan nama panggilan; kostum/avatar tersimpan per email siswa. Jalur avatar penjelajah yang berjalan di bagian atas halaman tidak ditampilkan.
+- Nilai dihitung dari jawaban benar dibagi seluruh jawaban yang tercatat.
+- Wazan Garden, rekor Kereta Huruf Fi'il, rekor Bina' Detective, dan rekor Wazan Jungle disimpan terpisah berdasarkan email.
+- Sesi permainan yang belum selesai tidak disimpan; ketika permainan dibuka kembali, sesi dimulai dari awal. XP, nilai, dan hadiah akun tetap tersimpan.
+
+PENTING — BATASAN LOGIN
+-----------------------
+Versi ini menggunakan email sebagai identitas profil lokal di browser/perangkat.
+Ini bukan autentikasi email online: tidak ada verifikasi email, kata sandi, atau
+sinkronisasi lintas perangkat. Siapa pun yang mengetik email yang sama pada
+browser/perangkat yang sama dapat membuka profil lokal tersebut.
+
+Untuk akun siswa yang aman dan dapat digunakan di perangkat berbeda, hubungkan
+proyek ke Supabase Auth + database dan aktifkan kebijakan Row Level Security.
+Jangan menaruh service-role key Supabase di kode frontend.
+
+C. FILE BARU / DIPERBARUI
+-------------------------
+- student-data.js: penyimpanan profil dan statistik per email.
+- arena/wazan-jungle.js: logika board game Wazan Jungle.
+- arena/wazan-jungle.css: papan, zona, pion, dadu, dan responsivitas.
+- portal.js / portal.css: login email dan dashboard statistik.
+- arena/app.js / arena/global-audio.js: XP dan pencatatan hasil per akun.
+- arena/bina-match.js / arena/word-garden.js / arena/wazan-train.js:
+  pemisahan rekor dan progres berdasarkan email.
+- arena/index.html: memuat stylesheet dan script baru.
+
+D. DEPLOY
+---------
+Proyek merupakan situs statis. Ekstrak ZIP ke root repository GitHub, pertahankan
+struktur folder, commit, lalu tunggu deployment Vercel. Tidak diperlukan npm build
+khusus selama repository tetap memakai konfigurasi static/Vite yang telah ada.
