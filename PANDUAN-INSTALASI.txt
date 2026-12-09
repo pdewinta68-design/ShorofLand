@@ -1,3 +1,5 @@
+Untuk versi Avatar Plus terbaru, ikuti PANDUAN-PEMBARUAN-AVATAR-KOPER-BUBBLE.txt. Petunjuk di bawah merupakan riwayat versi lama.
+
 SHOROF LAND — ARENA GAME + WAZAN GARDEN
 
 1. Cadangkan repository GitHub yang terhubung ke Vercel.

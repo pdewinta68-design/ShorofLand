@@ -1,0 +1,52 @@
+SHOROF LAND — AVATAR PLUS / SORTIR KOPER / WAZAN BUBBLE
+=====================================================
+Paket gabungan berdasarkan SHOROF_LAND_FINAL_GABUNGAN_WAZAN_BUBBLE_WORD_XRAY_MOVIE_MAKER.zip,
+yang sesuai dengan README dan file root terbaru yang diunggah. Seluruh berkas
+paket dasar dipertahankan kecuali perubahan kode/dokumentasi yang dijelaskan.
+
+1. AVATAR STUDIO
+- Pilih salah satu dari 16 nama karakter; nama panggilan dapat disesuaikan.
+- 4 model baju, 4 model celana, 3 model sepatu, 4 model rambut ikhwan,
+  3 model jilbab akhwat, 5 aksesori dan opsi tanpa aksesori.
+- 10 warna masing-masing bagian. Warna rambut/jilbab terpisah dari baju.
+- Avatar penjelajah 2D bergerak bolak-balik di jalur khusus pada semua halaman
+  Arena Game, tidak menutupi tombol permainan. Tombol Jeda/Lanjut jalan tersedia.
+- Kostum dan nama panggilan disimpan otomatis pada browser (localStorage).
+  Pilihan karakter lama dan XP tidak dihapus. Tidak menambah login/cloud save.
+
+2. WORD BUILDER — SORTIR KOPER WAZAN
+- Menggantikan Word X-Ray (mesin pemindai lama) dengan tema bandara, monitor,
+  konveyor bergerak, koper kata Arab, dan enam gerbang sortir.
+- 10 koper per sesi dari bank 12 pasangan madhi–mudhari'; setiap sesi mencakup
+  keenam bab Tsulatsi Mujarrad, dengan tambahan empat kata acak.
+- Pilih jalur sesuai pasangan wazan; koper yang benar meluncur ke gerbang.
+- +10 XP pada jawaban benar percobaan pertama. Salah dapat dikoreksi tanpa XP.
+- Wazan Garden tetap tersedia. Latihan Ruba'i khusus Word X-Ray lama tidak
+  lagi ditampilkan karena mode tersebut diganti dengan latihan enam bab.
+
+3. WAZAN EXPLORER — WAZAN BUBBLE
+- Gerakkan penembak gurita dengan panah kiri/kanan laptop, tombol Kiri/Kanan,
+  atau klik/sentuh kolom gelembung. Ada tujuh kolom dan garis bidik.
+- Panah bawah memilih peluru berikutnya; panah atas menembak. Enter/spasi
+  dapat menembak ketika fokus bukan pada tombol interaktif. Tombol Tembak juga ada.
+- Peluru bergerak ke gelembung terbawah kolom yang dibidik. Peluru dan sasaran
+  harus sesuai harakat 'ain fi'il pada mudhari'. Jawaban benar +10 XP.
+- Jika peluru benar tetapi sasaran berbeda, bidik ulang tanpa kehilangan nyawa.
+  Peluru harakat salah mengurangi satu nyawa. Tiga nyawa, sepuluh ronde.
+- Pilihan peluru Fathah/Kasrah/Dhammah dan suara pemandu dipertahankan.
+
+4. INSTALASI
+Cadangkan repo GitHub. Ekstrak ZIP dan unggah seluruh ISINYA ke root repo
+Shorof Land, pertahankan struktur folder. Timpa file yang namanya sama.
+Jangan hapus folder atau konfigurasi deploy yang sudah ada. Commit changes;
+setelah deploy Vercel selesai, tekan Ctrl+F5. Tidak perlu memasang patch lama.
+
+5. PENGUJIAN DAN BATASAN
+Node --check untuk seluruh JavaScript. Chromium headless dengan HTML/CSS/JS
+lokal disisipkan ke halaman uji dan localStorage simulasi karena navigasi URL
+lokal/HTTPS pengujian diblokir. Lulus: avatar dan penyimpanan simulasi, 10 koper
+(90/100 setelah satu koreksi), 10 ronde bubble (100/100), kontrol panah,
+akses semua rute permainan lama, serta tampilan Avatar Studio lebar 390 px.
+Deployment Vercel, pengujian fisik perangkat sentuh/audio, dan browser nyata
+pengguna belum dilakukan. Audio Web Audio dari ZIP dasar dipertahankan;
+paket audio MP3/WAV terpisah tidak diintegrasikan karena bukan permintaan ini.

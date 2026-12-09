@@ -1,3 +1,16 @@
+# Shorof Land — Avatar Plus, Sortir Koper Wazan & Wazan Bubble
+
+Versi ini memakai satu Arena Game. Pembaruan utama:
+- Avatar Studio: 16 karakter, nama panggilan, pilihan model dan warna pakaian, rambut, jilbab, sepatu dan aksesori; avatar berjalan pada semua halaman arena.
+- Word Builder: **Sortir Koper Wazan** (10 soal enam bab Tsulatsi Mujarrad) menggantikan Word X-Ray. Wazan Garden tetap tersedia. Latihan Ruba’i pada Word X-Ray lama tidak lagi ditampilkan.
+- Wazan Explorer: penembak bergerak kiri/kanan, garis bidik, kontrol keyboard dan sentuhan, animasi peluru menuju sasaran.
+- Shighat Fishing solo tiga level, Shighat Express, Kereta Huruf Fi’il, empat klasifikasi Bina’, Dhamir Match, Arabic Movie Maker, XP, penyimpanan lokal, dan audio lama dipertahankan.
+
+## Instalasi dan pengujian
+Baca `PANDUAN-PEMBARUAN-AVATAR-KOPER-BUBBLE.txt`. Panduan ini menggantikan petunjuk yang masih menyebut Word X-Ray pada dokumen lama. Website Vercel belum diubah langsung.
+
+## Riwayat versi sebelumnya (arsip, bukan petunjuk fitur saat ini)
+
 # Shorof Land — Arena Game + Wazan Garden
 
 Paket gabungan dari ZIP terakhir (41 file) dan pembaruan Word Builder. Beranda langsung menuju `/arena/`. Alamat lama `/arena-gabungan/` dialihkan ke arena yang sama; Susun Kalimat Arab telah ditingkatkan menjadi Arabic Movie Maker yang tersedia sebagai kartu di Arena Game. Menu Ruang Belajar, Laboratorium, Galeri, Studio Bahasa, Perkembangan, Ruang Guru, dan peta akademik lama tidak ditampilkan. Data dan aset lama dipertahankan agar tidak mengganggu sumber/pembaruan berikutnya, tetapi tidak dimuat sebagai halaman akademik.

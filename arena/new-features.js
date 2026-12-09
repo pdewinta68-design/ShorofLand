@@ -1,4 +1,4 @@
-/* Shorof Land: Wazan Bubble, Word X-Ray, Arabic Movie Maker, and Bina' menu refinements. */
+/* Shorof Land: Wazan Bubble, Sortir Koper Wazan, Arabic Movie Maker, and Bina' menu refinements. */
 (() => {
   const $ = id => document.getElementById(id);
   const escHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -34,52 +34,20 @@
     };
   }
 
-  // ---------- WORD BUILDER: Word X-Ray scanner replaces drag-to-build root exercise ----------
-  const scannerWords = [
-    {word:'نَصَرَ',root:['ن','ص','ر'],meaning:'menolong',type:'Tsulatsi Mujarrad'},
-    {word:'فَتَحَ',root:['ف','ت','ح'],meaning:'membuka',type:'Tsulatsi Mujarrad'},
-    {word:'كَتَبَ',root:['ك','ت','ب'],meaning:'menulis',type:'Tsulatsi Mujarrad'},
-    {word:'حَمِدَ',root:['ح','م','د'],meaning:'memuji',type:'Tsulatsi Mujarrad'},
-    {word:'جَلَسَ',root:['ج','ل','س'],meaning:'duduk',type:'Tsulatsi Mujarrad'},
-    {word:'دَحْرَجَ',root:['د','ح','ر','ج'],meaning:'menggelindingkan',type:'Ruba’i Mujarrad'},
-    {word:'زَلْزَلَ',root:['ز','ل','ز','ل'],meaning:'mengguncangkan',type:'Ruba’i Mujarrad'},
-    {word:'بَعْثَرَ',root:['ب','ع','ث','ر'],meaning:'menghamburkan',type:'Ruba’i Mujarrad'},
-    {word:'زَخْرَفَ',root:['ز','خ','ر','ف'],meaning:'menghias',type:'Ruba’i Mujarrad'},
-    {word:'بَسْمَلَ',root:['ب','س','م','ل'],meaning:'mengucapkan basmalah',type:'Ruba’i Mujarrad'}
-  ];
-  const scannerPositions = n => n===3 ? ["Fa’ fi’il","‘Ain fi’il","Lam fi’il"] : ["Fa’ fi’il","‘Ain fi’il","Lam fi’il pertama","Lam fi’il kedua"];
-  let scanner = null;
-  function scannerHome() {
-    main.innerHTML = `${toolbar('#g3')}<section class="wg-banner xray-banner"><div><small>WORD BUILDER • MESIN PEMINDAI</small><h1>🔬 Word X-Ray</h1><p>Kenali huruf asli kata Arab melalui mesin pemindai. Temukan jumlah huruf dan jenis mujarradnya.</p></div><div class="wg-count">10 kata</div></section><section class="panel xray-guide"><h2>Petunjuk pemindaian</h2><ol><li>Perhatikan kata Arab yang masuk ke mesin.</li><li>Tekan huruf akar satu per satu.</li><li>Pilih posisi setiap huruf: fa’, ‘ain, atau lam fi’il.</li><li>Setelah semua huruf dikenali, tekan <b>Jalankan pemindaian</b>.</li><li>Mesin menampilkan jumlah huruf asli dan jenis kata.</li></ol><p>Latihan berisi 5 kata Tsulatsi Mujarrad dan 5 kata Ruba’i Mujarrad. Tidak ada materi Mazid.</p><button class="xray-start" onclick="xrayStart()">Nyalakan mesin →</button></section>`;
+  // Airport conveyor: six bab, one animated suitcase per challenge.
+  let baggage=null;
+  function scannerHome(){
+    main.innerHTML=`${toolbar('#g3')}<section class="airport-hero"><small>WORD BUILDER • BANDARA WAZAN</small><h1>✈️ Sortir Koper Wazan</h1><p>Jadilah petugas bandara. Baca pasangan madhi–mudhari’, lalu kirim koper ke jalur bab yang benar.</p></section><section class="panel"><h2>Cara bermain</h2><p>10 koper datang lewat konveyor. Baca harakat ‘ain fi’il pada kedua bentuk, pilih jalur 1–6, dan koper meluncur menuju gerbang. +10 XP untuk jawaban benar pada percobaan pertama. Koper yang salah dapat dicoba lagi.</p><p>Latihan khusus enam bab Tsulatsi Mujarrad.</p><button onclick="airportStart()">Mulai sortir →</button></section>`;
   }
-  function scannerStart() {
-    scanner = {list:shuffle([...scannerWords]),n:0,score:0,selected:null,assignments:[],scanIndex:1,result:null,message:''};
-    scannerQuestion();
+  function airportStart(){const extra=[{madhi:'كَتَبَ',mudhari:'يَكْتُبُ',bab:1},{madhi:'جَلَسَ',mudhari:'يَجْلِسُ',bab:2},{madhi:'ذَهَبَ',mudhari:'يَذْهَبُ',bab:3},{madhi:'سَمِعَ',mudhari:'يَسْمَعُ',bab:4},{madhi:'حَسُنَ',mudhari:'يَحْسُنُ',bab:5},{madhi:'وَرِثَ',mudhari:'يَرِثُ',bab:6}];baggage={list:shuffle([...babData,...shuffle(extra).slice(0,4)]),n:0,score:0,attempts:0,selected:null,done:false,busy:false,msg:''};airportRender()}
+  function airportRender(){
+    if(baggage.n===10){main.innerHTML=`${toolbar('#g3')}<section class="panel airport-result"><h1>🏆 Semua koper sampai!</h1><p>Skor ${baggage.score}/100 • 10 koper tersortir</p><button onclick="airportStart()">Main lagi</button></section>`;playSfx('win');return}
+    const q=baggage.list[baggage.n];
+    main.innerHTML=`${toolbar('#g3')}<section class="airport-hero"><small>TERMINAL SHOROF • KOPER ${baggage.n+1}/10</small><h1>Sortir Koper Wazan</h1><p>Skor ${baggage.score} • Temukan bab kata ini.</p></section><progress max="10" value="${baggage.n}"></progress><section class="airport-scene"><div class="airport-wall"><span>✈️ DEPARTURES</span><span>TERMINAL 06</span></div><div class="airport-machine"><div class="airport-screen"><small>MONITOR KOPER</small><div lang="ar" class="arabic">${q.madhi} — ${q.mudhari}</div><div>Perhatikan harakat ‘ain fi’il</div></div><div class="airport-lights"><i></i><i></i></div></div><div class="airport-belt"><div class="airport-suitcase ${baggage.done?'arrived':''}"><i></i><span lang="ar">${q.madhi}</span></div></div><div class="airport-gates">${babData.map(d=>`<button class="airport-gate ${baggage.selected===d.bab?(baggage.done?'good':'wrong'):''}" onclick="airportChoose(${d.bab})" ${baggage.done||baggage.busy?'disabled':''}><small>JALUR ${d.bab}</small><span lang="ar">${d.pattern}</span></button>`).join('')}</div></section><section class="panel"><p role="status">${baggage.msg||'Pilih jalur koper yang sesuai.'}</p>${baggage.done?'<button onclick="airportNext()">Koper berikutnya →</button>':''}</section>`;
   }
-  function scannerQuestion() {
-    const q=scanner.list[scanner.n];
-    scanner.assignments=Array(q.root.length).fill(null); scanner.selected=null; scanner.scanIndex=1; scanner.result=null; scanner.message='';
-    scannerRender();
-  }
-  function scannerRender() {
-    if (!scanner) return scannerHome();
-    if (scanner.n>=scanner.list.length) {
-      main.innerHTML=`${toolbar('#g3')}<section class="panel xray-result"><div class="xray-machine-icon">🔬</div><h1>Hasil pemindaian selesai!</h1><div class="xray-score">${scanner.score}/100 poin</div><p>${scanner.score/10} dari 10 kata berhasil dikenali dengan tepat.</p><button onclick="xrayStart()">Pindai lagi</button><button class="alt" onclick="location.hash='#g3'">Kembali ke Word Builder</button></section>`;
-      playSfx('win'); return;
-    }
-    const q=scanner.list[scanner.n], positions=scannerPositions(q.root.length);
-    const letters=q.root.map((ch,i)=>i<scanner.scanIndex?`<button class="xray-letter ${scanner.selected===i?'selected':''} ${scanner.assignments[i]!==null?'assigned':''}" onclick="xraySelect(${i})" ${scanner.result?'disabled':''}><span>${escHtml(ch)}</span><small>${scanner.assignments[i]===null?'Tekan huruf':escHtml(positions[scanner.assignments[i]])}</small></button>`:`<span class="xray-letter hidden-letter"><span>؟</span><small>Belum dipindai</small></span>`).join('');
-    const positionButtons=scanner.selected===null?'':`<div class="xray-position-picker"><b>Tentukan posisi huruf <span class="arabic" lang="ar">${escHtml(q.root[scanner.selected])}</span></b><div>${positions.map((p,i)=>`<button onclick="xrayAssign(${i})">${p}</button>`).join('')}</div></div>`;
-    const allAssigned=scanner.assignments.every(x=>x!==null);
-    const answer=q.root.map((_,i)=>i);
-    main.innerHTML=`${toolbar('#g3')}<section class="wg-banner xray-banner"><div><small>WORD BUILDER • RAKIT AKAR • WORD X-RAY</small><h1>🔬 Mesin Pemindai Kata</h1><p>SOAL ${scanner.n+1}/10 · Skor ${scanner.score}</p></div><div class="wg-count">${scanner.n+1}/10</div></section><progress class="xray-progress" max="10" value="${scanner.n}"></progress><section class="panel xray-machine"><div class="xray-machine-top"><span>WORD SCANNER 2.0</span><span class="xray-led"></span></div><div class="xray-display"><small>KATA YANG DIPINDAI</small><div class="arabic xray-word" lang="ar" dir="rtl">${escHtml(q.word)}</div><p>Arti: ${escHtml(q.meaning)}</p><div class="xray-beam"></div></div><h2>Mesin menampilkan huruf satu per satu</h2><p class="xray-scan-count">Huruf terdeteksi: ${scanner.assignments.filter(x=>x!==null).length}/${q.root.length} · Terlihat: ${scanner.scanIndex}/${q.root.length}</p><div class="xray-letters" dir="rtl">${letters}</div>${positionButtons}<div class="xray-controls">${scanner.result?`<div class="xray-result-card"><strong>${scanner.result.ok?'✓ Pemindaian berhasil':'Hasil pemindaian'}</strong><p>Jumlah huruf asli: <b>${q.root.length}</b></p><p>Jenis kata: <b>${q.type}</b></p><p>Urutan akar: <span class="arabic" lang="ar" dir="rtl">${q.root.join('')}</span></p><p>${scanner.result.ok?'Hebat! Kamu mengenali semua posisi huruf.':'Perhatikan kembali urutan huruf aslinya. Jawaban yang benar ditampilkan di atas.'}</p><button onclick="xrayNext()">Kata berikutnya →</button></div>`:`<button class="xray-start" onclick="xrayCheck()" ${!allAssigned?'disabled':''}>Jalankan pemindaian</button><button class="alt" onclick="xrayReset()">Ulangi identifikasi</button>`}</div><p class="status" aria-live="polite">${scanner.message}</p></section>`;
-  }
-  window.xrayStart=scannerStart;
-  window.xraySelect=i=>{if(!scanner||scanner.result)return;scanner.selected=i;scannerRender()};
-  window.xrayAssign=p=>{if(!scanner||scanner.result||scanner.selected===null)return;const justScanned=scanner.selected;scanner.assignments[justScanned]=p;scanner.selected=null;if(justScanned===scanner.scanIndex-1)scanner.scanIndex=Math.min(scanner.list[scanner.n].root.length,scanner.scanIndex+1);scannerRender()};
-  window.xrayReset=()=>{if(!scanner||scanner.result)return;scanner.assignments.fill(null);scanner.selected=null;scanner.scanIndex=1;scannerRender()};
-  window.xrayCheck=()=>{if(!scanner||scanner.result||scanner.assignments.some(x=>x===null))return;const q=scanner.list[scanner.n],ok=scanner.assignments.every((v,i)=>v===i);scanner.result={ok};if(ok){scanner.score+=10;xp+=10;points();playSfx('correct')}else playSfx('wrong');scanner.message=ok?'Semua posisi huruf berhasil dikenali!':'Masih ada posisi yang belum tepat. Pelajari hasil pemindaian, lalu lanjutkan.';scannerRender()};
-  window.xrayNext=()=>{if(!scanner?.result)return;scanner.n++;scannerQuestion()};
+  window.airportStart=airportStart;
+  window.airportChoose=i=>{if(!baggage||baggage.done||baggage.busy)return;const q=baggage.list[baggage.n];baggage.selected=i;baggage.attempts++;if(i!==q.bab){baggage.msg='Jalur belum sesuai. Bandingkan harakat ‘ain fi’il pada madhi dan mudhari’.';playSfx('wrong');airportRender();return}baggage.busy=true;const bag=main.querySelector('.airport-suitcase'),gate=main.querySelectorAll('.airport-gate')[i-1];const st=baggage,e=epoch;const a=bag.getBoundingClientRect(),b=gate.getBoundingClientRect();bag.animate([{transform:'translate(0,0)'},{transform:`translate(${b.x+b.width/2-a.x-a.width/2}px,${b.y+b.height/2-a.y-a.height/2}px) scale(.55)`,opacity:.3}],{duration:650,fill:'forwards'});main.querySelectorAll('.airport-gate').forEach(x=>x.disabled=true);setTimeout(()=>{if(e!==epoch||st!==baggage)return;baggage.busy=false;baggage.done=true;if(baggage.attempts===1){baggage.score+=10;xp+=10;points()}baggage.msg=`✓ Bab ${q.bab} — ${babData[q.bab-1].pattern}. ${baggage.attempts===1?'+10 XP':'Koper berhasil dikoreksi.'}`;playSfx('correct');airportRender()},650)};
+  window.airportNext=()=>{if(!baggage?.done)return;baggage.n++;baggage.attempts=0;baggage.selected=null;baggage.done=false;baggage.msg='';airportRender()};
 
   // ---------- WAZAN EXPLORER: bubble-shooter learning game ----------
   const babData=[
@@ -96,30 +64,35 @@
     const arr=[];
     for(let i=0;i<35;i++) arr.push(bubbleTypes[Math.floor(Math.random()*3)].id);
     // Ensure every target has a visible cluster to pop.
-    for(let i=0;i<5;i++) arr[i]=target;
-    return shuffle(arr);
+    const board=shuffle(arr);
+    const bottom=shuffle([target,...bubbleTypes.map(t=>t.id),target,target,target]);
+    board.splice(28,7,...bottom);return board;
   }
   function bubbleHome() {
-    main.innerHTML=`${toolbar()}<section class="wb-hero"><small>WAZAN EXPLORER • WAZAN BUBBLE</small><h1>🫧 Wazan Bubble</h1><p>Tembakkan gelembung harakat yang tepat untuk memecahkan kelompok gelembung dan membuka enam bab wazan.</p></section><section class="panel wb-how"><h2>🎯 Cara bermain</h2><ol><li>Amati pasangan kata Madhi dan Mudhari’ serta pola bab yang ditampilkan.</li><li>Pilih gelembung Fathah, Kasrah, atau Dhammah sebagai peluru.</li><li>Tekan <b>Tembak gelembung</b>. Jawaban tepat memecahkan gelembung sewarna dan memberi +10 XP.</li><li>Jawaban salah mengurangi satu nyawa. Kamu punya tiga nyawa.</li><li>Selesaikan 10 ronde untuk menuntaskan permainan.</li></ol><p>Petunjuk utama: perhatikan harakat ‘ain fi’il pada pola Mudhari’.</p><button onclick="wazanBubbleStart()">Mulai permainan →</button></section>`;
+    main.innerHTML=`${toolbar()}<section class="wb-hero"><small>WAZAN EXPLORER • WAZAN BUBBLE</small><h1>🫧 Wazan Bubble</h1><p>Tembakkan gelembung harakat yang tepat untuk memecahkan kelompok gelembung dan membuka enam bab wazan.</p></section><section class="panel wb-how"><h2>🎯 Cara bermain</h2><ol><li>Amati pasangan kata Madhi dan Mudhari’ serta pola bab yang ditampilkan.</li><li>Pilih gelembung Fathah, Kasrah, atau Dhammah sebagai peluru.</li><li>Arahkan gurita dengan ← / →, tombol layar, atau klik kolom. Tekan ↑ / Enter / Spasi atau tombol Tembak. Peluru harus cocok dengan harakat soal dan gelembung terbawah kolom. Salah sasaran dengan peluru benar bisa diulang tanpa kehilangan nyawa.</li><li>Jawaban salah mengurangi satu nyawa. Kamu punya tiga nyawa.</li><li>Selesaikan 10 ronde untuk menuntaskan permainan.</li></ol><p>Petunjuk utama: perhatikan harakat ‘ain fi’il pada pola Mudhari’.</p><button onclick="wazanBubbleStart()">Mulai permainan →</button></section>`;
   }
   function bubbleRender() {
     if(!bubble)return bubbleHome();
     if(bubble.round>=10||bubble.lives<=0)return bubbleFinish();
     const q=babData[bubble.round%6];
-    const balls=bubble.balls.map((type,i)=>{const t=bubbleTypes.find(x=>x.id===type);return `<span class="wb-ball ${type}" aria-label="Gelembung ${t.name}">${t.symbol}</span>`}).join('');
+    const balls=bubble.balls.map((type,i)=>{const t=bubbleTypes.find(x=>x.id===type);return `<button type="button" class="wb-ball ${type} ${i%7===bubble.col?'aimed':''}" data-col="${i%7}" onclick="wazanBubbleAim(${i%7})" aria-label="Kolom ${i%7+1}, ${t.name}">${t.symbol}</button>`}).join('');
     const ammo=bubbleTypes.map(t=>`<button class="wb-ammo ${bubble.selected===t.id?'selected':''} ${t.id}" onclick="wazanBubbleSelect('${t.id}')"><span>${t.symbol}</span><small>${t.name}</small></button>`).join('');
-    main.innerHTML=`${toolbar()}<section class="wb-game-head"><div><small>WAZAN BUBBLE • RONDE ${bubble.round+1}/10</small><h1>Gelembung Harakat</h1></div><div class="wb-score">★ ${bubble.score} XP</div></section><div class="wb-stats"><span>❤️ ${'♥'.repeat(bubble.lives)}${'♡'.repeat(3-bubble.lives)}</span><span>Bab ${q.bab}</span><span>Rekor ${bubble.score/10}/10</span></div><section class="wb-arena"><div class="wb-target"><small>TEMUKAN HARAKAT ‘AIN FI’IL PADA MUDHARI’</small><div class="wb-words"><span class="arabic" lang="ar">${q.madhi}</span><b>→</b><span class="arabic" lang="ar">${q.mudhari}</span></div><p>Pola: <b class="arabic" lang="ar">${q.pattern}</b></p><button class="wb-listen" onclick="shorofSpeak('${q.madhi} ${q.mudhari}',window.shorofVoiceGender||'female')">🔊 Dengarkan petunjuk</button><div class="wb-voice"><span>Suara pemandu:</span><button data-voice-gender="male" class="${(window.shorofVoiceGender||'female')==='male'?'active':''}" onclick="setShorofVoice('male')">Laki-laki</button><button data-voice-gender="female" class="${(window.shorofVoiceGender||'female')==='female'?'active':''}" onclick="setShorofVoice('female')">Perempuan</button></div></div><div class="wb-bubble-field"><div class="wb-bubble-grid">${balls}</div><div class="wb-mascot" aria-hidden="true">🐙</div><div class="wb-launcher"><div class="wb-launch-bubble ${bubble.selected||'empty'}">${bubble.selected?bubbleTypes.find(t=>t.id===bubble.selected).symbol:'?'}</div><div class="wb-ammo-options">${ammo}</div><button class="wb-shoot" onclick="wazanBubbleShoot()" ${!bubble.selected?'disabled':''}>🚀 Tembak gelembung</button></div></div></section><p class="wb-feedback" role="status">${bubble.message||'Pilih peluru dengan harakat yang cocok, lalu tembak!'}</p>`;
+    main.innerHTML=`${toolbar()}<section class="wb-game-head"><div><small>WAZAN BUBBLE • RONDE ${bubble.round+1}/10</small><h1>Gelembung Harakat</h1></div><div class="wb-score">★ ${bubble.score} XP</div></section><div class="wb-stats"><span>❤️ ${'♥'.repeat(bubble.lives)}${'♡'.repeat(3-bubble.lives)}</span><span>Bab ${q.bab}</span><span>Rekor ${bubble.score/10}/10</span></div><section class="wb-arena"><div class="wb-target"><small>TEMUKAN HARAKAT ‘AIN FI’IL PADA MUDHARI’</small><div class="wb-words"><span class="arabic" lang="ar">${q.madhi}</span><b>→</b><span class="arabic" lang="ar">${q.mudhari}</span></div><p>Pola: <b class="arabic" lang="ar">${q.pattern}</b></p><button class="wb-listen" onclick="shorofSpeak('${q.madhi} ${q.mudhari}',window.shorofVoiceGender||'female')">🔊 Dengarkan petunjuk</button><div class="wb-voice"><span>Suara pemandu:</span><button data-voice-gender="male" class="${(window.shorofVoiceGender||'female')==='male'?'active':''}" onclick="setShorofVoice('male')">Laki-laki</button><button data-voice-gender="female" class="${(window.shorofVoiceGender||'female')==='female'?'active':''}" onclick="setShorofVoice('female')">Perempuan</button></div></div><div class="wb-bubble-field"><div class="wb-aim-board"><div class="wb-bubble-grid">${balls}</div><div class="wb-aim-lane"><div class="wb-aim-marker" style="left:${(bubble.col+.5)*100/7}%"><span class="wb-aim-line"></span><span class="wb-mascot" aria-hidden="true">🐙</span></div></div></div><div class="wb-direction"><button onclick="wazanBubbleMove(-1)" aria-label="Geser kiri">← Kiri</button><span id="wb-column">Kolom ${bubble.col+1}/7</span><button onclick="wazanBubbleMove(1)" aria-label="Geser kanan">Kanan →</button></div><div class="wb-launcher"><div class="wb-launch-bubble ${bubble.selected||'empty'}">${bubble.selected?bubbleTypes.find(t=>t.id===bubble.selected).symbol:'?'}</div><div class="wb-ammo-options">${ammo}</div><button class="wb-shoot" onclick="wazanBubbleShoot()" ${!bubble.selected?'disabled':''}>🚀 Tembak gelembung</button></div></div></section><p class="wb-feedback" role="status">${bubble.message||'Pilih peluru, arahkan ke gelembung terbawah yang sewarna, lalu tembak. ← → arah, ↑ tembak, ↓ ganti peluru.'}</p>`;
   }
-  function bubbleStart(){bubble={round:0,score:0,lives:3,selected:null,balls:makeBubbles(babData[0].harakat),message:''};bubbleRender()}
+  function bubbleStart(){bubble={round:0,score:0,lives:3,selected:null,col:3,busy:false,balls:makeBubbles(babData[0].harakat),message:''};bubbleRender()}
   window.wazanBubbleStart=bubbleStart;
-  window.wazanBubbleSelect=id=>{if(!bubble||bubble.lives<=0)return;bubble.selected=id;bubbleRender()};
+  window.wazanBubbleSelect=id=>{if(!bubble||bubble.lives<=0||bubble.busy)return;bubble.selected=id;bubbleRender()};
+  window.wazanBubbleAim=col=>{if(!bubble||bubble.busy||!main.querySelector('.wb-aim-marker'))return;bubble.col=Math.max(0,Math.min(6,col));main.querySelector('.wb-aim-marker').style.left=(bubble.col+.5)*100/7+'%';main.querySelector('#wb-column').textContent=`Kolom ${bubble.col+1}/7`;main.querySelectorAll('.wb-ball').forEach(el=>el.classList.toggle('aimed',Number(el.dataset.col)===bubble.col))};
+  window.wazanBubbleMove=dir=>{if(bubble)window.wazanBubbleAim(bubble.col+dir)};
+  document.addEventListener('keydown',e=>{if(location.hash!=='#g4'||!main.querySelector('.wb-aim-marker')||e.altKey||e.ctrlKey||e.metaKey)return;if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(e.key)){if((e.key==='Enter'||e.key===' ')&&e.target.closest('button,a')&&!e.target.closest('.wb-direction'))return;e.preventDefault();if(e.key==='ArrowLeft')window.wazanBubbleMove(-1);else if(e.key==='ArrowRight')window.wazanBubbleMove(1);else if(e.key==='ArrowDown'){const ids=bubbleTypes.map(x=>x.id);window.wazanBubbleSelect(ids[(ids.indexOf(bubble.selected)+1)%3])}else if(!e.repeat)window.wazanBubbleShoot()}});
   window.wazanBubbleShoot=()=>{
-    if(!bubble||!bubble.selected||bubble.lives<=0)return;
-    const q=babData[bubble.round%6],shot=bubble.selected;bubble.selected=null;
-    playSfx('splash');
-    if(shot===q.harakat){bubble.score+=10;xp+=10;points();bubble.balls=bubble.balls.filter(x=>x!==shot);bubble.message=`Mantap! Gelembung ${q.label} pecah. +10 XP.`;playSfx('correct');bubble.round++;if(bubble.round<10)bubble.balls=makeBubbles(babData[bubble.round%6].harakat);}
-    else{bubble.lives--;bubble.message=`Belum tepat. Harakat yang dicari adalah ${q.label} (${q.symbol}). Coba lagi.`;playSfx('wrong');bubble.balls.push(shot);}
-    bubbleRender();
+    if(!bubble||!bubble.selected||bubble.lives<=0||bubble.busy||!main.querySelector('.wb-aim-marker'))return;
+    const q=babData[bubble.round%6],shot=bubble.selected,hit=28+bubble.col,st=bubble,e=epoch;
+    bubble.busy=true; const marker=main.querySelector('.wb-aim-marker'),target=main.querySelectorAll('.wb-ball')[hit];const a=marker.getBoundingClientRect(),b=target.getBoundingClientRect(),pellet=document.createElement('span');pellet.className='wb-ball wb-projectile '+shot;pellet.textContent=bubbleTypes.find(t=>t.id===shot).symbol;pellet.style.left=(a.x+a.width/2)+'px';pellet.style.top=(a.y+a.height/2)+'px';document.body.append(pellet);pellet.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(calc(-50% + ${b.x+b.width/2-a.x-a.width/2}px),calc(-50% + ${b.y+b.height/2-a.y-a.height/2}px))`}],{duration:300,fill:'forwards'});playSfx('splash');
+    setTimeout(()=>{pellet.remove();if(st!==bubble||e!==epoch)return; bubble.busy=false;
+    if(shot!==q.harakat){bubble.lives--;bubble.selected=null;bubble.message=`Belum tepat. Harakat yang dicari adalah ${q.label}.`;playSfx('wrong');bubbleRender();return}
+    if(bubble.balls[hit]!==shot){bubble.message='Peluru benar, tetapi sasaran berbeda. Geser ke gelembung sewarna di baris terbawah.';playSfx('wrong');bubbleRender();return}
+    target.classList.add('wb-pop');bubble.score+=10;xp+=10;points();bubble.message=`Mantap! Gelembung ${q.label} pecah. +10 XP.`;playSfx('correct');bubble.busy=true;setTimeout(()=>{if(st!==bubble||e!==epoch)return;bubble.busy=false;bubble.selected=null;bubble.round++;if(bubble.round<10)bubble.balls=makeBubbles(babData[bubble.round%6].harakat);bubbleRender()},250)},310);
   };
   function bubbleFinish(){
     if(!bubble)return;
@@ -173,10 +146,10 @@
   }
 
   // ---------- Arena home and routes ----------
-  function renderWordBuilderHome(){main.innerHTML=`${toolbar()}<section class="hero wg-hero"><small>WORD BUILDER • MUJARRAD</small><h1>Word Builder</h1><p>Kenali akar kata dengan mesin pemindai dan rawat kebun enam bab wazan.</p></section><div class="grid"><a class="tile wg-mode" href="#word-root"><div class="emoji" style="background:#dce9f7">🔬</div><h3>Rakit Akar Kata — Word X-Ray</h3><p>Tekan setiap huruf, kenali posisi huruf asli, lalu lihat jumlah dan jenis kata.</p><strong>Mulai memindai →</strong></a><a class="tile wg-mode" href="#word-garden"><div class="emoji" style="background:#d4eac5">🌻</div><h3>Wazan Garden</h3><p>Tanam benih Madhi, siram dengan Mudhari’, lalu panen bunga dan buah.</p><strong>Masuk kebun →</strong></a></div>`}
+  function renderWordBuilderHome(){main.innerHTML=`${toolbar()}<section class="hero wg-hero"><small>WORD BUILDER • MUJARRAD</small><h1>Word Builder</h1><p>Sortir koper berdasarkan enam bab wazan dan rawat kebun kata.</p></section><div class="grid"><a class="tile wg-mode" href="#word-root"><div class="emoji" style="background:#dce9f7">✈️</div><h3>Sortir Koper Wazan</h3><p>Antarkan koper Arab ke enam jalur bab wazan yang benar.</p><strong>Masuk bandara →</strong></a><a class="tile wg-mode" href="#word-garden"><div class="emoji" style="background:#d4eac5">🌻</div><h3>Wazan Garden</h3><p>Tanam benih Madhi, siram dengan Mudhari’, lalu panen bunga dan buah.</p><strong>Masuk kebun →</strong></a></div>`}
   function renderArenaHome(){
     const keep=[0,1,2,3,4,6];
-    main.innerHTML=`<section class="hero"><small>GAME BASED LEARNING • MTs</small><h1>Shorof Land</h1><p>Pilih permainan, kumpulkan XP, dan hidupkan cerita bahasa Arab. Musik latar mulai setelah interaksi pertama.</p></section><div class="avatar-picker">${typeof person==='function'?person(3,'idle',avatar):'🌟'}<div><strong>Halo, ${escHtml(avatar||'Pemain')}!</strong><p><a href="#avatars">Buka Avatar Studio →</a></p></div></div><h2>Pilih arena permainan</h2><div class="grid">${keep.map(i=>`<a class="tile" href="#g${i}"><div class="emoji">${icons[i]}</div><h3>${escHtml(names[i])}</h3><p>${i===4?'Wazan Bubble — tembak gelembung harakat':i===3?'Word X-Ray dan Wazan Garden':i===2?'Mudha’af, Mahmuz, Mitsal/Ajwaf, Naqis/Lafif':i===6?'Cocokkan dhamir dengan pelaku visual':escHtml(desc[i])}</p><strong>Main →</strong></a>`).join('')}<a class="tile movie-home-tile" href="#movie-maker"><div class="emoji">🎬</div><h3>Arabic Movie Maker</h3><p>Susun adegan cerita dengan kartu kata Arab dan gerakkan karakter.</p><strong>Mulai menyutradarai →</strong></a></div>`;
+    main.innerHTML=`<section class="hero"><small>GAME BASED LEARNING • MTs</small><h1>Shorof Land</h1><p>Pilih permainan, kumpulkan XP, dan hidupkan cerita bahasa Arab. Musik latar mulai setelah interaksi pertama.</p></section><div class="avatar-picker">${typeof person==='function'?person(3,'idle',avatar):'🌟'}<div><strong>Halo, ${escHtml(avatar||'Pemain')}!</strong><p><a href="#avatars">Buka Avatar Studio →</a></p></div></div><h2>Pilih arena permainan</h2><div class="grid">${keep.map(i=>`<a class="tile" href="#g${i}"><div class="emoji">${icons[i]}</div><h3>${escHtml(names[i])}</h3><p>${i===4?'Wazan Bubble — tembak gelembung harakat':i===3?'Sortir Koper Wazan dan Wazan Garden':i===2?'Mudha’af, Mahmuz, Mitsal/Ajwaf, Naqis/Lafif':i===6?'Cocokkan dhamir dengan pelaku visual':escHtml(desc[i])}</p><strong>Main →</strong></a>`).join('')}<a class="tile movie-home-tile" href="#movie-maker"><div class="emoji">🎬</div><h3>Arabic Movie Maker</h3><p>Susun adegan cerita dengan kartu kata Arab dan gerakkan karakter.</p><strong>Mulai menyutradarai →</strong></a></div>`;
   }
   window.home=renderArenaHome;
   if (typeof window.route==='function') {
