@@ -1,0 +1,65 @@
+SHOROF LAND — PAKET GABUNGAN LENGKAP
+=====================================
+
+PAKET INI MENGGABUNGKAN
+- Website utama: Beranda, Peta Akademi, Ruang Belajar, Laboratorium,
+  Galeri Kosakata, Ruang Prestasi, dan navigasi.
+- Folder assets/ untuk ilustrasi akademi.
+- Folder arena/ untuk permainan reguler Shorof Land, termasuk Dhamir Match
+  visual dan permainan yang sudah tersedia di versi V20.
+- Folder arena-gabungan/ untuk menu Arena Game terpadu.
+- Permainan Susun Kalimat Arab satu pemain (Player 1 saja).
+- Shighat Express reguler; halaman Shighat Express Gesture tambahan tidak
+  disertakan.
+
+FITUR SUSUN KALIMAT ARAB
+- Hanya menampilkan Player 1.
+- 10 soal acak per sesi.
+- Menampilkan arti kalimat, tiga atau lebih slot sesuai jumlah kata,
+  dan kartu kosakata Arab.
+- Jawaban benar mendapat +10 poin.
+- Mendukung klik, sentuh, dan drag.
+- Tidak memakai kamera, Player 2, atau panel Arabic Gesture Versus.
+- Alamat lama versus-asli.html dialihkan ke halaman satu pemain.
+
+CARA MEMASANG KE GITHUB
+1. Buat cadangan repository GitHub yang saat ini dipakai oleh
+   shorofland.vercel.app.
+2. Download ZIP ini, lalu ekstrak di komputer.
+3. Buka isi hasil ekstrak. Pastikan terlihat index.html, app.js, data.js,
+   style.css, README.md, serta folder assets/, arena/, dan arena-gabungan/.
+4. Buka repository GitHub Shorof Land.
+5. Unggah isi ZIP ke ROOT repository (bukan mengunggah ZIP sebagai satu file,
+   dan bukan memasukkan semuanya ke dalam folder bersarang baru).
+6. Pertahankan struktur folder. Jika GitHub meminta mengganti file dengan
+   nama sama, timpa file Shorof Land yang lama dengan versi dari paket ini.
+7. Jangan menghapus file konfigurasi atau file lain yang tidak terkait.
+   Jangan menyalin package.json, vite.config, tsconfig, atau vercel.json dari
+   proyek lain ke repository Shorof Land.
+8. Klik Commit changes dan tunggu deployment Vercel selesai.
+9. Buka https://shorofland.vercel.app/ lalu refresh halaman.
+
+STRUKTUR PENTING YANG HARUS TETAP ADA
+- /index.html
+- /app.js
+- /data.js
+- /style.css
+- /assets/
+- /arena/
+- /arena-gabungan/
+
+CATATAN
+- Paket ini menggunakan HTML/CSS/JavaScript statis. Ikuti konfigurasi
+  deployment yang memang sudah dipakai repository Shorof Land.
+- Jika repository memakai proses build yang mengeluarkan folder dist/,
+  pastikan seluruh folder assets/, arena/, dan arena-gabungan/ ikut disalin
+  ke hasil build. Jangan mengubah pengaturan build tanpa memastikan
+  struktur output-nya.
+- Shighat Express reguler dan Susun Kalimat Arab tidak memerlukan kamera.
+  Beberapa permainan lama di /arena/ mungkin masih memiliki fitur kamera
+  tersendiri sesuai versi permainan aslinya.
+- Progres belajar website utama tersimpan di browser pengguna.
+- Skor Susun Kalimat Arab belum terhubung otomatis ke XP/Ruang Prestasi.
+- File ZIP tidak mengubah website online secara langsung. Website berubah
+  setelah seluruh file yang benar diunggah ke GitHub dan Vercel berhasil
+  melakukan deployment.

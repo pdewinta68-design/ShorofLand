@@ -1,0 +1,30 @@
+CATATAN PERUBAHAN — SHOROF LAND PAKET GABUNGAN
+
+1. Website utama
+   - Menggunakan index.html, app.js, data.js, dan style.css yang diunggah
+     sebagai sumber utama pada permintaan ini.
+   - Aset ilustrasi akademi disertakan dari paket Shorof Land V20.
+
+2. Arena reguler
+   - Folder arena/ dan seluruh aset terkait disertakan dari paket V20.
+   - Termasuk permainan Dhamir Match visual dan permainan arena lain yang
+     sudah tersedia pada versi tersebut.
+
+3. Shighat Express
+   - Menu Arena Game mengarah ke Shighat Express reguler di /arena/.
+   - /arena-gabungan/shighat.html menjadi pengarah ke /arena/.
+   - Mode Shighat Express Gesture tambahan tidak disertakan.
+
+4. Susun Kalimat Arab
+   - /arena-gabungan/versus.html diganti dengan versi Player 1 saja.
+   - Bagian pengantar Arabic Gesture Versus, panel kamera, tombol kamera,
+     petunjuk gesture, dan Player 2 tidak ditampilkan.
+   - 10 soal, skor, progres, slot, kartu kata, serta interaksi klik/sentuh/
+     drag tetap dipertahankan.
+   - Kartu menu Arena Game diperbarui agar sesuai dengan mode satu pemain.
+   - /arena-gabungan/versus-asli.html dialihkan ke permainan satu pemain
+     supaya alamat lama tidak membuka versi 1 vs 1.
+
+5. Batasan integrasi
+   - Skor Susun Kalimat Arab belum disinkronkan dengan XP/Ruang Prestasi.
+   - Permainan lama di /arena/ tetap dipertahankan sebagaimana sumber V20.
