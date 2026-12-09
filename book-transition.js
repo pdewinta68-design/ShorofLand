@@ -39,7 +39,6 @@
   window.addEventListener('hashchange', () => {
     const target = currentContent();
     const old = target ? target.innerHTML : '';
-    try { localStorage.setItem('shorof-last-route', window.location.hash || ''); } catch (_) {}
     queueMicrotask(() => turn(old));
   });
 
@@ -66,7 +65,6 @@
           window.setTimeout(() => target.classList.remove('book-page-arrival'), 760);
         }
       }
-      if (window.location.hash) localStorage.setItem('shorof-last-route', window.location.hash);
     } catch (_) {}
   });
 })();

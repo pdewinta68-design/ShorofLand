@@ -1,3 +1,5 @@
+PENTING: Panduan ini adalah arsip versi sebelumnya. Batas soal, tiga stasiun Shighat Express, penghapusan avatar penjelajah, Wazan Garden saja, dan reset sesi mengikuti `../PANDUAN-REVISI-RINGKAS-PERMAINAN.txt`.
+
 # Shorof Land — Arena Game + Wazan Garden
 
 Paket gabungan dari ZIP terakhir (41 file) dan pembaruan Word Builder. Beranda langsung menuju `/arena/`. Alamat lama `/arena-gabungan/` dialihkan ke arena yang sama; Susun Kalimat Arab telah ditingkatkan menjadi Arabic Movie Maker yang tersedia sebagai kartu di Arena Game. Menu Ruang Belajar, Laboratorium, Galeri, Studio Bahasa, Perkembangan, Ruang Guru, dan peta akademik lama tidak ditampilkan. Data dan aset lama dipertahankan agar tidak mengganggu sumber/pembaruan berikutnya, tetapi tidak dimuat sebagai halaman akademik.

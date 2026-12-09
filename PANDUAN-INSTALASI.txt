@@ -12,3 +12,5 @@ SHOROF LAND — PANDUAN INSTALASI LOGIN & INTERACTIVE LEARNING BOOK
 9. Navigasi beranda dan permainan memakai efek buka halaman buku 3D.
 
 CATATAN LOGIN: profil Siswa/Guru pada paket ini disimpan lokal di browser. Belum ada autentikasi online, verifikasi email/password, database kelas, atau sinkronisasi lintas perangkat. Untuk login aman diperlukan Supabase Auth dan Row Level Security.
+
+PANDUAN TERBARU: Setelah instalasi, baca PANDUAN-REVISI-RINGKAS-PERMAINAN.txt untuk batas soal dan reset sesi terbaru. Panduan lama tentang 10 soal atau empat stasiun tidak berlaku untuk revisi ini.

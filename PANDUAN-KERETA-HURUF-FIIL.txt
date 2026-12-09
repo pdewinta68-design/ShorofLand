@@ -1,10 +1,9 @@
-KERETA HURUF FI'IL — WAZAN PUZZLE
-==================================
+KERETA HURUF FI'IL — WAZAN PUZZLE (REVISI 5 SOAL)
 
 CARA MEMBUKA
 1. Buka Arena Game Shorof Land.
 2. Pilih Wazan Puzzle.
-3. Permainan langsung membuka Kereta Huruf Fi'il. Mode pilihan ganda sudah dihapus.
+3. Pilih Kereta Huruf Fi'il.
 
 CARA BERMAIN
 1. Baca kata Arab yang ditampilkan, misalnya ضَرَبَ.
@@ -16,12 +15,13 @@ CARA BERMAIN
 4. Tekan Periksa susunan.
 5. Jika benar, kereta bergerak dan pemain mendapat +10 poin serta +10 XP.
 6. Jika salah, petunjuk posisi huruf ditampilkan; kosongkan gerbong untuk mencoba lagi.
-7. Selesaikan 10 soal untuk melihat hasil.
+7. Selesaikan 5 soal untuk melihat hasil (maksimal 50 poin).
 
-KOSAKATA
+BANK KOSAKATA
 فَتَحَ، حَسِبَ، حَمِدَ، كَتَبَ، نَصَرَ، ضَرَبَ، جَلَسَ، دَخَلَ، سَمِعَ، خَرَجَ
+Setiap perjalanan memilih 5 kata secara acak dari bank ini.
 
 PENYIMPANAN
-- Skor terbaik: localStorage `shorof-wazan-train-best`.
-- XP game: menggunakan kunci lama `shorof-game-xp`.
-- Data disimpan di browser/perangkat yang digunakan.
+- Rekor terbaik baru: localStorage `shorof-wazan-train-best-5q`.
+- XP tetap menggunakan penyimpanan XP Arena lama `shorof-game-xp`.
+- Sesi soal aktif dimulai dari soal pertama saat Arena dibuka kembali.

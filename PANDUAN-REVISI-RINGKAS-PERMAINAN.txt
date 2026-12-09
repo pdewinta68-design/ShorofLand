@@ -1,0 +1,42 @@
+SHOROF LAND — REVISI RINGKAS PERMAINAN
+
+1. AVATAR
+- Banner avatar penjelajah yang berjalan pada halaman Arena dihapus.
+- Ilustrasi karakter pendamping pada materi/game tetap ada.
+- Shighat Fishing memakai ilustrasi pemancing 2D sederhana bergaya vektor.
+
+2. SHIGHAT EXPRESS
+- 3 stasiun, masing-masing 3 soal.
+- 3 gerbong fisik; setiap gerbong memuat dua bentuk sehingga seluruh enam shighat tetap dipelajari:
+  1) Fi'il Madhi + Fi'il Mudhari'
+  2) Mashdar + Isim Fa'il
+  3) Isim Maf'ul + Fi'il Amr
+- Stasiun: Kenali Shighat, Susun Tiga Gerbong, Lengkapi Tashrif.
+
+3. WAZAN PUZZLE
+- Kereta Huruf Fi'il: 5 soal per perjalanan.
+- Materi Fa' fi'il, 'Ain fi'il, dan Lam fi'il tetap dipertahankan.
+
+4. TEBAK BINA'
+- 5 soal untuk masing-masing materi:
+  Mudha'af; Mahmuz; Mitsal dan Ajwaf; Naqis dan Lafif.
+- Contoh dipilih agar subjenis penting tetap terwakili.
+
+5. WORD BUILDER
+- Hanya Wazan Garden yang ditampilkan.
+- Menu Sortir Koper Wazan / pemindai akar kata tidak ditampilkan.
+
+6. DHAMIR MATCH
+- 5 soal acak per sesi dari bank 14 dhamir.
+
+7. RESET SESI
+- Membuka ulang situs atau memuat ulang Arena mengembalikan pemain ke halaman awal Arena.
+- Sesi pertanyaan aktif tidak dilanjutkan dari soal terakhir.
+- XP, rekor terbaik, dan koleksi/panen Wazan Garden tetap tersimpan.
+
+INSTALASI
+- Cadangkan repository.
+- Ekstrak ZIP dan unggah seluruh ISI ZIP ke root repository.
+- Timpa file bernama sama, pertahankan folder dan konfigurasi lain.
+- Commit dan tunggu deployment Vercel selesai.
+- Buka situs lalu tekan Ctrl+F5.

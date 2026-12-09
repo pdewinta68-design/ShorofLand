@@ -4,7 +4,7 @@ Paket ini mempertahankan seluruh permainan dari `ShorofLand_Final.zip` dan menam
 
 ## Fitur baru
 - **Halaman pertama adalah login peran.** Pengguna memilih Siswa (nama + kelas) atau Guru (nama + email + mata pelajaran).
-- **Beranda Siswa:** sapaan personal, XP, level, target harian, lanjutkan permainan terakhir, jalur belajar, dan kartu permainan.
+- **Beranda Siswa:** sapaan personal, XP, level, target harian, jalur belajar, dan kartu permainan. Saat masuk kembali, pemain diarahkan ke Arena awal, bukan soal terakhir.
 - **Beranda Guru:** mode mengajar, tautan mode proyektor, pemilihan permainan untuk kelas, dan panduan alur pembelajaran.
 - **Arena terlindungi oleh gerbang profil:** akses langsung ke `/arena/` akan diarahkan ke login jika belum ada profil. Header Arena menampilkan peran dan nama, serta tombol keluar.
 - **Efek buka halaman buku 3D:** digunakan saat login menuju beranda, beranda menuju Arena, perpindahan hash antarpermainan, dan navigasi kembali. Pengguna yang mengaktifkan pengurangan animasi mendapat transisi sederhana/tanpa gerakan.
@@ -14,10 +14,10 @@ Paket ini mempertahankan seluruh permainan dari `ShorofLand_Final.zip` dan menam
 Login pada paket ini adalah **profil lokal di browser** (`localStorage`), bukan autentikasi akun online. Profil peran dapat dipilih di perangkat tersebut dan tidak memverifikasi bahwa seseorang benar-benar guru. Tidak ada password, sinkronisasi lintas perangkat, atau proteksi data kelas. Untuk autentikasi sungguhan, pendaftaran akun, verifikasi email, dan otorisasi peran Siswa/Guru yang aman, hubungkan proyek ke Supabase Auth + Row Level Security. Jangan memakai profil lokal sebagai pengamanan data sensitif.
 
 ## Permainan lama yang dipertahankan
-Shighat Fishing, Shighat Express, Kereta Huruf Fi’il, Bina’ Detective empat materi, Word Builder/Word X-Ray, Wazan Garden, Wazan Bubble, Dhamir Match, Avatar Studio, dan Arabic Movie Maker tetap berada dalam Arena Game. Data XP/permainan lama tidak dihapus.
+Shighat Fishing, Shighat Express, Kereta Huruf Fi’il, Bina’ Detective empat materi, Word Builder dengan Wazan Garden, Wazan Bubble, Dhamir Match, Avatar Studio, dan Arabic Movie Maker tetap berada dalam Arena Game. Word X-Ray/pemindai akar kata tidak lagi ditampilkan. Data XP/permainan lama tidak dihapus.
 
-## Status file sumber yang diunggah
-File root `index(20261209-130211).html`, `app(9).js`, `data(9).js`, dan `style(9).css` yang diunggah sama persis dengan file root pada ZIP dasar. Dokumen `PANDUAN-PEMBARUAN-AVATAR-KOPER-BUBBLE.txt` berisi panduan deskriptif, bukan kode implementasi. Karena file kode untuk Avatar Plus/Sortir Koper tidak disertakan, paket ini tidak mengklaim memasukkan pembaruan tersebut; implementasi permainan yang dipertahankan adalah yang benar-benar ada di ZIP dasar (termasuk Word X-Ray dan Avatar Studio versi dasarnya).
+## Catatan versi dan sumber
+Paket revisi ini dibangun dari ZIP gabungan sebelumnya yang tersedia pada percakapan. Dokumen Avatar Plus/Sortir Koper lama merupakan catatan versi terdahulu; panduan terbaru untuk batas soal, penghapusan avatar penjelajah, Wazan Garden saja, dan reset sesi adalah `PANDUAN-REVISI-RINGKAS-PERMAINAN.txt`. Panduan tersebut mengesampingkan petunjuk lama yang menyebut 10 soal, empat stasiun Shighat Express, atau Word X-Ray.
 
 ## Instalasi GitHub → Vercel
 1. Cadangkan repository GitHub.
@@ -27,4 +27,16 @@ File root `index(20261209-130211).html`, `app(9).js`, `data(9).js`, dan `style(9
 5. Commit perubahan, tunggu Vercel selesai deploy, lalu buka `https://shorofland.vercel.app/` dan tekan `Ctrl+F5`.
 
 ## Pengujian
-File JavaScript diperiksa dengan `node --check`; ZIP diperiksa integritasnya. Login peran, beranda, dan transisi dijalankan di browser lokal. Deployment Vercel, Supabase Auth, serta sinkronisasi lintas perangkat tidak dilakukan oleh paket statis ini.
+File JavaScript diperiksa dengan `node --check`. Pengujian browser lokal tidak dapat dijalankan di lingkungan ini, sehingga interaksi akhir perlu diperiksa setelah ZIP dipasang pada repository. Deployment Vercel, Supabase Auth, dan sinkronisasi lintas perangkat belum dilakukan.
+
+
+## Pembaruan ringkas sesi dan tampilan (revisi terbaru)
+- Banner/avatar penjelajah berjalan di halaman Arena dihapus. Ilustrasi karakter pembelajaran di dalam permainan tetap dipertahankan.
+- Shighat Fishing memakai ilustrasi pemancing vektor 2D sederhana, bukan avatar glossy/AI.
+- Shighat Express diringkas menjadi 3 stasiun × 3 soal. Enam shighat tetap dipelajari, dikelompokkan dalam 3 gerbong (masing-masing dua bentuk).
+- Wazan Puzzle / Kereta Huruf Fi'il berisi 5 soal per perjalanan.
+- Tebak Bina' berisi 5 soal seimbang untuk masing-masing dari empat materi.
+- Word Builder hanya menampilkan Wazan Garden; permainan sortir koper dan pemindai akar kata tidak ditampilkan.
+- Dhamir Match berisi 5 soal acak per sesi.
+- Saat situs dibuka kembali atau halaman Arena dimuat ulang, sesi permainan kembali ke halaman awal dan soal aktif dimulai dari nomor 1. XP, rekor, dan hasil koleksi kebun tetap disimpan.
+- Tautan permainan dari kartu beranda memakai parameter satu kali `launch=1`; parameter dibersihkan setelah permainan dibuka.

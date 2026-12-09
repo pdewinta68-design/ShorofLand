@@ -1,29 +1,25 @@
-SHIGHAT EXPRESS — KERETA TASHRIF
-================================
+SHIGHAT EXPRESS — KERETA TASHRIF RINGKAS
 
 CARA MEMBUKA
-1. Buka Arena Game Shorof Land.
-2. Pilih Shighat Match.
-3. Pilih Shighat Express, atau buka /arena/#sh1.
-4. Pilih kata dasar: كَتَبَ، نَصَرَ، فَتَحَ، atau ضَرَبَ.
+1. Buka Arena Game.
+2. Pilih Shighat Express.
+3. Pilih kata dasar: كَتَبَ، نَصَرَ، فَتَحَ، atau ضَرَبَ.
 
-EMPAT STASIUN
-1. Stasiun 1 — mengenali enam bentuk shighat.
-2. Stasiun 2 — menyusun enam kartu ke gerbong berlabel dengan drag-and-drop atau klik.
-3. Stasiun 3 — melengkapi bentuk tashrif yang hilang.
-4. Stasiun 4 — menyusun enam bentuk tanpa label petunjuk.
+STRUKTUR PERMAINAN
+- 3 stasiun, masing-masing 3 soal.
+- 3 gerbong fisik; setiap gerbong memuat dua shighat.
+  1. Gerbong 1: Fi'il Madhi + Fi'il Mudhari'.
+  2. Gerbong 2: Mashdar + Isim Fa'il.
+  3. Gerbong 3: Isim Maf'ul + Fi'il Amr.
 
-URUTAN ENAM GERBONG
-1. Fi'il Madhi
-2. Fi'il Mudhari'
-3. Mashdar
-4. Isim Fa'il
-5. Isim Maf'ul
-6. Fi'il Amr
+TIGA STASIUN
+1. Kenali Shighat: identifikasi dua bentuk shighat pada setiap gerbong.
+2. Susun Tiga Gerbong: pilih dua kartu yang tepat untuk gerbong yang sedang diuji.
+3. Lengkapi Tashrif: isi dua bentuk yang hilang dari urutan enam shighat.
 
-PENILAIAN DAN PENYIMPANAN
-- Jawaban benar menambah skor dan XP.
-- Hasil menampilkan waktu, skor, kesalahan, dan bintang 1–3.
-- Progres empat stasiun disimpan di localStorage `shorof-shighat-express-progress`.
-- XP ditambahkan ke XP Arena lama `shorof-game-xp`.
-- Tidak memerlukan kamera dan tidak menyediakan tombol Sound ON/OFF.
+PENILAIAN
+- 9 soal total (3 soal per stasiun).
+- Setiap soal benar memberi +10 XP.
+- Maksimal 90 poin.
+- Semua enam shighat tetap dipelajari.
+- Sesi baru selalu dimulai dari stasiun pertama; progres sesi aktif tidak dilanjutkan saat situs dibuka ulang.

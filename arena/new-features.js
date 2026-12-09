@@ -4,6 +4,22 @@
   const escHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const toolbar = (back = "") => `<div class="toolbar"><button onclick="location.hash='${back}'">← Kembali</button><button onclick="document.documentElement.requestFullscreen?.().catch(()=>{})">Layar penuh</button></div>`;
 
+  // Keep each classification mission concise (five balanced examples).
+  if (typeof binaMatchGroups !== 'undefined') {
+    binaMatchGroups.mudhaaf.items = binaMatchGroups.mudhaaf.items.slice(0, 5);
+    binaMatchGroups.mahmuz.items = binaMatchGroups.mahmuz.items.slice(0, 5);
+    binaMatchGroups.mitsalajwaf.items = [
+      binaMatchGroups.mitsalajwaf.items[0], binaMatchGroups.mitsalajwaf.items[1],
+      binaMatchGroups.mitsalajwaf.items[2], binaMatchGroups.mitsalajwaf.items[3],
+      binaMatchGroups.mitsalajwaf.items[5]
+    ];
+    binaMatchGroups.naqislafif.items = [
+      binaMatchGroups.naqislafif.items[0], binaMatchGroups.naqislafif.items[2],
+      binaMatchGroups.naqislafif.items[4], binaMatchGroups.naqislafif.items[6],
+      binaMatchGroups.naqislafif.items[7]
+    ];
+  }
+
   // ---------- BINA' DETECTIVE: retain only the four classification study cards ----------
   window.binaShowHome = function () {
     const topics = [
@@ -173,10 +189,10 @@
   }
 
   // ---------- Arena home and routes ----------
-  function renderWordBuilderHome(){main.innerHTML=`${toolbar()}<section class="hero wg-hero"><small>WORD BUILDER • MUJARRAD</small><h1>Word Builder</h1><p>Kenali akar kata dengan mesin pemindai dan rawat kebun enam bab wazan.</p></section><div class="grid"><a class="tile wg-mode" href="#word-root"><div class="emoji" style="background:#dce9f7">🔬</div><h3>Rakit Akar Kata — Word X-Ray</h3><p>Tekan setiap huruf, kenali posisi huruf asli, lalu lihat jumlah dan jenis kata.</p><strong>Mulai memindai →</strong></a><a class="tile wg-mode" href="#word-garden"><div class="emoji" style="background:#d4eac5">🌻</div><h3>Wazan Garden</h3><p>Tanam benih Madhi, siram dengan Mudhari’, lalu panen bunga dan buah.</p><strong>Masuk kebun →</strong></a></div>`}
+  function renderWordBuilderHome(){main.innerHTML=`${toolbar()}<section class="hero wg-hero"><small>WORD BUILDER • MUJARRAD</small><h1>Word Builder</h1><p>Rawat kebun kata dan pelajari enam bab Tsulatsi Mujarrad melalui permainan menanam.</p></section><div class="grid"><a class="tile wg-mode" href="#word-garden"><div class="emoji" style="background:#d4eac5">🌻</div><h3>Wazan Garden</h3><p>Pilih benih pola Madhi, siram dengan pola Mudhari’, tumbuhkan enam bunga, lalu panen buah dan XP.</p><strong>Masuk kebun →</strong></a></div>`}
   function renderArenaHome(){
     const keep=[0,1,2,3,4,6];
-    main.innerHTML=`<section class="hero"><small>GAME BASED LEARNING • MTs</small><h1>Shorof Land</h1><p>Pilih permainan, kumpulkan XP, dan hidupkan cerita bahasa Arab. Musik latar mulai setelah interaksi pertama.</p></section><div class="avatar-picker">${typeof person==='function'?person(3,'idle',avatar):'🌟'}<div><strong>Halo, ${escHtml(avatar||'Pemain')}!</strong><p><a href="#avatars">Buka Avatar Studio →</a></p></div></div><h2>Pilih arena permainan</h2><div class="grid">${keep.map(i=>`<a class="tile" href="#g${i}"><div class="emoji">${icons[i]}</div><h3>${escHtml(names[i])}</h3><p>${i===4?'Wazan Bubble — tembak gelembung harakat':i===3?'Word X-Ray dan Wazan Garden':i===2?'Mudha’af, Mahmuz, Mitsal/Ajwaf, Naqis/Lafif':i===6?'Cocokkan dhamir dengan pelaku visual':escHtml(desc[i])}</p><strong>Main →</strong></a>`).join('')}<a class="tile movie-home-tile" href="#movie-maker"><div class="emoji">🎬</div><h3>Arabic Movie Maker</h3><p>Susun adegan cerita dengan kartu kata Arab dan gerakkan karakter.</p><strong>Mulai menyutradarai →</strong></a></div>`;
+    main.innerHTML=`<section class="hero"><small>GAME BASED LEARNING • MTs</small><h1>Shorof Land</h1><p>Pilih permainan, kumpulkan XP, dan hidupkan cerita bahasa Arab. Musik latar mulai setelah interaksi pertama.</p></section><h2>Pilih arena permainan</h2><div class="grid">${keep.map(i=>`<a class="tile" href="#g${i}"><div class="emoji">${icons[i]}</div><h3>${escHtml(names[i])}</h3><p>${i===1?'Kereta Huruf Fi’il — 5 soal singkat':i===4?'Wazan Bubble — tembak gelembung harakat':i===3?'Wazan Garden — kebun enam bab Tsulatsi Mujarrad':i===2?'Mudha’af, Mahmuz, Mitsal/Ajwaf, Naqis/Lafif':i===6?'Cocokkan dhamir dengan pelaku visual':escHtml(desc[i])}</p><strong>Main →</strong></a>`).join('')}<a class="tile movie-home-tile" href="#movie-maker"><div class="emoji">🎬</div><h3>Arabic Movie Maker</h3><p>Susun adegan cerita dengan kartu kata Arab dan gerakkan karakter.</p><strong>Mulai menyutradarai →</strong></a></div>`;
   }
   window.home=renderArenaHome;
   if (typeof window.route==='function') {
@@ -186,7 +202,7 @@
       const h=location.hash;
       if(h==='#g4'){epoch++;games=[];bubbleHome();}
       else if(h==='#g3'){epoch++;games=[];renderWordBuilderHome();}
-      else if(h==='#word-root'){epoch++;games=[];scannerHome();}
+      else if(h==='#word-root'){location.hash='#word-garden';}
       else if(h==='#movie-maker'){epoch++;games=[];movieHome();}
       else previousRoute();
     };
@@ -199,4 +215,5 @@
     menu.querySelectorAll('a').forEach(a=>{if(a.textContent.includes('Susun Kalimat Arab')||String(a.getAttribute('href')).includes('versus.html'))a.remove();});
     if(!menu.querySelector('[href="#movie-maker"]'))menu.insertAdjacentHTML('beforeend','<a href="#movie-maker">🎬 Arabic Movie Maker</a>');
   }
+
 })();

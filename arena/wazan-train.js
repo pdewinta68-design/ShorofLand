@@ -17,7 +17,7 @@
   let state = null;
 
   function bestScore() {
-    try { return Number(localStorage.getItem("shorof-wazan-train-best")) || 0; }
+    try { return Number(localStorage.getItem("shorof-wazan-train-best-5q")) || 0; }
     catch { return 0; }
   }
   function toolbar() {
@@ -35,20 +35,20 @@
         <p>Masukkan tiga huruf asli ke gerbong sesuai urutan Fa' fi'il, 'Ain fi'il, dan Lam fi'il. Kereta akan berjalan jika susunannya benar.</p>
       </section>
       <section class="panel wt-intro">
-        <div class="wt-best">🏆 Rekor terbaik: <strong>${best}/100</strong></div>
+        <div class="wt-best">🏆 Rekor terbaik: <strong>${best}/50</strong></div>
         <div class="wt-position-grid">
           <article><b>1. Fa' fi'il</b><span>Huruf pertama dari akar kata.</span></article>
           <article><b>2. 'Ain fi'il</b><span>Huruf kedua dari akar kata.</span></article>
           <article><b>3. Lam fi'il</b><span>Huruf ketiga dari akar kata.</span></article>
         </div>
-        <p>10 soal per perjalanan. Seret kartu huruf ke gerbong, atau klik kartu lalu klik gerbong.</p>
+        <p>5 soal per perjalanan. Seret kartu huruf ke gerbong, atau klik kartu lalu klik gerbong.</p>
         <button class="wt-start" onclick="wazanTrainStart()">Mulai perjalanan →</button>
       </section>`;
   }
   function start() {
     epoch++;
     state = {
-      questions: shuffle(trainQuestions).slice(0,10),
+      questions: shuffle(trainQuestions).slice(0,5),
       n: 0, score: 0, errors: 0, selected: null,
       slots: [null,null,null], cards: [], locked: false, notice: ""
     };
@@ -77,10 +77,10 @@
     }).join("");
     main.innerHTML = `${toolbar()}
       <section class="wt-game-head">
-        <div><small>KERETA HURUF FI'IL</small><h1>Perjalanan ${state.n+1}/10</h1></div>
+        <div><small>KERETA HURUF FI'IL</small><h1>Perjalanan ${state.n+1}/5</h1></div>
         <div class="wt-score">★ ${state.score} poin</div>
       </section>
-      <progress class="wt-progress" max="10" value="${state.n}"></progress>
+      <progress class="wt-progress" max="5" value="${state.n}"></progress>
       <section class="wt-board">
         <div class="wt-question">
           <span class="wt-station">STASIUN ${state.n+1}</span>
@@ -159,15 +159,15 @@
   function finish() {
     const old = bestScore();
     const best = Math.max(old,state.score);
-    try { localStorage.setItem("shorof-wazan-train-best",String(best)); } catch {}
+    try { localStorage.setItem("shorof-wazan-train-best-5q",String(best)); } catch {}
     main.innerHTML = `${toolbar()}
       <section class="wt-result">
         <div class="wt-result-train">🚂</div>
         <small>PERJALANAN SELESAI</small>
         <h1>Kereta tiba di tujuan!</h1>
-        <div class="wt-final-score">${state.score}<span>/100 poin</span></div>
-        <p>Jawaban benar: ${state.score/10} dari 10 soal • Kesalahan susunan: ${state.errors}</p>
-        <p>Rekor terbaik: <strong>${best}/100</strong></p>
+        <div class="wt-final-score">${state.score}<span>/50 poin</span></div>
+        <p>Jawaban benar: ${state.score/10} dari 5 soal • Kesalahan susunan: ${state.errors}</p>
+        <p>Rekor terbaik: <strong>${best}/50</strong></p>
         <button onclick="wazanTrainStart()">Main lagi</button>
         <button class="alt" onclick="location.hash=''">Kembali ke Arena</button>
       </section>`;

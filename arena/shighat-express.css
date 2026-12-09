@@ -60,3 +60,23 @@
 
 .sx-train-track.sx-moving .sx-train-engine{animation:sx-train-roll .75s ease-in-out 2}
 @keyframes sx-train-roll{0%{transform:translateX(0)}50%{transform:translateX(28px)}100%{transform:translateX(0)}}
+
+
+/* Compact Express: three stations and three physical carriages (two forms each). */
+.sx-compact-progress{display:flex;align-items:center;gap:12px;margin:8px 0 14px;font-size:13px;font-weight:850;color:#526e61}
+.sx-compact-progress progress{flex:1;height:8px;accent-color:#2b7657}
+.sx-train-track .sx-track-car{display:flex;flex-direction:column;align-items:center;gap:0;font-size:27px;line-height:1}
+.sx-track-car small{font-size:10px;font-weight:900;color:#765d3c}
+.sx-identify-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.sx-identify-card{display:flex;flex-direction:column;gap:8px;background:#f6efdf;border:1px solid #dfcfaa;border-radius:14px;padding:14px}
+.sx-identify-card>small{font-size:11px;font-weight:850;color:#7b6a48}
+.sx-identify-card>.arabic{font-size:38px;text-align:center}
+.sx-identify-card label,.sx-missing-selectors label{font-size:13px;font-weight:800;color:#506b5f}
+.sx-identify-card select,.sx-missing-selectors select{display:block;width:100%;margin-top:5px;background:#fffdf6}
+.sx-mini-wagons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px auto;max-width:620px}
+.sx-mini-wagon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:112px;background:#e9dfc7!important;color:#1c493b!important;border:2px solid #a88a59!important;border-radius:12px!important;box-shadow:0 5px 0 #79613f!important;margin:0!important}
+.sx-mini-wagon.filled{background:#e1eedc!important;border-color:#68936b!important}
+.sx-mini-wagon small{font-size:12px;font-weight:850;text-align:center}
+.sx-mini-wagon .arabic{font-size:34px}
+.sx-missing-selectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+@media(max-width:600px){.sx-identify-grid,.sx-missing-selectors{grid-template-columns:1fr}.sx-mini-wagons{gap:8px}.sx-mini-wagon{min-height:96px}}

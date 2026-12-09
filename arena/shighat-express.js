@@ -1,4 +1,4 @@
-/* Shighat Express — four-station tashrif train challenge. */
+/* Shighat Express — compact train: 3 stations, 3 questions per station, 3 carriages. */
 (() => {
   const labels = ["Fi'il Madhi","Fi'il Mudhari'","Mashdar","Isim Fa'il","Isim Maf'ul","Fi'il Amr"];
   const families = {
@@ -8,289 +8,163 @@
     daraba: {root:"ضَرَبَ", meaning:"memukul", forms:["ضَرَبَ","يَضْرِبُ","ضَرْبًا","ضَارِبٌ","مَضْرُوبٌ","اِضْرِبْ"]}
   };
   const familyKeys = Object.keys(families);
+  const carriages = [
+    {name:"Gerbong 1", indices:[0,1], title:"Fi'il Madhi + Fi'il Mudhari'"},
+    {name:"Gerbong 2", indices:[2,3], title:"Mashdar + Isim Fa'il"},
+    {name:"Gerbong 3", indices:[4,5], title:"Isim Maf'ul + Fi'il Amr"}
+  ];
+  const stationNames = ["Kenali Shighat","Susun Tiga Gerbong","Lengkapi Tashrif"];
   let state = null;
 
-  function readProgress() {
-    try { return JSON.parse(localStorage.getItem("shorof-shighat-express-progress") || "{}"); }
-    catch { return {}; }
-  }
-  function saveProgress(completedStations=0, final=false) {
-    if (!state) return;
-    const all = readProgress();
-    const old = all[state.key] || {};
-    all[state.key] = {
-      completedStations: Math.max(old.completedStations || 0, completedStations),
-      bestScore: Math.max(old.bestScore || 0, state.score),
-      stars: final ? Math.max(old.stars || 0, state.stars || 0) : (old.stars || 0),
-      completed: Boolean(old.completed || final)
-    };
-    try { localStorage.setItem("shorof-shighat-express-progress", JSON.stringify(all)); } catch {}
-  }
   function toolbar() {
-    return `<div class="toolbar">
-      <button onclick="location.hash='#g0'">← Pilih mode</button>
-      <button onclick="document.documentElement.requestFullscreen?.().catch(()=>{})">Layar penuh</button>
-    </div>`;
+    return `<div class="toolbar"><button onclick="location.hash='#g0'">← Pilih mode</button><button onclick="document.documentElement.requestFullscreen?.().catch(()=>{})">Layar penuh</button></div>`;
   }
   function home() {
-    const progress = readProgress();
     main.innerHTML = `${toolbar()}
-      <section class="sx-hero">
-        <small>ARENA 01 • KERETA TASHRIF</small>
-        <h1>🚂 Shighat Express</h1>
-        <p>Naiki kereta tashrif dan selesaikan empat stasiun untuk menyusun enam bentuk kata.</p>
-      </section>
-      <section class="sx-select panel">
-        <h2>Pilih kata dasar</h2>
-        <p>Setiap kata akan melewati empat stasiun tantangan.</p>
-        <div class="sx-root-grid">${familyKeys.map(key=>{
-          const f=families[key], p=progress[key]||{};
-          return `<button class="sx-root-card" onclick="shighatExpressStart('${key}')">
-            <strong class="arabic" lang="ar" dir="rtl">${f.root}</strong>
-            <span>${f.meaning}</span>
-            <small>${p.completed?'✓ Pernah diselesaikan':(p.completedStations?`Progres ${p.completedStations}/4 stasiun`:'4 stasiun • 6 gerbong')}</small>
-            <b>Berangkat →</b>
-          </button>`;
-        }).join("")}</div>
+      <section class="sx-hero"><small>ARENA 01 • KERETA TASHRIF</small><h1>🚂 Shighat Express</h1>
+        <p>Latihan ringkas tiga stasiun. Enam shighat tetap lengkap, dikelompokkan ke dalam tiga gerbong.</p></section>
+      <section class="sx-select panel"><h2>Pilih kata dasar</h2>
+        <p>Setiap perjalanan berisi 3 stasiun × 3 soal. Satu gerbong memuat dua bentuk shighat.</p>
+        <div class="sx-root-grid">${familyKeys.map(key=>{const f=families[key];return `<button class="sx-root-card" onclick="shighatExpressStart('${key}')">
+          <strong class="arabic" lang="ar" dir="rtl">${f.root}</strong><span>${f.meaning}</span>
+          <small>3 stasiun • 3 gerbong</small><b>Berangkat →</b></button>`}).join("")}</div>
       </section>`;
   }
   function start(key) {
     if (!families[key]) return home();
     epoch++;
-    state = {
-      key, family:families[key], station:0, question:0,
-      score:0, mistakes:0, started:Date.now(), locked:false, correct:false, currentOptions:null,
-      feedback:"", selected:null, slots:Array(6).fill(null),
-      cards:[], missingIndex:familyKeys.indexOf(key)%6
-    };
-    state.cards = shuffle(state.family.forms.map((value,index)=>({value,index})));
+    state = {key, family:families[key], station:0, question:0, score:0, mistakes:0, started:Date.now(),
+      locked:false, feedback:"", answers:["",""], selected:null, slots:[null,null], cards:shuffle([0,1,2,3,4,5])};
     render();
   }
   function header() {
-    const names=["Stasiun 1 • Kenali Shighat","Stasiun 2 • Susun Gerbong","Stasiun 3 • Lengkapi Bentuk","Stasiun 4 • Tanpa Petunjuk"];
-    return `${toolbar()}
-      <section class="sx-game-head">
-        <div><small>SHIGHAT EXPRESS • ${esc(state.family.meaning.toUpperCase())}</small><h1>${names[state.station]}</h1></div>
-        <div class="sx-score">★ ${state.score} poin</div>
-      </section>
-      <div class="sx-station-progress">${[0,1,2,3].map(i=>`<span class="${i<state.station?'done':i===state.station?'active':''}">${i+1}</span>`).join("")}</div>
-      <div class="sx-train-track ${state.correct?'sx-moving':''}"><div class="sx-train-engine">🚂</div>${[0,1,2,3,4,5].map(()=>'<div class="sx-track-car">▰</div>').join("")}</div>`;
+    const done=state.station;
+    return `${toolbar()}<section class="sx-game-head"><div><small>SHIGHAT EXPRESS • ${esc(state.family.meaning.toUpperCase())}</small>
+      <h1>Stasiun ${state.station+1}/3 • ${stationNames[state.station]}</h1></div><div class="sx-score">★ ${state.score} poin</div></section>
+      <div class="sx-station-progress">${[0,1,2].map(i=>`<span class="${i<done?'done':i===done?'active':''}">${i+1}</span>`).join("")}</div>
+      <div class="sx-train-track"><div class="sx-train-engine">🚂</div>${carriages.map((c,i)=>`<div class="sx-track-car" title="${c.title}">🚃<small>${i+1}</small></div>`).join("")}</div>
+      <div class="sx-compact-progress"><span>Soal ${state.question+1}/3</span><progress max="3" value="${state.question}"></progress></div>`;
   }
+  function pair() { return carriages[state.question].indices; }
   function render() {
     if (!state) return home();
     if (state.station===0) return renderIdentify();
-    if (state.station===1) return renderArrange(true);
-    if (state.station===2) return renderMissing();
-    if (state.station===3) return renderArrange(false);
+    if (state.station===1) return renderArrange();
+    return renderMissing();
   }
   function renderIdentify() {
-    const i=state.question, q=state.family.forms[i];
-    const options = state.currentOptions || shuffle([
-      q,
-      ...familyKeys.filter(k=>k!==state.key).map(k=>families[k].forms[i])
-    ]);
-    state.currentOptions=options;
-    main.innerHTML = `${header()}
-      <section class="sx-panel panel">
-        <div class="sx-stage-tag">SOAL ${i+1}/6</div>
-        <h2>Manakah bentuk <b>${labels[i]}</b> dari kata dasar <span class="arabic" lang="ar" dir="rtl">${state.family.root}</span>?</h2>
-        <div class="sx-options">${options.map((v,j)=>`<button class="sx-option arabic" lang="ar" dir="rtl" onclick="shighatExpressAnswer(${j})" ${state.locked?'disabled':''}>${v}</button>`).join("")}</div>
-        ${state.feedback?`<p class="sx-feedback ${state.locked?'good':'bad'}" role="status">${state.feedback}</p>`:""}
-        ${state.locked?`<button class="sx-next" onclick="shighatExpressContinue()">Lanjut →</button>`:""}
-      </section>`;
+    const indices=pair();
+    const forms=indices.map((i,slot)=>`<article class="sx-identify-card"><small>${carriages[state.question].name} • Bentuk ${slot+1}</small>
+      <strong class="arabic" lang="ar" dir="rtl">${state.family.forms[i]}</strong>
+      <label>Nama shighat<select onchange="shighatExpressSetLabel(${slot},this.value)" ${state.locked?'disabled':''}>
+        <option value="">Pilih shighat</option>${labels.map((label,j)=>`<option value="${j}" ${state.answers[slot]===String(j)?'selected':''}>${label}</option>`).join("")}
+      </select></label></article>`).join("");
+    main.innerHTML=`${header()}<section class="sx-panel panel"><div class="sx-stage-tag">SOAL ${state.question+1}/3</div>
+      <h2>Kenali dua bentuk pada ${carriages[state.question].name}</h2>
+      <p>Perhatikan harakat dan bentuk katanya, lalu pilih nama shighat yang tepat untuk masing-masing.</p>
+      <div class="sx-identify-grid">${forms}</div>
+      ${state.feedback?`<p class="sx-feedback ${state.locked?'good':'bad'}">${state.feedback}</p>`:''}
+      ${state.locked?`<button class="sx-next" onclick="shighatExpressContinue()">Lanjut soal →</button>`:`<button class="sx-next" onclick="shighatExpressCheckIdentify()" ${state.answers.some(x=>x==='')?'disabled':''}>Periksa jawaban</button>`}
+    </section>`;
   }
-  function renderArrange(showLabels) {
-    const stage = state.station===1 ? "Susun enam kartu ke gerbong sesuai urutan tashrif." : "Tantangan akhir! Susun tanpa petunjuk nama shighat.";
-    const cards = state.cards.map((card,i)=>{
-      const used=state.slots.includes(i);
-      return `<button class="sx-card ${state.selected===i?'selected':''}" draggable="${!used}" ${used?'disabled':''}
-        onclick="shighatExpressPick(${i})" ondragstart="shighatExpressDragStart(event,${i})">
-        <span class="arabic" lang="ar" dir="rtl">${card.value}</span>
-      </button>`;
-    }).join("");
-    const slots = state.slots.map((cardIndex,i)=>{
-      const value=cardIndex===null?"؟":state.cards[cardIndex].value;
-      return `<button class="sx-wagon ${cardIndex!==null?'filled':''}" onclick="shighatExpressPlace(${i})"
-        ondragover="event.preventDefault()" ondrop="shighatExpressDrop(event,${i})">
-        ${showLabels?`<small>${labels[i]}</small>`:`<small>GERBONG ${i+1}</small>`}
-        <strong class="arabic" lang="ar" dir="rtl">${value}</strong>
-      </button>`;
-    }).join("");
-    main.innerHTML = `${header()}
-      <section class="sx-panel panel">
-        <h2>${stage}</h2>
-        <p>${showLabels?"Susun mulai dari Fi'il Madhi sampai Fi'il Amr. Nama shighat tersedia pada setiap gerbong.":"Urutkan dari Fi'il Madhi, Mudhari', Mashdar, Isim Fa'il, Isim Maf'ul, hingga Fi'il Amr. Nama gerbong disembunyikan."}</p>
-        <div class="sx-wagons">${slots}</div>
-        <div class="sx-cards">${cards}</div>
-        <div class="sx-actions">
-          <button class="alt" onclick="shighatExpressReset()">Kosongkan gerbong</button>
-          <button onclick="shighatExpressCheckArrange()" ${state.slots.some(x=>x===null)?'disabled':''}>Periksa susunan</button>
-        </div>
-        ${state.feedback?`<p class="sx-feedback ${state.locked?'good':'bad'}" role="status">${state.feedback}</p>`:""}
-        ${state.locked?`<button class="sx-next" onclick="shighatExpressContinue()">Kereta lanjut →</button>`:""}
-      </section>`;
+  function setLabel(slot,value) { if(!state||state.locked)return; state.answers[slot]=value; state.feedback=""; renderIdentify(); }
+  function renderArrange() {
+    const indices=pair(), carriage=carriages[state.question];
+    const slots=state.slots.map((cardIndex,i)=>`<button class="sx-mini-wagon ${cardIndex!==null?'filled':''}" onclick="shighatExpressPlace(${i})"
+      ondragover="event.preventDefault()" ondrop="shighatExpressDrop(event,${i})">
+      <small>${labels[indices[i]]}</small><strong class="arabic" lang="ar" dir="rtl">${cardIndex===null?'؟':state.family.forms[state.cards[cardIndex]]}</strong></button>`).join("");
+    const cards=state.cards.map((formIndex,i)=>`<button class="sx-card ${state.selected===i?'selected':''}" draggable="${!state.slots.includes(i)}"
+      ${state.slots.includes(i)?'disabled':''} onclick="shighatExpressPick(${i})" ondragstart="shighatExpressDragStart(event,${i})">
+      <span class="arabic" lang="ar" dir="rtl">${state.family.forms[formIndex]}</span></button>`).join("");
+    main.innerHTML=`${header()}<section class="sx-panel panel"><div class="sx-stage-tag">SOAL ${state.question+1}/3</div>
+      <h2>Rangkai ${carriage.name}</h2><p>Masukkan dua kartu shighat yang tepat ke gerbong ini. Enam bentuk tersedia, tetapi hanya dua yang menjadi pasangan gerbong ini.</p>
+      <div class="sx-mini-wagons">${slots}</div><div class="sx-cards">${cards}</div>
+      <div class="sx-actions"><button class="alt" onclick="shighatExpressReset()">Kosongkan gerbong</button>
+      ${state.locked?`<button onclick="shighatExpressContinue()">Lanjut soal →</button>`:`<button onclick="shighatExpressCheckArrange()" ${state.slots.some(x=>x===null)?'disabled':''}>Periksa gerbong</button>`}</div>
+      ${state.feedback?`<p class="sx-feedback ${state.locked?'good':'bad'}">${state.feedback}</p>`:''}
+    </section>`;
   }
   function renderMissing() {
-    const i=state.missingIndex, f=state.family.forms;
-    const options=state.currentOptions || shuffle([f[i],...familyKeys.filter(k=>k!==state.key).map(k=>families[k].forms[i])]);
-    state.currentOptions=options;
-    const sequence=f.map((value,j)=>`<div class="sx-missing-cell ${j===i?'missing':''}">
-      <small>${labels[j]}</small><strong class="arabic" lang="ar" dir="rtl">${j===i?'؟':value}</strong>
-    </div>`).join("");
-    main.innerHTML = `${header()}
-      <section class="sx-panel panel">
-        <h2>Lengkapi bentuk tashrif yang hilang</h2>
-        <p>Perhatikan urutan enam shighat. Pilih bentuk yang tepat untuk bagian kosong.</p>
-        <div class="sx-missing-grid">${sequence}</div>
-        <div class="sx-options">${options.map((v,j)=>`<button class="sx-option arabic" lang="ar" dir="rtl" onclick="shighatExpressMissing(${j})" ${state.locked?'disabled':''}>${v}</button>`).join("")}</div>
-        ${state.feedback?`<p class="sx-feedback ${state.locked?'good':'bad'}" role="status">${state.feedback}</p>`:""}
-        ${state.locked?`<button class="sx-next" onclick="shighatExpressContinue()">Lanjut →</button>`:""}
-      </section>`;
+    const indices=pair(), missingSet=new Set(indices);
+    const sequence=state.family.forms.map((form,i)=>`<div class="sx-missing-cell ${missingSet.has(i)?'missing':''}">
+      <small>${labels[i]}</small><strong class="arabic" lang="ar" dir="rtl">${missingSet.has(i)?'؟':form}</strong></div>`).join("");
+    const selectors=indices.map((idx,slot)=>`<label>${labels[idx]}<select onchange="shighatExpressSetMissing(${slot},this.value)" ${state.locked?'disabled':''}>
+      <option value="">Pilih bentuk</option>${state.family.forms.map((form,j)=>`<option value="${j}" ${state.answers[slot]===String(j)?'selected':''}>${form}</option>`).join("")}
+    </select></label>`).join("");
+    main.innerHTML=`${header()}<section class="sx-panel panel"><div class="sx-stage-tag">SOAL ${state.question+1}/3</div>
+      <h2>Lengkapi dua bentuk yang hilang</h2><p>Perhatikan urutan enam shighat. Pilih dua bentuk yang tepat untuk melengkapi bagian kosong.</p>
+      <div class="sx-missing-grid">${sequence}</div><div class="sx-missing-selectors">${selectors}</div>
+      ${state.feedback?`<p class="sx-feedback ${state.locked?'good':'bad'}">${state.feedback}</p>`:''}
+      ${state.locked?`<button class="sx-next" onclick="shighatExpressContinue()">Lanjut soal →</button>`:`<button class="sx-next" onclick="shighatExpressCheckMissing()" ${state.answers.some(x=>x==='')?'disabled':''}>Periksa jawaban</button>`}
+    </section>`;
   }
-  function addXP(amount) {
-    state.score += amount;
-    xp += amount;
-    points();
-  }
-  function answer(index) {
-    if (!state || state.locked) return;
-    const ok = state.currentOptions[index] === state.family.forms[state.question];
-    if (ok) {
-      addXP(10);
-      state.feedback = "✓ Tepat! +10 poin dan +10 XP.";
-    } else {
-      state.mistakes++;
-      state.feedback = `Belum tepat. Jawaban yang benar: ${state.family.forms[state.question]}.`;
-    }
-    state.locked = true;
-    state.correct = ok;
-    playSfx(ok ? "correct" : "wrong");
-    renderIdentify();
-  }
-  function missing(index) {
-    if (!state || state.locked) return;
-    const ok = state.currentOptions[index] === state.family.forms[state.missingIndex];
-    if (ok) {
-      addXP(10);
-      state.feedback = "✓ Bentuk yang hilang berhasil ditemukan! +10 XP.";
-    } else {
-      state.mistakes++;
-      state.feedback = `Belum tepat. Bentuk yang benar adalah ${state.family.forms[state.missingIndex]}.`;
-    }
-    state.locked = true;
-    state.correct = ok;
-    playSfx(ok ? "correct" : "wrong");
-    renderMissing();
-  }
-  function pick(i) {
-    if (!state || state.locked || state.slots.includes(i)) return;
-    state.selected=i; renderArrange(state.station===1);
-  }
-  function place(slot,cardIndex=state?.selected) {
-    if (!state || state.locked || cardIndex===null || cardIndex===undefined) return;
-    if (state.slots.includes(cardIndex) || state.slots[slot]!==null) return;
-    state.slots[slot]=cardIndex; state.selected=null;
-    renderArrange(state.station===1);
-  }
-  function dragStart(event,i) {
-    if (!state || state.locked || state.slots.includes(i)) return;
-    event.dataTransfer.setData("text/plain",String(i));
-    event.dataTransfer.effectAllowed="move";
-  }
-  function drop(event,slot) {
-    event.preventDefault();
-    const i=Number(event.dataTransfer.getData("text/plain"));
-    if (Number.isInteger(i)) place(slot,i);
-  }
-  function resetArrange() {
-    if (!state || state.locked) return;
-    state.slots=Array(6).fill(null); state.selected=null; state.feedback=""; state.correct=false;
-    renderArrange(state.station===1);
-  }
-  function checkArrange() {
-    if (!state || state.locked || state.slots.some(x=>x===null)) return;
-    const result=state.slots.map(i=>state.cards[i].index);
-    const ok=result.every((v,i)=>v===i);
-    playSfx(ok ? "correct" : "wrong");
-    if (ok) {
-      addXP(60);
-      state.locked=true;
-      state.correct=true;
-      state.feedback="✓ Semua gerbong tersambung! Kereta bergerak. +60 XP.";
-    } else {
-      state.mistakes++;
-      state.correct=false;
-      state.feedback="Urutan belum tepat. Periksa kembali susunan enam shighat, lalu coba lagi.";
-    }
-    renderArrange(state.station===1);
-  }
-  function continueStation() {
-    if (!state || !state.locked) return;
-    if (state.station===0) {
-      if (state.question<5) {
-        state.question++; state.locked=false; state.correct=false; state.currentOptions=null; state.feedback=""; renderIdentify(); return;
-      }
-      saveProgress(1);
-      state.station=1;
-    } else if (state.station===1) {
-      saveProgress(2);
-      state.station=2;
-    } else if (state.station===2) {
-      saveProgress(3);
-      state.station=3;
-    } else {
-      return finish();
-    }
-    state.locked=false; state.correct=false; state.currentOptions=null; state.feedback=""; state.selected=null;
-    state.slots=Array(6).fill(null);
-    state.cards=shuffle(state.family.forms.map((value,index)=>({value,index})));
+  function markResult(ok,successText,wrongText) {
+    if(!state||state.locked)return;
+    if(ok){state.locked=true;state.score+=10;xp+=10;points();state.feedback="✓ "+successText+" +10 XP.";}
+    else{state.mistakes++;state.feedback="Belum tepat. "+wrongText;}
+    playSfx(ok?'correct':'wrong');
     render();
   }
-  function finish() {
-    const seconds=Math.max(1,Math.round((Date.now()-state.started)/1000));
-    state.stars=state.mistakes===0?3:state.mistakes<=3?2:1;
-    saveProgress(4,true);
-    main.innerHTML = `${toolbar()}
-      <section class="sx-result panel">
-        <div class="sx-result-train">🚂</div>
-        <small>SEMUA STASIUN SELESAI</small>
-        <h1>Kereta tiba di tujuan!</h1>
-        <div class="sx-stars">${"★".repeat(state.stars)}${"☆".repeat(3-state.stars)}</div>
-        <div class="sx-result-score">${state.score}<small>poin</small></div>
-        <div class="sx-result-stats">
-          <span>⏱ Waktu <b>${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,"0")}</b></span>
-          <span>✎ Kesalahan <b>${state.mistakes}</b></span>
-          <span>🚉 Stasiun <b>4/4</b></span>
-        </div>
-        <p>${state.stars===3?"Luar biasa! Semua stasiun selesai tanpa kesalahan.":state.stars===2?"Bagus! Terus berlatih agar bisa meraih tiga bintang.":"Perjalanan selesai. Coba lagi untuk meningkatkan bintang."}</p>
-        <button onclick="shighatExpressStart('${state.key}')">Ulangi kata ini</button>
-        <button class="alt" onclick="shighatExpressHome()">Pilih kata lain</button>
-      </section>`;
+  function checkIdentify() {
+    const expected=pair();
+    const ok=expected.every((idx,slot)=>state.answers[slot]===String(idx));
+    markResult(ok,"Dua shighat dikenali","Periksa kembali nama shighat dan bentuk katanya.");
   }
-
+  function checkArrange() {
+    const expected=pair();
+    const actual=state.slots.map(i=>i===null?null:state.cards[i]);
+    const ok=actual.every((value,i)=>value===expected[i]);
+    markResult(ok,"Gerbong tersambung dan kereta berjalan","Susun dua bentuk sesuai label gerbong.");
+  }
+  function checkMissing() {
+    const expected=pair();
+    const ok=expected.every((idx,slot)=>state.answers[slot]===String(idx));
+    markResult(ok,"Tashrif lengkap","Pilih dua bentuk yang belum muncul pada urutan.");
+  }
+  function continueStation() {
+    if(!state||!state.locked)return;
+    if(state.question<2){state.question++;}
+    else{state.station++;state.question=0;if(state.station>=3)return finish();}
+    state.locked=false;state.feedback="";state.answers=["",""];state.selected=null;state.slots=[null,null];
+    state.cards=shuffle([0,1,2,3,4,5]);render();
+  }
+  function pick(i){if(!state||state.locked||state.slots.includes(i))return;state.selected=i;renderArrange();}
+  function place(slot,cardIndex=state?.selected){
+    if(!state||state.locked||cardIndex===null||cardIndex===undefined||state.slots[slot]!==null||state.slots.includes(cardIndex))return;
+    state.slots[slot]=cardIndex;state.selected=null;renderArrange();
+  }
+  function dragStart(event,i){if(!state||state.locked||state.slots.includes(i))return;event.dataTransfer.setData("text/plain",String(i));event.dataTransfer.effectAllowed="move";}
+  function drop(event,slot){event.preventDefault();const i=Number(event.dataTransfer.getData("text/plain"));if(Number.isInteger(i))place(slot,i);}
+  function reset(){if(!state||state.locked)return;state.slots=[null,null];state.selected=null;state.feedback="";renderArrange();}
+  function finish(){
+    const seconds=Math.max(1,Math.round((Date.now()-state.started)/1000));
+    const total=9,correct=state.score/10,stars=state.mistakes===0?3:state.mistakes<=3?2:1;
+    main.innerHTML=`${toolbar()}<section class="sx-result panel"><div class="sx-result-train">🚂</div><small>PERJALANAN SELESAI</small>
+      <h1>Kereta tiba di tujuan!</h1><div class="sx-stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div>
+      <div class="sx-result-score">${state.score}<small>/90 poin</small></div>
+      <div class="sx-result-stats"><span>✓ Benar <b>${correct}/${total} soal</b></span><span>✎ Kesalahan <b>${state.mistakes}</b></span>
+      <span>🚉 Stasiun <b>3/3</b></span><span>⏱ Waktu <b>${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,"0")}</b></span></div>
+      <p>Enam shighat telah dilatih dalam tiga gerbong dan tiga stasiun.</p>
+      <button onclick="shighatExpressStart('${state.key}')">Ulangi perjalanan</button><button class="alt" onclick="shighatExpressHome()">Pilih kata lain</button>
+    </section>`;
+  }
   window.shighatExpressHome=home;
   window.shighatExpressStart=start;
-  window.shighatExpressAnswer=answer;
-  window.shighatExpressMissing=missing;
+  window.shighatExpressSetLabel=setLabel;
+  window.shighatExpressCheckIdentify=checkIdentify;
   window.shighatExpressPick=pick;
   window.shighatExpressPlace=place;
   window.shighatExpressDragStart=dragStart;
   window.shighatExpressDrop=drop;
-  window.shighatExpressReset=resetArrange;
+  window.shighatExpressReset=reset;
   window.shighatExpressCheckArrange=checkArrange;
+  window.shighatExpressSetMissing=(slot,value)=>{if(!state||state.locked)return;state.answers[slot]=value;state.feedback="";renderMissing();};
+  window.shighatExpressCheckMissing=checkMissing;
   window.shighatExpressContinue=continueStation;
 
   const previousRoute=route;
   window.removeEventListener("hashchange",previousRoute);
-  route=function(){
-    if(location.hash==="#sh1"){
-      epoch++;
-      games=[];
-      home();
-    }else{
-      previousRoute();
-    }
-  };
+  route=function(){if(location.hash==="#sh1"){epoch++;games=[];home();}else previousRoute();};
   window.addEventListener("hashchange",route);
   route();
 })();
