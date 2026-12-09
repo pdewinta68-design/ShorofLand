@@ -1,0 +1,34 @@
+WORD BUILDER — WAZAN GARDEN
+1. Pilih Word Builder, lalu Wazan Garden.
+2. Pilih salah satu dari enam pot.
+3. Perhatikan contoh kata pada misi bab.
+4. Pilih benih madhi dan air mudhari' sesuai pola.
+5. Tekan Tanam & siram. Jika salah, pilih ulang. Jika benar, bunga mekar.
+6. Tekan Panen buah untuk memperoleh 15 XP sekali per bab.
+7. Lengkapi enam koleksi. Total hadiah panen 90 XP.
+
+Bab 1: فَعَلَ – يَفْعُلُ (نَصَرَ – يَنْصُرُ) — Matahari
+Bab 2: فَعَلَ – يَفْعِلُ (ضَرَبَ – يَضْرِبُ) — Tulip
+Bab 3: فَعَلَ – يَفْعَلُ (فَتَحَ – يَفْتَحُ) — Aster
+Bab 4: فَعِلَ – يَفْعَلُ (حَمِدَ – يَحْمَدُ) — Melati
+Bab 5: فَعُلَ – يَفْعُلُ (كَرُمَ – يَكْرُمُ) — Mawar
+Bab 6: فَعِلَ – يَفْعِلُ (حَسِبَ – يَحْسِبُ) — Anggrek
+
+Enam bab adalah Tsulatsi Mujarrad. Mode Rakit Akar Kata melatih Tsulatsi dan Ruba'i Mujarrad dengan 10 soal, tanpa mazid.
+
+
+PEMBARUAN SUARA DAN PETUNJUK PERMAINAN
+- Saat pemain menekan tombol “Tanam & siram”, terdengar efek suara air menyiram.
+- Jika pola Benih Madhi dan Air Mudhari’ benar, bunga tumbuh dan terdengar bunyi keberhasilan.
+- Jika pola belum cocok, terdengar bunyi jawaban salah dan petunjuk ditampilkan.
+- Saat panen berhasil, terdengar bunyi kemenangan dan pemain memperoleh +15 XP.
+- Panel “Cara bermain Wazan Garden” tampil di atas kebun dan menjelaskan enam langkah permainan.
+- Suara aktif otomatis setelah interaksi pertama; tidak ada tombol Sound ON/OFF tambahan.
+
+URUTAN SINGKAT BERMAIN
+1. Pilih pot Bab 1–6.
+2. Perhatikan contoh kata Madhi–Mudhari’.
+3. Pilih pola Benih Madhi yang sesuai.
+4. Pilih pola Air Mudhari’ yang sesuai.
+5. Tekan “Tanam & siram”, dengarkan efek air dan periksa umpan balik jawaban.
+6. Jika bunga tumbuh, tekan “Panen buah” untuk mendapat +15 XP. Ulangi hingga 6/6 tanaman terkumpul.

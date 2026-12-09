@@ -1,63 +1,11 @@
-SHOROF LAND — PANDUAN INSTALASI ZIP GABUNGAN TERBARU
-=====================================================
+SHOROF LAND — ARENA GAME + WAZAN GARDEN
 
-SEBELUM MEMASANG
-1. Buat cadangan repository GitHub Shorof Land yang sedang terhubung ke Vercel.
-2. Download ZIP gabungan terbaru ini.
-3. Ekstrak ZIP di komputer.
-4. Pastikan isi ekstrak menampilkan index.html, app.js, data.js, style.css,
-   README.md, serta folder assets/, arena/, dan arena-gabungan/.
+1. Cadangkan repository GitHub yang terhubung ke Vercel.
+2. Ekstrak ZIP. Unggah isi ZIP (bukan ZIP-nya) ke root repository.
+3. Timpa file dengan nama yang sama; pertahankan struktur arena/, arena-gabungan/, assets/ dan konfigurasi build lama.
+4. Commit changes. Setelah Vercel sukses deploy, buka shorofland.vercel.app dan tekan Ctrl+F5.
 
-CARA MEMASANG KE GITHUB
-1. Buka repository GitHub Shorof Land.
-2. Masuk ke root repository.
-3. Unggah SELURUH ISI folder hasil ekstrak ke root repository.
-   Jangan mengunggah ZIP sebagai satu file.
-   Jangan membuat folder bersarang seperti /SHOROF_LAND/SHOROF_LAND/.
-4. Jika GitHub meminta mengganti file yang bernama sama, timpa dengan file
-   dari ZIP terbaru.
-5. Pertahankan struktur folder assets/, arena/, dan arena-gabungan/.
-6. Jangan menghapus konfigurasi deployment yang sudah dipakai repository.
-   Jangan menyalin package.json, vite.config, tsconfig, atau vercel.json dari
-   proyek lain.
-7. Klik Commit changes.
-8. Tunggu Vercel selesai melakukan deployment.
-9. Buka https://shorofland.vercel.app/ dan refresh halaman.
-
-FITUR DAN CARA MEMBUKA
-- Shighat Fishing: Arena Game → Shighat Match → Shighat Fishing.
-  Menu hanya menampilkan Easy, Normal, Hard. Tidak ada pemilih materi atau VS NPC.
-- Shighat Express: Arena Game → Shighat Match → Shighat Express.
-  Atau buka /arena/#sh1. Pilih kata dasar, lalu selesaikan empat stasiun.
-- Wazan Puzzle: Arena Game → Wazan Puzzle.
-  Langsung membuka Kereta Huruf Fi'il. Tidak ada latihan pilihan ganda Wazan Puzzle.
-- Tebak Bina': Arena Game → Tebak Bina' (Detektif).
-  Kuis Bina' lama dan Pasangkan Klasifikasi tetap tersedia.
-- Susun Kalimat Arab Player 1: Arena Game Terpadu → Susun Kalimat Arab.
-
-STRUKTUR FILE PENTING
-- /index.html
-- /app.js
-- /data.js
-- /style.css
-- /assets/
-- /arena/index.html
-- /arena/app.js
-- /arena/fishing.js
-- /arena/bina-match.js
-- /arena/bina-match.css
-- /arena/wazan-train.js
-- /arena/wazan-train.css
-- /arena/shighat-express.js
-- /arena/shighat-express.css
-- /arena-gabungan/
-
-CATATAN
-- Semua permainan menggunakan klik/sentuh; Kereta Huruf Fi'il dan Shighat Express
-  juga mendukung drag-and-drop.
-- Tombol Aktifkan Kamera, Matikan Kamera, dan Sound ON/OFF tidak ditambahkan.
-- XP Arena lama tetap menggunakan localStorage `shorof-game-xp`.
-- Skor terbaik Kereta Huruf Fi'il memakai `shorof-wazan-train-best`.
-- Progres Shighat Express memakai `shorof-shighat-express-progress`.
-- ZIP ini adalah paket sumber. Website online baru berubah setelah file diunggah
-  ke GitHub dan deployment Vercel berhasil.
+Website langsung membuka Arena Game. Menu Arena Game Terpadu lama otomatis dialihkan ke Arena Game. Susun Kalimat Arab tersedia sebagai kartu permainan.
+Word Builder > Rakit Akar Kata atau Wazan Garden.
+Wazan Garden: pilih pot, pilih pola madhi dan mudhari', tanam & siram, lalu panen buah. 15 XP per panen pertama. Enam tanaman tersimpan secara lokal.
+Tidak perlu memasang patch lama lagi. Data pengguna yang ada tidak direset.

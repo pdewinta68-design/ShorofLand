@@ -1,66 +1,30 @@
-SHOROF LAND — CATATAN PERUBAHAN ZIP GABUNGAN TERBARU
+# Shorof Land — Arena Game + Wazan Garden
 
-DASAR PENGGABUNGAN
-- Paket dasar: Shorof Land dengan fitur Pasangkan Klasifikasi Tebak Bina'.
-- File website utama diperbarui menggunakan file terbaru yang diunggah:
-  app.js, data.js, index.html, dan style.css.
-- Seluruh folder assets/, arena/, dan arena-gabungan/ dari paket dasar dipertahankan.
-- Susun Kalimat Arab Player 1 tetap dipertahankan.
+Paket gabungan dari ZIP terakhir (41 file) dan pembaruan Word Builder. Beranda langsung menuju `/arena/`. Alamat lama `/arena-gabungan/` dialihkan ke arena yang sama; Susun Kalimat Arab masih bisa dimainkan dari kartu di Arena Game. Menu Ruang Belajar, Laboratorium, Galeri, Studio Bahasa, Perkembangan, Ruang Guru, dan peta akademik lama tidak ditampilkan. Data dan aset lama dipertahankan agar tidak mengganggu sumber/pembaruan berikutnya, tetapi tidak dimuat sebagai halaman akademik.
 
-PERUBAHAN 1 — WAZAN PUZZLE
-- Latihan pilihan ganda pada Wazan Puzzle dihapus dari rute permainan.
-- Klik Wazan Puzzle sekarang langsung membuka Kereta Huruf Fi'il.
-- Mode Kereta Huruf Fi'il memiliki 10 soal per perjalanan.
-- Pemain menempatkan huruf ke gerbong Fa' fi'il, 'Ain fi'il, dan Lam fi'il.
-- Mendukung drag-and-drop dan klik kartu lalu gerbong.
-- Jawaban benar memberi +10 poin dan +10 XP.
-- Skor terbaik disimpan pada localStorage `shorof-wazan-train-best`.
-- Wazan Puzzle dikeluarkan dari pilihan Mixed Battle supaya bank pilihan ganda lama tidak dapat diakses melalui menu duel.
+## Word Builder
+- Rakit Akar Kata: 10 soal, 5 Tsulatsi Mujarrad dan 5 Ruba'i Mujarrad. Susun huruf asli dengan klik atau drag, kemudian klasifikasikan. +10 XP per jawaban benar. Bank soal Word Builder lama yang berisi mazid tidak dipakai.
+- Wazan Garden: pilih pot (Bab 1–6), lihat contoh pasangan madhi–mudhari', pilih benih pola madhi dan air pola mudhari', lalu tanam. Jika benar, bunga mekar dan buah dapat dipanen. Panen pertama setiap bab bernilai 15 XP, total 90 XP. Kebun dan status panen tersimpan dalam `shorof-word-garden-v1`. XP lama tetap memakai `shorof-game-xp`. Enam bab khusus Tsulatsi Mujarrad; Ruba'i Mujarrad dilatih pada Rakit Akar Kata.
+- Bunga dan buah merupakan hadiah visual permainan, bukan hubungan botani literal.
 
-PERUBAHAN 2 — SHIGHAT FISHING
-- Mode Solo/VS NPC dihapus; permainan sekarang hanya satu pemain.
-- Pemilih Materi dihapus seluruhnya.
-- Panel lawan, skor NPC, timer NPC, dan logika balasan NPC dihapus.
-- Menu awal hanya menyisakan pilihan level soal Easy, Normal, dan Hard.
-- Easy: bentuk shighat dasar.
-- Normal: wazan dan pembentukan kata.
-- Hard: klasifikasi bina' dan dhamir.
-- Satu sesi terdiri dari 10 soal.
+## Permainan yang dipertahankan
+- Shighat Fishing: solo, Easy/Normal/Hard, 10 soal, tanpa VS NPC dan pemilih materi. Bank Normal ditambah agar tetap memiliki minimal 10 soal sesudah bank Word Builder lama tidak dipakai.
+- Shighat Express: kereta enam gerbong, empat stasiun.
+- Wazan Puzzle: hanya Kereta Huruf Fi'il, 10 soal.
+- Tebak Bina': kuis lama dan Pasangkan Klasifikasi (Mudha'af, Mahmuz, Mitsal/Ajwaf, Naqis/Lafif).
+- Wazan Explorer, Dhamir Match visual, Avatar Studio, Susun Kalimat Arab (Player 1).
+- Kontrol kamera dan Sound ON/OFF tidak ditampilkan. Efek suara jawaban tetap otomatis.
 
-PERUBAHAN 3 — SHIGHAT EXPRESS
-- Ditambahkan modul Shighat Express Kereta Tashrif empat stasiun.
-- Stasiun 1: mengenali shighat.
-- Stasiun 2: menyusun enam gerbong dengan label.
-- Stasiun 3: melengkapi bentuk yang hilang.
-- Stasiun 4: menyusun enam bentuk tanpa label petunjuk.
-- Contoh kata dasar: كَتَبَ، نَصَرَ، فَتَحَ، ضَرَبَ.
-- Urutan gerbong: Fi'il Madhi, Fi'il Mudhari', Mashdar, Isim Fa'il, Isim Maf'ul, Fi'il Amr.
-- Mendukung klik, sentuh, drag-and-drop.
-- Hasil menampilkan waktu, skor, kesalahan, bintang, dan progres empat stasiun.
-- XP memakai penyimpanan Arena lama `shorof-game-xp`.
+## Instalasi
+Ekstrak ZIP dan unggah seluruh ISI ke root repository Shorof Land, timpa file dengan nama sama. Pertahankan folder arena, arena-gabungan, assets dan konfigurasi deployment yang memang sudah ada. Commit ke branch Vercel. Jangan unggah ZIP sebagai satu file. Setelah deploy selesai, buka website dan tekan Ctrl+F5.
 
-PERUBAHAN 4 — BINA' DETECTIVE
-- Mode Pasangkan Klasifikasi tetap ada.
-- Materi Mudha'af, Mahmuz, Mitsal/Ajwaf, Naqis/Lafif tetap ada.
-- Kuis lama Bina' tetap ada.
+## Pengujian
+Sintaks JavaScript diperiksa dengan Node. Pengujian logika dan antarmuka dilakukan pada Chromium menggunakan HTML dan script paket yang disisipkan ke halaman uji, dengan localStorage simulasi (navigasi ke URL lokal diblokir lingkungan pengujian). Enam tanaman berhasil ditanam dan dipanen, 90 XP, penyimpanan status panen, 10/10 soal Rakit Akar Kata, akses ke rute arena lama, dan awal permainan Fishing Normal berhasil. Deployment Vercel dan penyimpanan browser nyata belum diuji. Tidak ada perubahan langsung pada website online.
 
-FILE MODUL BARU/DIUBAH
-- arena/fishing.js
-- arena/app.js
-- arena/index.html
-- arena/wazan-train.js
-- arena/wazan-train.css
-- arena/shighat-express.js
-- arena/shighat-express.css
-- arena-gabungan/index.html
-- arena-gabungan/shighat.html
-- README.md
-- PANDUAN-INSTALASI.txt
-- PANDUAN-SHIGHAT-FISHING.txt
-- PANDUAN-KERETA-HURUF-FIIL.txt
-- PANDUAN-PATCH-SHIGHAT-EXPRESS.txt
 
-KONTROL
-- Tidak menambahkan tombol kamera atau Sound ON/OFF.
-- Kontrol kembali/pilih mode dan layar penuh tetap tersedia.
-- Efek suara jawaban otomatis yang lama tetap dipertahankan.
+PERUBAHAN 5 — WAZAN GARDEN: SUARA DAN PETUNJUK
+- Efek suara air (`splash`) diputar saat pemain menyiram.
+- Jawaban benar memainkan efek `correct`; jawaban salah memainkan efek `wrong`.
+- Panen berhasil memainkan efek `win` dan memberi +15 XP.
+- Panel petunjuk permainan enam langkah ditampilkan di atas kebun.
+- Tidak menambahkan tombol Sound ON/OFF.

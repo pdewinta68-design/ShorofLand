@@ -25,11 +25,21 @@ function fishLevelPool(level) {
     normal: [...fishBanks[3], ...fishBanks[4]],
     hard: [...fishBanks[2], ...fishBanks[6]]
   };
+  // Preserve ten questions at Normal after retiring the old Word Builder bank.
+  const normalExtra = [
+    ['نَصَرَ','يَنْصُرُ'],['ضَرَبَ','يَضْرِبُ'],['فَتَحَ','يَفْتَحُ'],
+    ['حَمِدَ','يَحْمَدُ'],['كَرُمَ','يَكْرُمُ'],['حَسِبَ','يَحْسِبُ'],
+    ['كَتَبَ','يَكْتُبُ'],['جَلَسَ','يَجْلِسُ'],['سَمِعَ','يَسْمَعُ'],['خَرَجَ','يَخْرُجُ']
+  ];
+  if(level==='normal'){
+    const extra=normalExtra.map(([m,u])=>({p:'Bentuk mudhari’ dari '+m+' adalah…',a:u,o:[u,...shuffle(normalExtra.map(x=>x[1]).filter(x=>x!==u)).slice(0,3)]}));
+    pools.normal=[...pools.normal,...extra];
+  }
   const pool = pools[level] || pools.easy;
   return pool.length ? pool : fishBanks.filter((_, i) => allowedGames.includes(i)).flat();
 }
 
-function shStart(m) {
+shStart = function(m) {
   if (m !== 0) return fishStartBase(m);
   epoch++;
   main.innerHTML = `
