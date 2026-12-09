@@ -164,7 +164,7 @@
 
   const previousRoute=route;
   window.removeEventListener("hashchange",previousRoute);
-  route=function(){if(location.hash==="#sh1"){epoch++;games=[];home();}else previousRoute();};
+  route=function(){if(location.hash==="#sh1"){let fromMatch=window.__shorofExpressFromMatch===true;window.__shorofExpressFromMatch=false;try{fromMatch=fromMatch||sessionStorage.getItem("shorof-express-from-match")==="1";sessionStorage.removeItem("shorof-express-from-match");}catch{}if(fromMatch){epoch++;games=[];home();}else{location.hash="#g0";}}else previousRoute();};
   window.addEventListener("hashchange",route);
   route();
 })();

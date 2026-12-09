@@ -16,13 +16,12 @@
   let role = 'siswa';
   let profile = readProfile();
   const games = [
-    {icon:'🎣',name:'Shighat Match',desc:'Kenali bentuk dan makna shighat.',hash:'#g0',tag:'Kata'},
+    {icon:'🎣',name:'Shighat Match',desc:'Dua permainan: Shighat Fishing dan Shighat Express.',hash:'#g0',tag:'Shighat'},
     {icon:'🚂',name:'Wazan Puzzle',desc:'5 soal singkat menyusun huruf Fa’, ‘Ain, dan Lam Fi’il.',hash:'#g1',tag:'Akar kata'},
     {icon:'🔎',name:'Tebak Bina’',desc:'Latihan Mudha’af, Mahmuz, Mitsal/Ajwaf, Naqis/Lafif.',hash:'#g2',tag:'Klasifikasi'},
     {icon:'🌻',name:'Word Builder',desc:'Rawat kebun kata dan pelajari enam bab Tsulatsi Mujarrad.',hash:'#g3',tag:'Kebun'},
     {icon:'🌿',name:'Wazan Explorer: Jungle Adventure',desc:'Jelajahi enam zona bab wazan, lempar dadu, dan selesaikan 10 tantangan.',hash:'#g4',tag:'Petualangan'},
     {icon:'👥',name:'Dhamir Match',desc:'5 soal acak mencocokkan dhamir dengan pelaku.',hash:'#g6',tag:'Dhamir'},
-    {icon:'🚆',name:'Shighat Express',desc:'Latihan enam shighat dalam tiga gerbong dan tiga stasiun.',hash:'#sh1',tag:'Tashrif'},
     {icon:'🎬',name:'Arabic Movie Maker',desc:'Susun kalimat dan hidupkan enam adegan.',hash:'#movie-maker',tag:'Cerita'},
   ];
   function header() {

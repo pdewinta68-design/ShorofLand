@@ -1,43 +1,6 @@
-/* Original procedural Shorof Land background music, universal answer sounds and celebration effects. */
+/* Shared answer reactions, visual celebrations, and Arabic voice selector. MP3 playback is handled by ../audio-manager.js. */
 (() => {
-  let musicTimer=null, musicStep=0, musicGain=null, fxCycle=0;
-  const musicNotes=[392,440,523.25,587.33,523.25,440,349.23,392,493.88,587.33,659.25,587.33,493.88,440,392,330];
-  function audioContext(){
-    try {
-      if(typeof soundCtx!=='undefined' && soundCtx) return soundCtx;
-      const C=window.AudioContext||window.webkitAudioContext;
-      if(!C)return null;
-      window.__shorofAudioContext ||= new C();
-      return window.__shorofAudioContext;
-    } catch { return null; }
-  }
-  function playNote(ctx,hz,when,duration,volume,type='sine'){
-    const osc=ctx.createOscillator(),gain=ctx.createGain();
-    osc.type=type;osc.frequency.setValueAtTime(hz,when);
-    gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.035);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
-    osc.connect(gain);gain.connect(musicGain||ctx.destination);osc.start(when);osc.stop(when+duration+.02);
-  }
-  function startMusic(){
-    const ctx=audioContext();if(!ctx)return;
-    const resume=ctx.state==='suspended'?ctx.resume():Promise.resolve();
-    Promise.resolve(resume).then(()=>{
-      if(musicTimer||document.hidden)return;
-      musicGain=ctx.createGain();musicGain.gain.value=.22;musicGain.connect(ctx.destination);
-      const tick=()=>{
-        const t=ctx.currentTime+.03,n=musicNotes[musicStep%musicNotes.length];
-        playNote(ctx,n,t,.42,.025,'sine');
-        if(musicStep%4===0)playNote(ctx,n/2,t,.75,.012,'triangle');
-        if(musicStep%8===4)playNote(ctx,n*1.5,t+.08,.25,.008,'sine');
-        musicStep++;
-      };
-      tick();musicTimer=setInterval(tick,520);
-    }).catch(()=>{});
-  }
-  function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}if(musicGain){try{musicGain.disconnect()}catch{}musicGain=null;}}
-  document.addEventListener('pointerdown',startMusic,{passive:true});
-  document.addEventListener('keydown',startMusic);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic();else startMusic()});
-
+  let fxCycle=0;
   function fxLayer(kind){
     const layer=document.createElement('div');layer.className='shorof-fx-layer';layer.setAttribute('aria-hidden','true');
     const count=kind==='confetti'?42:kind==='stars'?24:kind==='particles'?30:18;
@@ -52,12 +15,14 @@
   function successFx(){fxLayer('sparkles');fxCycle++;fxLayer(['confetti','stars','particles'][fxCycle%3]);}
   function winFx(){fxLayer('sparkles');fxLayer('confetti');fxLayer('stars');fxLayer('particles');}
   function wrongFx(){const target=document.querySelector('main');if(target){target.classList.remove('shorof-wrong-shake');void target.offsetWidth;target.classList.add('shorof-wrong-shake');setTimeout(()=>target.classList.remove('shorof-wrong-shake'),420);}}
+
   const baseSfx=window.playSfx;
   window.playSfx=function(kind){
-    if(typeof baseSfx==='function')baseSfx(kind);
     if(kind==='correct'||kind==='wrong'){
+      const played=window.ShoroAudio?.playEffect(kind);
+      if(!played&&typeof baseSfx==='function')baseSfx(kind);
       try{window.ShoroStudentStore?.recordAnswer(kind==='correct',Number(window.__shorofAnswerPoints)||10)}catch{}
-    }
+    }else if(typeof baseSfx==='function')baseSfx(kind);
     if(kind==='correct')successFx();
     else if(kind==='win'||kind==='combo')winFx();
     else if(kind==='wrong')wrongFx();
@@ -80,5 +45,4 @@
     if(preferred)u.voice=preferred;else if(arabic[0])u.voice=arabic[0];
     window.speechSynthesis.speak(u);
   };
-  window.addEventListener('beforeunload',stopMusic);
 })();

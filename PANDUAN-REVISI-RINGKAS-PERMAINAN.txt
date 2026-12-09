@@ -3,7 +3,7 @@ SHOROF LAND — REVISI RINGKAS PERMAINAN
 1. AVATAR
 - Banner avatar penjelajah yang berjalan pada halaman Arena dihapus.
 - Ilustrasi karakter pendamping pada materi/game tetap ada.
-- Shighat Fishing memakai ilustrasi pemancing 2D sederhana bergaya vektor.
+- Shighat Fishing memakai satu ilustrasi latar asli fishing-landscape.webp; pemancing overlay tambahan dihapus agar gambar tidak ganda.
 
 2. SHIGHAT EXPRESS
 - 3 stasiun, masing-masing 3 soal.

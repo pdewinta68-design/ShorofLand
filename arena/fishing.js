@@ -103,26 +103,6 @@ function drawFishing() {
     <progress max="${f.qs.length}" value="${f.n}"></progress>
     <h2>${esc(q.p)}</h2>
     <div class="pond" id="pond">
-      <div class="angler painted-angler" aria-label="Ilustrasi pemancing 2D">
-        <svg class="fisher-illustration" viewBox="0 0 180 210" role="img" aria-label="Anak pemancing sederhana">
-          <path d="M112 64 L161 12" stroke="#704a2b" stroke-width="5" stroke-linecap="round" fill="none"/>
-          <path d="M161 12 Q170 28 160 44" stroke="#f8e9c7" stroke-width="2.5" fill="none"/>
-          <path d="M68 44 Q72 17 103 19 Q130 22 132 47 L125 55 L70 55Z" fill="#2b5d70" stroke="#173e4d" stroke-width="3"/>
-          <path d="M68 45 Q97 34 132 46" stroke="#e9c46a" stroke-width="5" fill="none"/>
-          <circle cx="98" cy="70" r="29" fill="#efc49d" stroke="#9c694e" stroke-width="2"/>
-          <path d="M70 66 Q71 35 99 38 Q124 39 127 64 Q111 54 94 56 Q80 56 70 66" fill="#4a3b32"/>
-          <circle cx="88" cy="72" r="2.8" fill="#243d38"/><circle cx="108" cy="72" r="2.8" fill="#243d38"/>
-          <path d="M90 85 Q99 93 108 84" stroke="#9b5e50" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          <path d="M70 105 Q98 91 126 105 L139 151 Q99 165 57 151Z" fill="#3e8a70" stroke="#205b4a" stroke-width="3"/>
-          <path d="M68 113 L42 145 Q38 153 46 158 L57 155 L80 130" fill="#efc49d" stroke="#9c694e" stroke-width="2"/>
-          <path d="M126 113 L145 139 Q151 147 145 153 L135 151 L115 131" fill="#efc49d" stroke="#9c694e" stroke-width="2"/>
-          <path d="M72 151 L70 187 L91 187 L97 157 M105 157 L112 187 L132 187 L124 150" fill="#35506a" stroke="#243c50" stroke-width="3"/>
-          <path d="M66 187 L92 187 L94 198 L62 198Z M109 187 L134 187 L140 198 L111 198Z" fill="#574535"/>
-          <path d="M48 157 Q34 163 28 178" stroke="#efc49d" stroke-width="8" fill="none" stroke-linecap="round"/>
-          <path d="M28 178 L17 185" stroke="#704a2b" stroke-width="4" stroke-linecap="round"/>
-          <ellipse cx="98" cy="204" rx="68" ry="5" fill="#d6e9db" opacity=".8"/>
-        </svg>
-      </div>
       <svg class="rod" viewBox="0 0 1000 650" preserveAspectRatio="none">
         <path id="fishline" d="M470 72 L480 330" fill="none" stroke="#fff" stroke-width="2"/>
         <circle id="bobber" cx="470" cy="330" r="7" fill="#f4a64b"/>
@@ -137,5 +117,5 @@ function drawFishing() {
     </div>
     <p id="fishmsg" class="status" aria-live="polite">Pilih satu ikan yang membawa jawaban tepat.</p>`;
 }
-function catchFish(i,el){let f=fishing;if(f.locked)return;f.locked=true;let ok=f.opts[i]===f.qs[f.n].a;let pond=$('pond'),r=pond.getBoundingClientRect(),a=el.getBoundingClientRect(),x=(a.left+a.width/2-r.left)/r.width*1000,y=(a.top+a.height/2-r.top)/r.height*650;$('fishline').setAttribute('d',`M470 72 L${x} ${y}`);$('bobber').setAttribute('cx',x);$('bobber').setAttribute('cy',y);pond.querySelectorAll('button').forEach(b=>b.disabled=true);el.classList.add(ok?'caughtfish':'escapedfish');if(ok){playSfx('splash');playSfx('correct');f.streak++;if(f.streak%3===0){let e=epoch;setTimeout(()=>{if(e===epoch)playSfx('combo')},550)}f.score+=10;xp+=10;points();pond.querySelector('.angler').classList.add('celebrate');pond.querySelector('.fishbucket').textContent='🪣 '+f.score/10}else{f.streak=0;playSfx('wrong');pond.querySelector('.angler').classList.add('disappointed')}$('fishmsg').textContent=ok?'أَحْسَنْتَ! Ikan tertangkap +10 XP':'Ikan terlepas! Jawaban: '+f.qs[f.n].a;let e=epoch;setTimeout(()=>{if(e!==epoch||!$('fishboard'))return;f.n++;drawFishing()},1800)}
+function catchFish(i,el){let f=fishing;if(f.locked)return;f.locked=true;let ok=f.opts[i]===f.qs[f.n].a;let pond=$('pond'),r=pond.getBoundingClientRect(),a=el.getBoundingClientRect(),x=(a.left+a.width/2-r.left)/r.width*1000,y=(a.top+a.height/2-r.top)/r.height*650;$('fishline').setAttribute('d',`M470 72 L${x} ${y}`);$('bobber').setAttribute('cx',x);$('bobber').setAttribute('cy',y);pond.querySelectorAll('button').forEach(b=>b.disabled=true);el.classList.add(ok?'caughtfish':'escapedfish');pond.classList.remove('fish-correct','fish-wrong');void pond.offsetWidth;pond.classList.add(ok?'fish-correct':'fish-wrong');if(ok){playSfx('splash');playSfx('correct');f.streak++;if(f.streak%3===0){let e=epoch;setTimeout(()=>{if(e===epoch)playSfx('combo')},550)}f.score+=10;xp+=10;points();pond.querySelector('.fishbucket').textContent='🪣 '+f.score/10}else{f.streak=0;playSfx('wrong')}$('fishmsg').textContent=ok?'أَحْسَنْتَ! Ikan tertangkap +10 XP':'Ikan terlepas! Jawaban: '+f.qs[f.n].a;let e=epoch;setTimeout(()=>{if(e!==epoch||!$('fishboard'))return;f.n++;drawFishing()},1800)}
 route();

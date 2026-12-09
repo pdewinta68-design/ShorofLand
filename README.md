@@ -32,7 +32,7 @@ File JavaScript diperiksa dengan `node --check`. Pengujian browser lokal tidak d
 
 ## Pembaruan ringkas sesi dan tampilan (revisi terbaru)
 - Banner/avatar penjelajah berjalan di halaman Arena dihapus. Ilustrasi karakter pembelajaran di dalam permainan tetap dipertahankan.
-- Shighat Fishing memakai ilustrasi pemancing vektor 2D sederhana, bukan avatar glossy/AI.
+- Shighat Fishing memakai satu ilustrasi latar asli fishing-landscape.webp; avatar pemancing overlay yang membuat gambar ganda dihapus.
 - Shighat Express diringkas menjadi 3 stasiun × 3 soal. Enam shighat tetap dipelajari, dikelompokkan dalam 3 gerbong (masing-masing dua bentuk).
 - Wazan Puzzle / Kereta Huruf Fi'il berisi 5 soal per perjalanan.
 - Tebak Bina' berisi 5 soal seimbang untuk masing-masing dari empat materi.
@@ -50,3 +50,11 @@ File JavaScript diperiksa dengan `node --check`. Pengujian browser lokal tidak d
 - Sesi permainan yang belum selesai dimulai ulang saat dibuka kembali; progres akun tetap tersimpan.
 - XP global dari profil lama tanpa email dapat dimigrasikan satu kali jika nama dan kelas cocok dengan profil baru.
 - Lihat `PANDUAN-WAZAN-JUNGLE-EMAIL-SISWA.txt` untuk petunjuk dan batasan login lokal.
+
+
+## Pembaruan audio dan Movie Maker (9 Desember 2026)
+- Shighat Fishing memakai satu gambar latar asli; avatar pemancing overlay dihapus agar tidak ada dua karakter.
+- Shighat Express hanya dipilih dari dalam Shighat Match (Fishing + Express), bukan kartu terpisah di dashboard; akses langsung diarahkan kembali ke pemilih Shighat Match.
+- Arabic Movie Maker menerima urutan VSO maupun SVO yang benar dan memberi petunjuk susunan dari kanan ke kiri.
+- MP3 beranda/destinasi dan gameplay dipakai sebagai musik latar; MP3 jawaban benar/salah dipakai sebagai efek respons. Musik mulai setelah interaksi pertama karena autoplay browser.
+- Lihat `PANDUAN-AUDIO-MP3.txt`.

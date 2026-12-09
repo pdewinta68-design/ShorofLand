@@ -2,8 +2,9 @@ SHIGHAT EXPRESS — KERETA TASHRIF RINGKAS
 
 CARA MEMBUKA
 1. Buka Arena Game.
-2. Pilih Shighat Express.
-3. Pilih kata dasar: كَتَبَ، نَصَرَ، فَتَحَ، atau ضَرَبَ.
+2. Pilih Shighat Match.
+3. Pilih Shighat Express di dalam Shighat Match.
+4. Pilih kata dasar: كَتَبَ، نَصَرَ، فَتَحَ، atau ضَرَبَ.
 
 STRUKTUR PERMAINAN
 - 3 stasiun, masing-masing 3 soal.

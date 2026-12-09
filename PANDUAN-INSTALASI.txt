@@ -14,3 +14,12 @@ SHOROF LAND — PANDUAN INSTALASI LOGIN & INTERACTIVE LEARNING BOOK
 CATATAN LOGIN: profil Siswa/Guru pada paket ini disimpan lokal di browser. Belum ada autentikasi online, verifikasi email/password, database kelas, atau sinkronisasi lintas perangkat. Untuk login aman diperlukan Supabase Auth dan Row Level Security.
 
 PANDUAN TERBARU: Setelah instalasi, baca PANDUAN-REVISI-RINGKAS-PERMAINAN.txt untuk batas soal dan reset sesi terbaru. Panduan lama tentang 10 soal atau empat stasiun tidak berlaku untuk revisi ini.
+
+
+PEMBARUAN AUDIO & PERBAIKAN TERBARU
+1. Pastikan folder assets/audio/ ikut diunggah ke root repository. Isinya empat file MP3 dari pengguna.
+2. Pastikan audio-manager.js di root dan arena/global-audio.js ikut terunggah.
+3. Shighat Express tidak lagi menjadi kartu mandiri di dashboard utama; buka Arena Game > Shighat Match untuk memilih Fishing atau Express. Tautan langsung/tautan lama akan diarahkan kembali ke pemilih Shighat Match.
+4. Arabic Movie Maker kini menerima susunan VSO dan SVO yang benar.
+5. Musik dimulai setelah interaksi pertama (klik/sentuh/keyboard) karena pembatasan autoplay browser.
+6. Baca PANDUAN-AUDIO-MP3.txt untuk pemetaan setiap file audio.

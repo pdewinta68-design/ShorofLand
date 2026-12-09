@@ -1,1 +1,1 @@
-Shighat Express Kereta Tashrif empat stasiun sudah terintegrasi di ZIP gabungan. Tidak perlu menambahkan tag CSS/JavaScript secara manual. Lihat PANDUAN-PATCH-SHIGHAT-EXPRESS.txt.
+Shighat Express Kereta Tashrif tiga stasiun sudah terintegrasi di ZIP gabungan dan dibuka dari menu Shighat Match. Tidak perlu menambahkan tag CSS/JavaScript secara manual. Lihat PANDUAN-PATCH-SHIGHAT-EXPRESS.txt.

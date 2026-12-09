@@ -1,0 +1,14 @@
+PANDUAN AUDIO MP3 SHOROF LAND
+==============================
+
+Audio dari pengguna sudah ditempatkan di assets/audio/:
+- 01-ceria-beranda-destinasi.mp3: musik halaman login, beranda, dan destinasi/halaman utama.
+- 02-ceria-gameplay.mp3: musik ketika masuk ke halaman permainan di /arena/.
+- 01-jawaban-benar.mp3: efek saat jawaban benar.
+- jawaban-salah-tetott-tegas.mp3: efek saat jawaban salah.
+
+Musik mulai setelah interaksi pertama (klik/sentuh/tekan tombol) karena browser membatasi autoplay.
+Setelah interaksi pertama, pemutaran dicoba kembali ketika berpindah halaman atau membuka permainan.
+Volume musik latar disetel lebih rendah daripada efek jawaban. Tidak ada tombol Sound ON/OFF baru.
+
+Sumber dua file 01-jawaban-benar yang diunggah memiliki isi byte yang sama; satu salinan digunakan.

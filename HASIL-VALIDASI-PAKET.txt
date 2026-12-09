@@ -1,25 +1,33 @@
-HASIL VALIDASI PAKET SHOROF LAND
-=================================
+HASIL VALIDASI PAKET SHOROF LAND — AUDIO & MOVIE MAKER FIX
+=========================================================
 
-Basis: ShorofLand_Revise_Game_Compact_SessionReset.zip
-Jumlah file basis dipertahankan: 60/60 (tidak ada file basis yang dihapus).
-Tambahan file baru: 7 (profil email, Wazan Jungle, Avatar Studio Plus, panduan, validasi).
+Basis proyek:
+ShorofLand_Wazan_Jungle_Adventure_Email_Login_Profiles.zip
 
-Validasi yang dijalankan:
-- Pemeriksaan sintaks Node.js: 21 file JavaScript, 0 kesalahan.
-- Pemeriksaan referensi lokal HTML: 45 referensi, 0 file hilang.
-- Uji logika profil per email: lulus (XP, skor, level, nilai, koin terpisah).
-- Uji migrasi profil lama: lulus (XP dan avatar/kostum dipindahkan jika nama dan kelas cocok).
-- Uji Avatar Studio Plus: lulus (model baju, celana, sepatu, rambut/jilbab, aksesori, warna; tanpa jalur avatar berjalan).
-- Uji logika Wazan Jungle: lulus (30 petak, 10 soal, pembahasan, dan layar hasil).
+Integritas proyek:
+- Seluruh 67 file dari ZIP basis dipertahankan (67/67).
+- Ditambahkan 6 file: audio-manager.js, empat MP3, dan PANDUAN-AUDIO-MP3.txt.
+- Total isi paket: 73 file.
+- Arsip ZIP sumber berhasil dibuka dan tidak memiliki kerusakan.
 
-Belum dilakukan:
-- Deployment langsung ke akun Vercel pengguna.
-- Uji browser pada perangkat pengguna dan pengujian audio fisik.
-- Integrasi Supabase Auth/database.
+Perubahan yang diterapkan:
+1. Shighat Fishing: karakter pemancing overlay yang membuat ilustrasi ganda dihapus. Latar fishing-landscape.webp dipakai sebagai satu ilustrasi utuh; efek visual benar/salah tetap ada.
+2. Shighat Match: kartu Shighat Express di dashboard utama dihapus. Express tetap menjadi pilihan kedua di dalam Shighat Match, bersama Shighat Fishing.
+3. Arabic Movie Maker: pemeriksaan menerima susunan fi'il–fa'il–maf'ul (VSO) dan fa'il–fi'il–maf'ul (SVO). Harakat kata tetap dipertahankan dalam validasi.
+4. Audio: musik beranda/destinasi, musik gameplay, efek jawaban benar, dan efek jawaban salah memakai MP3 yang diunggah pengguna.
+5. Dua unggahan 01-jawaban-benar diperiksa identik byte-per-byte; satu salinan disertakan untuk menghindari duplikasi.
 
-Catatan:
-Proyek di paket ini berupa situs statis. Email dipakai sebagai identitas profil
-lokal pada browser/perangkat yang sama; belum ada verifikasi email, kata sandi,
-atau sinkronisasi antarperangkat. Untuk autentikasi online dan penyimpanan
-lintas perangkat, sambungkan Supabase Auth dan database dengan RLS.
+Validasi teknis:
+- Pemeriksaan sintaks Node.js: 22 file JavaScript, 0 kesalahan.
+- Pemeriksaan referensi script dan stylesheet pada halaman root dan Arena: lulus.
+- Pemeriksaan keberadaan empat MP3 dan durasi file: lulus.
+- Uji logika Movie Maker: VSO diterima, SVO diterima, urutan yang salah ditolak.
+- Pemeriksaan struktur menu: tidak ada kartu mandiri Shighat Express pada dashboard; akses Express tetap berada di menu Shighat Match dan tautan langsung diarahkan kembali ke pemilih Shighat Match.
+- Pemeriksaan Shighat Fishing: markup avatar pemancing tambahan dan referensinya dihapus.
+- Pemeriksaan integritas arsip hasil: dilakukan setelah ZIP dibuat.
+
+Batasan pengujian:
+- Pemutaran audio fisik dan deployment ke akun Vercel pengguna belum diuji.
+- Browser membatasi autoplay; musik dimulai setelah interaksi pertama (klik/sentuh/keyboard), lalu dicoba kembali saat navigasi.
+- ZIP tidak mengubah website online secara langsung. Perubahan aktif setelah isi ZIP diunggah ke GitHub dan deployment Vercel berhasil.
+- Login siswa pada basis proyek tetap berupa profil lokal browser; Supabase Auth/database tidak ditambahkan pada revisi ini.

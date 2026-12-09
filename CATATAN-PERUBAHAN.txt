@@ -41,3 +41,11 @@ PEMBARUAN FITUR TERBARU — WAZAN BUBBLE, WORD X-RAY, MOVIE MAKER, AUDIO & EFEK
 - Suara benar/salah juga diterapkan pada Kereta Huruf Fi’il, Shighat Express, Shighat Match, Bina’, Word X-Ray, Wazan Bubble, Movie Maker, Fishing, Dhamir Match dan Wazan Garden.
 - URL lama arena-gabungan/versus.html diarahkan ke Arabic Movie Maker di Arena Game.
 - File baru: arena/new-features.js, arena/new-features.css, arena/global-audio.js.
+
+
+PEMBARUAN AUDIO & PERBAIKAN ADEGAN (9 DESEMBER 2026)
+- Shighat Fishing kembali memakai satu ilustrasi asli fishing-landscape.webp; avatar pemancing overlay yang membuat gambar tampak ganda dihapus.
+- Kartu Shighat Express di dashboard utama dihapus. Shighat Express tetap tersedia dari Shighat Match bersama Shighat Fishing.
+- Arabic Movie Maker menerima dua susunan kalimat Arab yang benar: fi'il–fa'il–maf'ul (VSO) dan fa'il–fi'il–maf'ul (SVO). Pemeriksaan tetap mempertahankan ejaan dan harakat kata.
+- MP3 beranda/destinasi, MP3 gameplay, efek jawaban benar, dan efek jawaban salah dari pengguna sudah diintegrasikan.
+- Musik mulai setelah interaksi pertama sesuai kebijakan autoplay browser.
