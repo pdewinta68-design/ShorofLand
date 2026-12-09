@@ -19,3 +19,28 @@ Berkas yang diperbarui:
 - arena/sfx.js
 
 Fitur dan materi lain, avatar, progres/XP, assets, serta halaman Shorof Land tetap dipertahankan.
+
+FITUR BARU — KERETA HURUF FI'IL DI WAZAN PUZZLE
+- Wazan Puzzle kini membuka menu dua mode: pilihan ganda lama dan Kereta Huruf Fi'il.
+- Mode baru menyediakan tepat 10 soal tentang fa' fi'il, 'ain fi'il, dan lam fi'il.
+- Kosakata utama: فَتَحَ، حَسِبَ، حَمِدَ; kosakata tambahan: كَتَبَ، نَصَرَ، ضَرَبَ، جَلَسَ.
+- Pemain mengisi gerbong dengan drag-and-drop atau klik kartu lalu pilih gerbong.
+- Kereta bergerak saat jawaban benar; saat salah, kereta berhenti dan memberi petunjuk.
+- Jawaban benar menambah 10 poin dan 10 XP ke penyimpanan XP Arena lama.
+- Skor terbaik mode baru memakai localStorage terpisah: shorof-wazan-train-best.
+- Tidak menambahkan kamera, mikrofon, atau tombol Sound ON/OFF.
+
+Berkas tambahan:
+- arena/wazan-train.js
+- arena/wazan-train.css
+- arena/index.html (menautkan modul baru)
+- arena/app.js (navigasi Wazan Puzzle ke menu dua mode)
+
+
+INTEGRASI KE DALAM ZIP GABUNGAN
+- File website utama index.html, app.js, data.js, dan style.css diperbarui menggunakan versi terbaru yang diunggah.
+- Modul Shighat Express Kereta Tashrif dari ZIP sebelumnya dipertahankan.
+- Modul Kereta Huruf Fi'il dibuat dan ditambahkan sebagai arena/wazan-train.js serta arena/wazan-train.css.
+- Wazan Puzzle kini membuka menu dua mode: pilihan ganda lama dan Kereta Huruf Fi'il.
+- Script dan stylesheet kedua game kereta ditautkan di arena/index.html.
+- Menu Arena Game Terpadu dan panduan pemasangan diperbarui.

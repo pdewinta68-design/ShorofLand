@@ -1,0 +1,48 @@
+SHOROFLAND — SHIGHAT EXPRESS KERETA (SUDAH TERINTEGRASI)
+========================================================
+
+ZIP GABUNGAN INI SUDAH MEMASANG PATCH SHIGHAT EXPRESS.
+Tidak perlu menambahkan tag CSS/JavaScript secara manual.
+
+Berkas modul:
+- arena/shighat-express.js
+- arena/shighat-express.css
+
+Integrasi sudah dilakukan pada:
+- arena/index.html
+- arena-gabungan/index.html
+- arena-gabungan/shighat.html
+
+CARA MEMAINKAN
+1. Buka https://shorofland.vercel.app/arena/#sh1 atau pilih Shighat Express
+   dari menu Arena Game Terpadu.
+2. Pilih kata dasar: كَتَبَ، نَصَرَ، فَتَحَ، atau ضَرَبَ.
+3. Selesaikan empat stasiun:
+   - Stasiun 1: mengenali bentuk shighat.
+   - Stasiun 2: menyusun enam kartu ke gerbong dengan drag-and-drop atau klik.
+   - Stasiun 3: melengkapi bentuk tashrif yang hilang.
+   - Stasiun 4: menyusun tanpa petunjuk.
+4. Gerbong yang benar tersambung dan kereta bergerak. Jawaban salah menghentikan
+   kereta serta menampilkan umpan balik.
+5. Hasil menampilkan waktu, skor, kesalahan, dan bintang.
+
+URUTAN ENAM GERBONG
+1. Fi’il Madhi
+2. Fi’il Mudhari’
+3. Mashdar
+4. Isim Fa’il
+5. Isim Maf’ul
+6. Fi’il Amr
+
+PENILAIAN
+- 3 bintang: selesai tanpa kesalahan.
+- 2 bintang: selesai dengan sedikit kesalahan.
+- 1 bintang: menggunakan petunjuk atau lebih dari dua kesalahan.
+- Skor mempertimbangkan waktu penyelesaian.
+- XP ditambahkan ke XP Arena lama (shorof-game-xp).
+- Progres stasiun disimpan di localStorage terpisah.
+
+PEMASANGAN
+Ekstrak ZIP gabungan dan unggah ISI ZIP ke root repository GitHub Shorofland.
+Jangan unggah ZIP sebagai satu file dan jangan menghapus folder/file lama.
+Jangan menambahkan patch lagi secara manual karena modul sudah terintegrasi.

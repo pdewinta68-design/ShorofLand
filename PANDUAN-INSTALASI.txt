@@ -7,10 +7,24 @@ PAKET INI MENGGABUNGKAN
 - Folder assets/ untuk ilustrasi akademi.
 - Folder arena/ untuk permainan reguler Shorof Land, termasuk Dhamir Match
   visual dan permainan yang sudah tersedia di versi V20.
+- Mode tambahan Kereta Huruf Fi'il di dalam Wazan Puzzle untuk mengenali
+  fa' fi'il, 'ain fi'il, dan lam fi'il melalui gerbong kereta.
 - Folder arena-gabungan/ untuk menu Arena Game terpadu.
 - Permainan Susun Kalimat Arab satu pemain (Player 1 saja).
-- Shighat Express reguler; halaman Shighat Express Gesture tambahan tidak
-  disertakan.
+- Shighat Express Kereta Tashrif dengan enam gerbong dan empat stasiun tantangan.
+
+FITUR KERETA HURUF FI'IL — WAZAN PUZZLE
+- Wazan Puzzle memiliki dua pilihan: latihan pilihan ganda lama dan mode
+  Kereta Huruf Fi'il.
+- Mode kereta berisi tepat 10 soal per sesi dengan kosakata فَتَحَ، حَسِبَ،
+  حَمِدَ، كَتَبَ، نَصَرَ، ضَرَبَ، dan جَلَسَ.
+- Pemain mengisi gerbong Fa' fi'il, 'Ain fi'il, dan Lam fi'il dengan
+  drag-and-drop atau klik kartu lalu pilih gerbong.
+- Jawaban benar membuat kereta bergerak dan memberi +10 poin serta +10 XP.
+- Jawaban salah menghentikan kereta dan menampilkan petunjuk.
+- Skor terbaik mode baru disimpan terpisah; XP menggunakan penyimpanan XP
+  Arena yang sudah ada.
+- Tidak memakai kamera, mikrofon, atau tombol Sound ON/OFF.
 
 FITUR SUSUN KALIMAT ARAB
 - Hanya menampilkan Player 1.
@@ -55,7 +69,8 @@ CATATAN
   pastikan seluruh folder assets/, arena/, dan arena-gabungan/ ikut disalin
   ke hasil build. Jangan mengubah pengaturan build tanpa memastikan
   struktur output-nya.
-- Shighat Express reguler dan Susun Kalimat Arab tidak memerlukan kamera.
+- Shighat Express Kereta Tashrif, Kereta Huruf Fi'il, dan Susun Kalimat Arab tidak
+  memerlukan kamera.
   Permainan Arena yang diperbarui tidak lagi menampilkan tombol kamera atau
   tombol Sound ON/OFF. Efek audio jawaban tetap otomatis; kontrol Kembali/
   Pilih mode dan Layar penuh tetap tersedia.
@@ -64,3 +79,11 @@ CATATAN
 - File ZIP tidak mengubah website online secara langsung. Website berubah
   setelah seluruh file yang benar diunggah ke GitHub dan Vercel berhasil
   melakukan deployment.
+
+
+FITUR TAMBAHAN YANG SUDAH TERPASANG
+- Shighat Express Kereta Tashrif: buka menu Arena Game Terpadu atau https://shorofland.vercel.app/arena/#sh1.
+- Kereta Huruf Fi'il: buka Arena Game → Wazan Puzzle → Kereta Huruf Fi'il. Mode pilihan ganda lama tetap tersedia.
+- Berkas tambahan Kereta Huruf Fi'il: arena/wazan-train.js dan arena/wazan-train.css (sudah ditautkan pada arena/index.html).
+- Berkas Shighat Express: arena/shighat-express.js dan arena/shighat-express.css (sudah ditautkan pada arena/index.html).
+- Semua file modul sudah terintegrasi. Tidak perlu menyalin patch secara manual.
