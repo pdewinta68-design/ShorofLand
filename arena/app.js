@@ -21,8 +21,8 @@ function setAvatar(v){avatar=v;try{localStorage.setItem('shorof-avatar',v)}catch
 const oldHome=home;home=function(){oldHome();main.insertAdjacentHTML('afterbegin',`<div class="avatar-picker"><strong>Avatar kamu</strong>${['Zaid','Aisyah'].map(w=>`<button class="${avatar===w?'chosen':''}" onclick="setAvatar('${w}')">${person(3,'idle',w)}${w}</button>`).join('')}</div>`)};
 const oldDraw=drawSh;drawSh=function(){oldDraw();let b=$('shboard');if(b)b.insertAdjacentHTML('afterbegin',npc(sh.m,sh.n>=10||sh.m===3&&sh.matched.length===6?'good':'idle',sh.n>=10||sh.m===3&&sh.matched.length===6?'Hebat! Tantangan selesai.':modes[sh.m][2]));};
 function react(el,role,ok,who=avatar){let n=el?.querySelector('.npc');if(n)n.outerHTML=npc(role,ok?'good':'bad',ok?'Ahsanta! Jawaban benar!':'Coba lagi, kamu pasti bisa!',who)}
-const oldGrade=gradeSh;gradeSh=function(ok){if(sh.locked)return;oldGrade(ok);if(sh.m===1)playSfx(ok?"correct":"wrong");react($('shboard'),sh.m,ok)};
-const oldFlip=flipSh;flipSh=function(i){if(sh.locked)return;let prior=sh.open[0];oldFlip(i);if(prior!==undefined)react($('shboard'),3,sh.deck[prior].i===sh.deck[i].i)};
+const oldGrade=gradeSh;gradeSh=function(ok){if(sh.locked)return;oldGrade(ok);playSfx(ok?"correct":"wrong");react($('shboard'),sh.m,ok)};
+const oldFlip=flipSh;flipSh=function(i){if(sh.locked)return;let prior=sh.open[0];oldFlip(i);if(prior!==undefined){let matched=sh.deck[prior].i===sh.deck[i].i;playSfx(matched?'correct':'wrong');react($('shboard'),3,matched)}};
 function arenaRole(){let h=location.hash;return h==='#sh5'||h==='#g8'?5:Math.min(18,11+Number(h.slice(2)||1))}
 const oldRender=render;render=function(g){oldRender(g);let el=$('board'+g.i);if(el)el.insertAdjacentHTML('afterbegin',npc(arenaRole(),g.n>=g.qs.length?'good':'idle',g.n>=g.qs.length?'Permainan selesai!':'Ayo selesaikan tantangan ini!',games.length===2?(g.i?'Aisyah':'Zaid'):avatar))};
 const oldFinish=finish;finish=function(g,ok){oldFinish(g,ok);playSfx(ok?"correct":"wrong");react($('board'+g.i),arenaRole(),ok,games.length===2?(g.i?'Aisyah':'Zaid'):avatar)};

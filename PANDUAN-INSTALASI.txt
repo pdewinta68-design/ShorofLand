@@ -5,7 +5,16 @@ SHOROF LAND — ARENA GAME + WAZAN GARDEN
 3. Timpa file dengan nama yang sama; pertahankan struktur arena/, arena-gabungan/, assets/ dan konfigurasi build lama.
 4. Commit changes. Setelah Vercel sukses deploy, buka shorofland.vercel.app dan tekan Ctrl+F5.
 
-Website langsung membuka Arena Game. Menu Arena Game Terpadu lama otomatis dialihkan ke Arena Game. Susun Kalimat Arab tersedia sebagai kartu permainan.
+Website langsung membuka Arena Game. Menu Arena Game Terpadu lama otomatis dialihkan ke Arena Game. Arabic Movie Maker tersedia sebagai kartu permainan untuk menyusun adegan cerita Arab.
 Word Builder > Rakit Akar Kata atau Wazan Garden.
 Wazan Garden: pilih pot, pilih pola madhi dan mudhari', tanam & siram, lalu panen buah. 15 XP per panen pertama. Enam tanaman tersimpan secara lokal.
 Tidak perlu memasang patch lama lagi. Data pengguna yang ada tidak direset.
+
+
+PEMBARUAN PERMAINAN TERBARU
+1. Unggah seluruh isi ZIP terbaru ke root repository, timpa file yang sama.
+2. Pastikan folder arena/ ikut terunggah, termasuk new-features.js, new-features.css, dan global-audio.js.
+3. Commit changes dan tunggu Vercel selesai deployment.
+4. Musik latar dimulai setelah klik/sentuhan pertama karena browser membatasi autoplay.
+5. Suara pelafalan gender memakai fitur text-to-speech browser; ketersediaan suara Arab bergantung pada perangkat/browser.
+6. Wazan Explorer sekarang Wazan Bubble; Word Builder > Rakit Akar Kata sekarang Word X-Ray; kartu Susun Kalimat Arab diarahkan ke Arabic Movie Maker.

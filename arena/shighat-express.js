@@ -164,6 +164,7 @@
     }
     state.locked = true;
     state.correct = ok;
+    playSfx(ok ? "correct" : "wrong");
     renderIdentify();
   }
   function missing(index) {
@@ -178,6 +179,7 @@
     }
     state.locked = true;
     state.correct = ok;
+    playSfx(ok ? "correct" : "wrong");
     renderMissing();
   }
   function pick(i) {
@@ -209,6 +211,7 @@
     if (!state || state.locked || state.slots.some(x=>x===null)) return;
     const result=state.slots.map(i=>state.cards[i].index);
     const ok=result.every((v,i)=>v===i);
+    playSfx(ok ? "correct" : "wrong");
     if (ok) {
       addXP(60);
       state.locked=true;

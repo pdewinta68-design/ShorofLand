@@ -132,6 +132,7 @@
     const q = state.questions[state.n];
     const answer = state.slots.map(i=>state.cards[i]);
     const ok = answer.join("|") === q.root.join("|");
+    playSfx(ok ? "correct" : "wrong");
     if (ok) {
       state.locked = true;
       state.notice = "✓ Tepat! Kereta bergerak. +10 poin dan +10 XP.";
