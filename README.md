@@ -39,5 +39,5 @@ Lihat `PANDUAN-INSTALASI.txt`. Paket ini berisi file statis HTML, CSS, dan JavaS
 
 - Progres website utama menggunakan penyimpanan lokal browser.
 - Skor pada permainan Susun Kalimat Arab tidak otomatis ditambahkan ke XP/Ruang Prestasi lama.
-- Beberapa permainan lama di dalam `arena/` dapat memiliki mekanisme tersendiri, termasuk fitur kamera pada permainan yang memang menyediakannya.
+- Tombol Aktifkan kamera, Matikan kamera, dan Sound ON/OFF dihapus dari permainan Arena yang disebutkan pada catatan perubahan. Kontrol Kembali/Pilih mode dan Layar penuh tetap tersedia. Efek audio jawaban tetap berjalan otomatis.
 - ZIP ini adalah paket sumber untuk diunggah ke repository; perubahan pada website online baru terlihat setelah file diunggah dan deployment Vercel berhasil.

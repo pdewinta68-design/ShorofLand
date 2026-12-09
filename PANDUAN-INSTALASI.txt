@@ -56,8 +56,9 @@ CATATAN
   ke hasil build. Jangan mengubah pengaturan build tanpa memastikan
   struktur output-nya.
 - Shighat Express reguler dan Susun Kalimat Arab tidak memerlukan kamera.
-  Beberapa permainan lama di /arena/ mungkin masih memiliki fitur kamera
-  tersendiri sesuai versi permainan aslinya.
+  Permainan Arena yang diperbarui tidak lagi menampilkan tombol kamera atau
+  tombol Sound ON/OFF. Efek audio jawaban tetap otomatis; kontrol Kembali/
+  Pilih mode dan Layar penuh tetap tersedia.
 - Progres belajar website utama tersimpan di browser pengguna.
 - Skor Susun Kalimat Arab belum terhubung otomatis ke XP/Ruang Prestasi.
 - File ZIP tidak mengubah website online secara langsung. Website berubah
