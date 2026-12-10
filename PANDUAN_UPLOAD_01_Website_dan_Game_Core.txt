@@ -1,0 +1,17 @@
+PAKET 1 — WEBSITE UTAMA DAN GAME CORE
+Jumlah: 78 file proyek + 1 panduan = 79 file.
+
+Isi:
+- Beranda, login/portal, profil, data siswa, XP/level, progres, dan navigasi.
+- Semua source game dalam folder arena/ dan arena-gabungan/.
+- Plaza, Avatar Studio, audio controller, animasi transisi, kalender/streak UI, dashboard guru UI.
+- README, panduan dan catatan proyek.
+
+CARA UPLOAD:
+1. Ekstrak ZIP ini ke folder lokal proyek.
+2. Upload seluruh isi hasil ekstrak ke ROOT repository GitHub.
+3. Pertahankan struktur folder. Jangan upload folder ini sebagai subfolder baru.
+4. Jika GitHub menampilkan file panduan ini, boleh ikut diupload atau dilewati.
+5. Setelah upload, jangan deploy dulu sebelum Paket 2 dan Paket 3 selesai.
+
+File aplikasi penting berada di root, arena/, dan arena-gabungan/.
