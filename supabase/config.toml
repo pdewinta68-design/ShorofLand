@@ -1,0 +1,5 @@
+[functions.shorof-notify-activity]
+verify_jwt = true
+
+[functions.shorof-send-reminders]
+verify_jwt = false
