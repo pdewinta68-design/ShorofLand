@@ -1,252 +1,211 @@
-/* Shorof Land Plaza — local NPC interactions, gate, emotes, NPC wandering, and collision-safe movement. */
+/* Shorof Land Plaza — eight walk-up game houses, collision-safe player movement and local NPCs. */
 (() => {
   'use strict';
   let cleanup = null;
   const messages = {
-    'Guru Ahmad':'Assalamu’alaikum! Siap mengerjakan tantangan hari ini? Pilih permainan setelah gerbang dibuka.',
-    'Maryam':'Ayo kita belajar shorof bersama! Aku sedang berlatih mengenali shighat.',
+    'Guru Ahmad':'Assalamu’alaikum! Silakan arahkan siswa ke rumah permainan yang ingin dipelajari.',
+    'Maryam':'Ayo belajar shorof bersama! Datangi rumah permainan yang kamu pilih.',
     'Fatimah':'Perhatikan harakat ‘ain fi’il, ya. Itu membantu menentukan bab wazan.',
     'Aisyah':'Semangat! Selesaikan satu misi agar api streak-mu tetap menyala.',
     'Bilal':'Aku suka Wazan Puzzle. Yuk susun huruf Fa’, ‘Ain, dan Lam Fi’il!',
-    'Ali':'Kalau sudah siap, coba tantangan Wazan Jungle Adventure!',
+    'Ali':'Kalau sudah siap, coba tantangan Wazan Explorer!',
     'Rafi':'Jangan lupa kumpulkan XP dari setiap jawaban yang benar.',
     'Salma':'Ayo rawat kebun kata di Word Builder!',
     'Nabila':'Kita bisa belajar sambil bermain. Semangat!',
     'Zakiyah':'Aku suka belajar dhamir dengan gambar karakter.',
     'Hafiz':'Ayo mulai petualangan kita di Shorofland!'
   };
-
-  function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
-  function distance(a, b) { return Math.hypot((a.x || 0) - (b.x || 0), (a.y || 0) - (b.y || 0)); }
-  function parsePercent(value, fallback = 0) {
-    const num = parseFloat(String(value || '').replace('%', ''));
-    return Number.isFinite(num) ? num : fallback;
-  }
-  function rectContains(rect, point, margin = 0) {
-    return point.x > rect.x1 - margin && point.x < rect.x2 + margin && point.y > rect.y1 - margin && point.y < rect.y2 + margin;
-  }
+  const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
+  const parsePct = (value,fallback=0) => { const n=parseFloat(String(value||'').replace('%','')); return Number.isFinite(n)?n:fallback; };
+  const rectContains = (r,p,margin=0) => p.x>r.x1-margin&&p.x<r.x2+margin&&p.y>r.y1-margin&&p.y<r.y2+margin;
+  const near = (a,b,dx=6,dy=8) => Math.abs(a.x-b.x)<=dx&&Math.abs(a.y-b.y)<=dy;
+  const layer = value => 5 + Math.round(value / 100 * 8);
 
   function mount(root, profile) {
     cleanup?.();
-    const world = root?.querySelector('[data-plaza-world]');
-    if (!world) return;
-    const player = world.querySelector('[data-plaza-player]');
-    const chat = world.querySelector('[data-plaza-chat]');
-    const modal = world.querySelector('[data-roster-modal]');
-    const gateLabel = world.querySelector('[data-gate-label]');
-    const gateButton = world.querySelector('[data-plaza-action="gate"]');
-    if (!player) return;
+    const world=root?.querySelector('[data-plaza-world]');
+    if(!world) return;
+    const player=world.querySelector('[data-plaza-player]');
+    const chat=world.querySelector('[data-plaza-chat]');
+    const modal=world.querySelector('[data-roster-modal]');
+    const gateLabel=world.querySelector('[data-gate-label]');
+    const gateButton=world.querySelector('[data-plaza-action="gate"]');
+    if(!player) return;
 
-    const npcNodes = [...world.querySelectorAll('[data-npc]')];
-    const npcState = npcNodes.map((node, index) => {
-      const base = { x: parsePercent(node.style.left), y: parsePercent(node.style.top) };
-      node.dataset.baseX = String(base.x);
-      node.dataset.baseY = String(base.y);
-      node.style.transition = 'left .42s ease, top .42s ease';
-      node.style.zIndex = String(Math.round(base.y * 10));
-      return { node, name: node.dataset.npc || `NPC ${index+1}`, base };
-    });
+    const npcNodes=[...world.querySelectorAll('[data-npc]')];
+    const npcState=npcNodes.map(node=>{const base={x:parsePct(node.style.left),y:parsePct(node.style.top)};node.style.zIndex=String(layer(base.y));return {node,name:node.dataset.npc||'Teman',base};});
+    const houses=[...world.querySelectorAll('[data-game-house]')].map(node=>({
+      node,id:node.dataset.gameHouse,name:node.querySelector('.plaza-house-name')?.textContent||node.dataset.gameHouse,
+      href:node.dataset.gameHref,x:parsePct(node.dataset.houseX),y:parsePct(node.dataset.houseY),entryY:parsePct(node.dataset.houseY)+4.5
+    }));
 
-    let x = 50, y = 78, facing = 'down', walkTimer = 0, emoteTimer = 0, gateOpen = false, roamTimer = 0;
-    const positions = { up:[0,-2.9], down:[0,2.9], left:[-2.9,0], right:[2.9,0] };
-    const faceScale = {left:-1,right:1,up:1,down:1};
-
-    const blockers = [
-      { name:'rumah-kiri', x1: 5, x2: 28, y1: 31, y2: 70 },
-      { name:'tenda-kanan', x1: 78, x2: 95, y1: 33, y2: 64 },
-      { name:'air-mancur', x1: 0, x2: 16, y1: 77, y2: 96 },
-      { name:'bangku-kiri', x1: 21, x2: 33, y1: 73, y2: 84 },
-      { name:'bangku-kanan', x1: 76, x2: 89, y1: 73, y2: 84 },
-      { name:'papan-kelas', x1: 81, x2: 94, y1: 43, y2: 58 },
-      { name:'gerbang-bawah', x1: 42, x2: 61, y1: 83, y2: 96 }
+    let x=50,y=84,facing='down',walkTimer=0,emoteTimer=0,roamTimer=0,gateOpen=false;
+    const step=2.7;
+    const directions={up:[0,-step],down:[0,step],left:[-step,0],right:[step,0]};
+    const faceScale={left:-1,right:1,up:1,down:1};
+    const staticBlockers=[
+      {name:'rumah-kiri',x1:3,x2:28,y1:30,y2:64},
+      {name:'rumah-kanan',x1:72,x2:97,y1:30,y2:64},
+      {name:'air-mancur',x1:0,x2:16,y1:78,y2:100},
+      {name:'bangku-kiri',x1:21,x2:33,y1:76,y2:85},
+      {name:'bangku-kanan',x1:76,x2:89,y1:76,y2:85},
+      {name:'papan-kelas',x1:82,x2:96,y1:44,y2:62},
+      {name:'gerbang-bawah',x1:42,x2:58,y1:92,y2:100}
     ];
+    const houseBlockers=houses.map(h=>({name:h.name,x1:h.x-4.1,x2:h.x+4.1,y1:h.y-14.5,y2:h.y-1.2}));
 
-    function say(text) { if (chat) chat.textContent = text; }
-
-    function currentNpcPoints() {
-      return npcState.map(entry => ({
-        name: entry.name,
-        node: entry.node,
-        x: parsePercent(entry.node.style.left, entry.base.x),
-        y: parsePercent(entry.node.style.top, entry.base.y)
-      }));
+    function say(text){if(chat)chat.textContent=text;}
+    function npcPoints(){return npcState.map(entry=>({node:entry.node,name:entry.name,x:parsePct(entry.node.style.left,entry.base.x),y:parsePct(entry.node.style.top,entry.base.y)}));}
+    function blockedByCharacter(point,ignoreNode=null){
+      return npcPoints().some(npc=>npc.node!==ignoreNode&&near(point,npc,5.8,8.8));
     }
-
-    function validPosition(next) {
-      if (next.x < 8 || next.x > 92 || next.y < 29 || next.y > 86) return false;
-      if (blockers.some(rect => rectContains(rect, next, 1.4))) return false;
-      const collision = currentNpcPoints().some(npc => distance(npc, next) < 7.5);
-      if (collision) return false;
+    function canOccupy(point,{ignoreNpc=null,ignoreStatic=false}={}){
+      if(point.x<8||point.x>92||point.y<24||point.y>89)return false;
+      if(!ignoreStatic&&staticBlockers.some(rect=>rectContains(rect,point,.4)))return false;
+      if(houseBlockers.some(rect=>rectContains(rect,point,.2)))return false;
+      if(blockedByCharacter(point,ignoreNpc))return false;
       return true;
     }
-
-    function updatePlayerLayer() {
-      player.style.zIndex = String(Math.round(y * 10));
+    function render(){
+      player.style.left=`${x}%`;player.style.top=`${y}%`;
+      player.style.setProperty('--plaza-face-scale',faceScale[facing]||1);
+      player.dataset.facing=facing;
+      player.style.zIndex=String(layer(y)+1);
+      updateNearbyHouse();
     }
-
-    function render() {
-      player.style.left = `${x}%`;
-      player.style.top = `${y}%`;
-      player.style.setProperty('--plaza-face-scale', faceScale[facing] || 1);
-      player.dataset.facing = facing;
-      updatePlayerLayer();
+    function nearestHouse(){
+      let best=null,bestScore=Infinity;
+      for(const h of houses){
+        const dx=Math.abs(x-h.x),dy=Math.abs(y-h.entryY),score=Math.hypot(dx,dy);
+        if(dx<=7&&dy<=9&&score<bestScore){best=h;bestScore=score;}
+      }
+      return best;
     }
-
-    function blockedFeedback() {
-      say('Jalan tertutup. Coba geser ke arah lain agar tidak menabrak teman atau bangunan plaza.');
+    function updateNearbyHouse(){
+      const target=nearestHouse();
+      houses.forEach(h=>h.node.classList.toggle('is-near',h===target));
+      if(target) say(`Kamu sudah dekat Rumah ${target.name}. Tekan rumah tersebut untuk masuk ke permainan.`);
     }
-
-    function move(direction) {
-      const delta = positions[direction];
-      if (!delta || (modal && !modal.hidden)) return;
-      facing = direction;
-      const candidate = { x: clamp(x + delta[0], 8, 92), y: clamp(y + delta[1], 29, 86) };
-      if (!validPosition(candidate)) {
-        render();
-        blockedFeedback();
+    function move(direction){
+      const delta=directions[direction];if(!delta||(modal&&!modal.hidden))return;
+      facing=direction;
+      const next={x:clamp(x+delta[0],8,92),y:clamp(y+delta[1],24,89)};
+      if(!canOccupy(next)){
+        render();say('Ada teman atau bangunan di depanmu. Coba arah lain agar avatar tidak menabrak atau bertumpuk.');return;
+      }
+      x=next.x;y=next.y;render();
+      player.classList.add('is-walking');window.clearTimeout(walkTimer);
+      walkTimer=window.setTimeout(()=>player.classList.remove('is-walking'),320);
+      const target=nearestHouse();
+      if(target)say(`Kamu sudah dekat Rumah ${target.name}. Tekan rumah tersebut untuk masuk.`);
+      else say('Terus berjalan menuju salah satu rumah permainan. Jika sudah dekat pintunya, tekan rumah itu untuk mulai bermain.');
+    }
+    function enterHouse(houseNode){
+      const h=houses.find(item=>item.node===houseNode);if(!h)return;
+      const target={x:h.x,y:h.entryY};
+      if(!near({x,y},target,7,9)){
+        houseNode.classList.remove('is-too-far');void houseNode.offsetWidth;houseNode.classList.add('is-too-far');
+        say(`Rumah ${h.name} masih jauh. Gerakkan avatar ke arah rumah itu sampai berada di depan pintunya, lalu tekan lagi.`);
         return;
       }
-      x = candidate.x;
-      y = candidate.y;
-      render();
-      player.classList.add('is-walking');
-      window.clearTimeout(walkTimer);
-      walkTimer = window.setTimeout(() => player.classList.remove('is-walking'), 310);
-      say('Kamu sedang menjelajahi plaza. Ketuk teman untuk menyapa atau pilih pintu tujuan.');
+      try{sessionStorage.setItem('shorof-plaza-active-game',JSON.stringify({id:h.id,at:Date.now()}));}catch(_){ }
+      if(h.id==='shighat-express'){
+        try{sessionStorage.setItem('shorof-express-from-match','1');}catch(_){ }
+      }
+      say(`Membuka Rumah ${h.name}…`);
+      window.location.assign(h.href);
     }
-
-    function showRoster() { if (modal) { modal.hidden = false; modal.querySelector('[data-roster-close]')?.focus(); } }
-    function hideRoster() { if (modal) modal.hidden = true; }
-
-    function emote(symbol) {
-      player.dataset.emote = symbol;
-      player.classList.remove('is-emoting');
-      void player.offsetWidth;
-      player.classList.add('is-emoting');
-      window.clearTimeout(emoteTimer);
-      emoteTimer = window.setTimeout(() => player.classList.remove('is-emoting'), 1200);
-      const text = symbol === '👋' ? 'Kamu melambaikan tangan kepada teman-teman.' : symbol === '👍' ? 'Kamu memberi jempol. Semangat belajar!' : symbol === '😊' ? 'Kamu tersenyum kepada teman-teman.' : 'Kamu membuka sapaan untuk teman-teman.';
-      say(text);
+    function showRoster(){if(modal){modal.hidden=false;modal.querySelector('[data-roster-close]')?.focus();}}
+    function hideRoster(){if(modal)modal.hidden=true;}
+    function emote(symbol){
+      player.dataset.emote=symbol;player.classList.remove('is-emoting');void player.offsetWidth;player.classList.add('is-emoting');
+      window.clearTimeout(emoteTimer);emoteTimer=window.setTimeout(()=>player.classList.remove('is-emoting'),1200);
+      say(symbol==='👋'?'Kamu melambaikan tangan kepada teman-teman.':symbol==='👍'?'Kamu memberi jempol. Semangat belajar!':symbol==='😊'?'Kamu tersenyum kepada teman-teman.':'Kamu membuka sapaan untuk teman-teman.');
     }
-
-    function navigate(url) { if (window.ShoroBookTurn?.navigate) window.ShoroBookTurn.navigate(url); else location.href = url; }
-    function navigateGame(hash, present = false) {
-      const role = profile?.role === 'guru';
-      const query = present && role ? '?present=1&launch=1' : '?launch=1';
-      navigate(`/arena/${query}${hash || '#g0'}`);
-    }
-
-    function action(name) {
-      if (name === 'roster') { showRoster(); return; }
-      if (name === 'gate') {
-        gateOpen = !gateOpen;
-        world.dataset.gate = gateOpen ? 'open' : 'closed';
-        if (gateLabel) { gateLabel.textContent = gateOpen ? '🔓 Gerbang terbuka' : '🔒 Gerbang tertutup'; gateLabel.classList.toggle('is-open', gateOpen); }
-        if (gateButton) gateButton.innerHTML = gateOpen ? '🔒 <span>Tutup Pintu</span>' : '🔓 <span>Buka Pintu</span>';
-        say(gateOpen ? 'Gerbang terbuka! Kamu bisa masuk ke Arena Game melalui kartu petualangan.' : 'Gerbang ditutup kembali.');
+    function action(name){
+      if(name==='roster'){showRoster();return;}
+      if(name==='gate'){
+        gateOpen=!gateOpen;world.dataset.gate=gateOpen?'open':'closed';
+        if(gateLabel){gateLabel.textContent=gateOpen?'🔓 Gerbang terbuka':'🔒 Gerbang tertutup';gateLabel.classList.toggle('is-open',gateOpen);}
+        if(gateButton)gateButton.innerHTML=gateOpen?'🔒 <span>Tutup Pintu</span>':'🔓 <span>Buka Pintu</span>';
+        say(gateOpen?'Gerbang plaza terbuka. Pilih salah satu rumah permainan untuk melanjutkan.':'Gerbang plaza ditutup kembali.');return;
+      }
+      if(name==='quiz'){
+        if(profile?.role==='guru'){say('Membuka mode proyektor untuk guru.');window.location.assign('/arena/?present=1&launch=1#g0');}
+        else say('Siswa dapat menunggu arahan guru atau mulai belajar dengan mendatangi salah satu rumah permainan.');
         return;
       }
-      if (name === 'quiz') {
-        if (profile?.role === 'guru') { say('Kuis kelas dibuka dalam mode proyektor. Karakter plaza tetap berupa NPC lokal.'); navigateGame('#g0', true); }
-        else say('Area tunggu kelas siap. Guru dapat memulai kuis; kamu juga bisa berlatih mandiri dari kartu Arena Game.');
+      if(name==='class'){
+        if(profile?.role==='guru')window.location.assign('/?teacher=1');
+        else{say('Untuk bergabung ke kelas, masukkan kode dari guru pada bagian “Gabung kelas guru” di beranda.');root.querySelector('#student-join-class')?.scrollIntoView({behavior:'smooth',block:'center'});}
         return;
       }
-      if (name === 'room') { say('Pintu Plaza Belajar terbuka. Mari mulai dari Shighat Match.'); navigateGame('#g0', profile?.role === 'guru'); return; }
-      if (name === 'class') { say('Area kelas Wazan siap. Pilih tantangan enam bab wazan.'); navigateGame('#g4', profile?.role === 'guru'); return; }
-      if (name === 'board') { say('Papan informasi: enam bab Tsulatsi Mujarrad tersedia di Wazan Jungle Adventure.'); navigateGame('#g4', profile?.role === 'guru'); return; }
-      if (name === 'shop') { say('Membuka ruang ganti Avatar Studio. Kostum tersimpan pada profil aktif.'); navigate('/arena/?launch=1#avatars'); return; }
+      if(name==='room'||name==='board'){say('Pilih salah satu dari delapan rumah permainan di tengah plaza. Gerakkan avatar sampai dekat pintu rumah, lalu tekan rumahnya.');return;}
+      if(name==='shop'){say('Membuka ruang ganti Avatar Studio. Kostum tersimpan pada profil aktif.');window.location.assign('/arena/?launch=1#avatars');return;}
     }
-
-    function moveNpc(entry) {
-      const base = entry.base;
-      const current = { x: parsePercent(entry.node.style.left, base.x), y: parsePercent(entry.node.style.top, base.y) };
-      const tries = [
-        { x: base.x + (Math.random() * 5 - 2.5), y: base.y + (Math.random() * 3 - 1.5) },
-        { x: base.x, y: base.y },
-        { x: current.x + (Math.random() * 3 - 1.5), y: current.y + (Math.random() * 2 - 1) }
+    function moveNpc(entry){
+      const base=entry.base;
+      const current={x:parsePct(entry.node.style.left,base.x),y:parsePct(entry.node.style.top,base.y)};
+      const candidates=[
+        {x:base.x+(Math.random()*2.8-1.4),y:base.y+(Math.random()*2.2-1.1)},
+        {x:current.x+(Math.random()*1.8-.9),y:current.y+(Math.random()*1.4-.7)},
+        {x:base.x,y:base.y}
       ];
-      const target = tries.find(candidate => {
-        const point = { x: clamp(candidate.x, 10, 90), y: clamp(candidate.y, 34, 84) };
-        if (distance(point, { x, y }) < 8.5) return false;
-        if (blockers.some(rect => rectContains(rect, point, 1.2))) return false;
-        return npcState.every(other => other === entry || distance(point, {
-          x: parsePercent(other.node.style.left, other.base.x),
-          y: parsePercent(other.node.style.top, other.base.y)
-        }) >= 6.4);
+      const next=candidates.map(p=>({x:clamp(p.x,10,90),y:clamp(p.y,26,87)})).find(p=>{
+        if(near(p,{x,y},7,10))return false;
+        if(staticBlockers.some(r=>rectContains(r,p,.3)))return false;
+        if(houseBlockers.some(r=>rectContains(r,p,.3)))return false;
+        return npcPoints().every(n=>n.node===entry.node||!near(p,n,5.8,8.8));
       });
-      if (!target) return;
-      const next = { x: clamp(target.x, 10, 90), y: clamp(target.y, 34, 84) };
-      entry.node.classList.add('is-walking');
-      entry.node.style.left = `${next.x}%`;
-      entry.node.style.top = `${next.y}%`;
-      entry.node.style.zIndex = String(Math.round(next.y * 10));
-      window.setTimeout(() => entry.node.classList.remove('is-walking'), 420);
+      if(!next)return;
+      entry.node.classList.add('is-walking');entry.node.style.left=`${next.x}%`;entry.node.style.top=`${next.y}%`;entry.node.style.zIndex=String(layer(next.y));
+      window.setTimeout(()=>entry.node.classList.remove('is-walking'),420);
     }
-
-    function startNpcRoaming() {
-      roamTimer = window.setInterval(() => {
-        const pool = npcState.filter(entry => !entry.node.matches(':hover,:focus-visible'));
-        if (!pool.length) return;
-        const steps = Math.max(1, Math.min(3, Math.floor(Math.random() * 3) + 1));
-        for (let i = 0; i < steps; i += 1) moveNpc(pool[Math.floor(Math.random() * pool.length)]);
-      }, 2200);
+    function startNpcRoaming(){
+      roamTimer=window.setInterval(()=>{
+        const pool=npcState.filter(entry=>!entry.node.matches(':hover,:focus-visible'));
+        if(!pool.length)return;
+        moveNpc(pool[Math.floor(Math.random()*pool.length)]);
+      },3200);
     }
-
-    function click(event) {
-      const close = event.target.closest('[data-roster-close]');
-      if (close) { hideRoster(); return; }
-      if (modal && event.target === modal) { hideRoster(); return; }
-      const npc = event.target.closest('[data-npc]');
-      if (npc) {
-        const name = npc.dataset.npc || 'Teman';
-        say(`${name}: ${messages[name] || 'Ayo belajar bersama di Shorofland!'}`);
-        return;
+    function click(event){
+      const close=event.target.closest('[data-roster-close]');if(close){hideRoster();return;}
+      if(modal&&event.target===modal){hideRoster();return;}
+      const house=event.target.closest('[data-game-house]');if(house){enterHouse(house);return;}
+      const npc=event.target.closest('[data-npc]');
+      if(npc){const name=npc.dataset.npc||'Teman';say(`${name}: ${messages[name]||'Ayo belajar bersama di Shorofland!'}`);return;}
+      const emoteButton=event.target.closest('[data-emote]');if(emoteButton){emote(emoteButton.dataset.emote);return;}
+      const control=event.target.closest('[data-move]');if(control){move(control.dataset.move);return;}
+      const actionButton=event.target.closest('[data-plaza-action]');if(actionButton){action(actionButton.dataset.plazaAction);return;}
+      const jump=event.target.closest('[data-plaza-jump]');
+      if(jump){
+        const target=jump.dataset.plazaJump;
+        if(target==='home'){window.scrollTo({top:0,behavior:'smooth'});return;}
+        if(target==='games'){world.querySelector('#plaza-destinations')?.scrollIntoView({behavior:'smooth',block:'center'});say('Delapan rumah permainan ada di tengah plaza. Datangi rumah yang kamu inginkan.');return;}
+        if(target==='plaza'){world.focus({preventScroll:true});say('Kamu berada di Arena Tunggu Kelas Shorofland.');return;}
       }
-      const emoteButton = event.target.closest('[data-emote]');
-      if (emoteButton) { emote(emoteButton.dataset.emote); return; }
-      const control = event.target.closest('[data-move]');
-      if (control) { move(control.dataset.move); return; }
-      const actionButton = event.target.closest('[data-plaza-action]');
-      if (actionButton) { action(actionButton.dataset.plazaAction); return; }
-      const jump = event.target.closest('[data-plaza-jump]');
-      if (jump) {
-        const target = jump.dataset.plazaJump;
-        if (target === 'home') { window.scrollTo({top:0,behavior:'smooth'}); return; }
-        if (target === 'games') { root.querySelector('#adventures')?.scrollIntoView({behavior:'smooth',block:'start'}); return; }
-        if (target === 'plaza') { world.focus({preventScroll:true}); say('Kamu berada di Plaza Belajar Shorofland.'); return; }
-      }
-      if (event.target.closest('[data-plaza-player]')) say('Itu avatarmu! Gunakan tombol arah atau WASD untuk berjalan.');
+      if(event.target.closest('[data-plaza-player]'))say('Itu avatarmu! Gunakan tombol arah atau W A S D untuk berjalan.');
     }
-
-    function keydown(event) {
-      if (!world.isConnected) return;
-      if (modal && !modal.hidden) { if (String(event.key||'').toLowerCase()==='escape') hideRoster(); return; }
-      const target = event.target;
-      if (target && target.closest && target.closest('input,textarea,select,[contenteditable="true"]')) return;
-      if (!(world === document.activeElement || world.contains(document.activeElement))) return;
-      const key = String(event.key || '').toLowerCase();
-      const direction = key === 'arrowup' || key === 'w' ? 'up' : key === 'arrowdown' || key === 's' ? 'down' : key === 'arrowleft' || key === 'a' ? 'left' : key === 'arrowright' || key === 'd' ? 'right' : '';
-      if (direction) { event.preventDefault(); move(direction); }
-      if (key === 'escape') hideRoster();
+    function keydown(event){
+      if(!world.isConnected)return;
+      if(modal&&!modal.hidden){if(String(event.key||'').toLowerCase()==='escape')hideRoster();return;}
+      const target=event.target;if(target&&target.closest&&target.closest('input,textarea,select,[contenteditable="true"]'))return;
+      if(!(world===document.activeElement||world.contains(document.activeElement)))return;
+      const key=String(event.key||'').toLowerCase();
+      const direction=key==='arrowup'||key==='w'?'up':key==='arrowdown'||key==='s'?'down':key==='arrowleft'||key==='a'?'left':key==='arrowright'||key==='d'?'right':'';
+      if(direction){event.preventDefault();move(direction);}if(key==='escape')hideRoster();
     }
+    function focusWorld(){world.focus({preventScroll:true});}
 
-    function focusWorld() { world.focus({preventScroll:true}); }
-
-    world.addEventListener('click', click);
-    world.addEventListener('pointerdown', focusWorld);
-    document.addEventListener('keydown', keydown);
-    render();
-    startNpcRoaming();
-
-    cleanup = () => {
-      world.removeEventListener('click', click);
-      world.removeEventListener('pointerdown', focusWorld);
-      document.removeEventListener('keydown', keydown);
-      window.clearTimeout(walkTimer);
-      window.clearTimeout(emoteTimer);
-      window.clearInterval(roamTimer);
+    houses.forEach(h=>{h.node.style.zIndex=String(layer(h.y));});
+    world.addEventListener('click',click);
+    world.addEventListener('pointerdown',focusWorld);
+    document.addEventListener('keydown',keydown);
+    render();startNpcRoaming();
+    cleanup=()=>{
+      world.removeEventListener('click',click);world.removeEventListener('pointerdown',focusWorld);document.removeEventListener('keydown',keydown);
+      window.clearTimeout(walkTimer);window.clearTimeout(emoteTimer);window.clearInterval(roamTimer);
     };
   }
-
-  window.ShoroPlaza = { mount };
+  window.ShoroPlaza={mount};
 })();

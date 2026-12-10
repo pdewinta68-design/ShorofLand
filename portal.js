@@ -24,14 +24,14 @@
     profile = await window.ShoroCloud.restoreSession().catch(() => null);
   }
   const games = [
-    {icon:'🎣',name:'Shighat Match',desc:'Berlatih mengenali bentuk dan makna kata Arab melalui Shighat Fishing.',href:'/arena/?launch=1#g0',tag:'Shighat'},
-    {icon:'🚂',name:'Shighat Express',desc:'Masuki perjalanan kereta tashrif: tiga stasiun, tiga gerbong, enam shighat.',href:'/arena/?launch=1#sh1',tag:'Kereta tashrif'},
-    {icon:'⚖️',name:'Wazan Puzzle',desc:'Susun huruf Fa’, ‘Ain, dan Lam Fi’il dalam tantangan singkat.',href:'/arena/?launch=1#g1',tag:'Akar kata'},
-    {icon:'🔎',name:'Tebak Bina’',desc:'Latihan Mudha’af, Mahmuz, Mitsal/Ajwaf, Naqis/Lafif.',href:'/arena/?launch=1#g2',tag:'Klasifikasi'},
-    {icon:'🌻',name:'Word Builder',desc:'Rawat kebun kata dan pelajari enam bab Tsulatsi Mujarrad.',href:'/arena/?launch=1#g3',tag:'Kebun'},
-    {icon:'🌿',name:'Wazan Explorer: Jungle Adventure',desc:'Jelajahi enam zona bab wazan, lempar dadu, dan selesaikan 10 tantangan.',href:'/arena/?launch=1#g4',tag:'Petualangan'},
-    {icon:'👥',name:'Dhamir Match',desc:'Cocokkan dhamir dengan ilustrasi pelaku dalam lima soal.',href:'/arena/?launch=1#g6',tag:'Dhamir'},
-    {icon:'🎬',name:'Arabic Movie Maker',desc:'Susun kalimat Arab untuk menghidupkan adegan cerita.',href:'/arena/?launch=1#movie-maker',tag:'Cerita'},
+    {id:'shighat-match',icon:'🎣',name:'Shighat Match',house:'Shighat Match',desc:'Berlatih mengenali bentuk dan makna kata Arab melalui Shighat Fishing.',href:'/arena/?launch=1#sh0',tag:'Shighat'},
+    {id:'shighat-express',icon:'🚂',name:'Shighat Express',house:'Shighat Express',desc:'Masuki perjalanan kereta tashrif: tiga stasiun, tiga gerbong, enam shighat.',href:'/arena/?launch=1&portalExpress=1#sh1',tag:'Kereta tashrif'},
+    {id:'wazan-puzzle',icon:'⚖️',name:'Wazan Puzzle',house:'Wazan Puzzle',desc:'Susun huruf Fa’, ‘Ain, dan Lam Fi’il dalam tantangan singkat.',href:'/arena/?launch=1#g1',tag:'Akar kata'},
+    {id:'tebak-bina',icon:'🔎',name:'Tebak Bina’',house:'Tebak Bina’',desc:'Latihan Mudha’af, Mahmuz, Mitsal/Ajwaf, Naqis/Lafif.',href:'/arena/?launch=1#g2',tag:'Klasifikasi'},
+    {id:'word-builder',icon:'🌻',name:'Word Builder',house:'Word Builder',desc:'Rawat kebun kata dan pelajari enam bab Tsulatsi Mujarrad.',href:'/arena/?launch=1#g3',tag:'Kebun'},
+    {id:'wazan-explorer',icon:'🌿',name:'Wazan Explorer: Jungle Adventure',house:'Wazan Explorer',desc:'Jelajahi enam zona bab wazan, lempar dadu, dan selesaikan 10 tantangan.',href:'/arena/?launch=1#g4',tag:'Petualangan'},
+    {id:'dhamir-match',icon:'👥',name:'Dhamir Match',house:'Dhamir Match',desc:'Cocokkan dhamir dengan ilustrasi pelaku dalam lima soal.',href:'/arena/?launch=1#g6',tag:'Dhamir'},
+    {id:'arabic-movie-maker',icon:'🎬',name:'Arabic Movie Maker',house:'Arabic Movie Maker',desc:'Susun kalimat Arab untuk menghidupkan adegan cerita.',href:'/arena/?launch=1#movie-maker',tag:'Cerita'},
   ];
   const badgeCatalog = [
     {id:'first_mission',icon:'🌱',title:'Langkah Pertama',desc:'Menyelesaikan soal pertamamu.'},
@@ -207,21 +207,29 @@
     });
   }
   function gameCards() {
-    return games.map(g => `<a class="portal-game-card" href="${g.href}"><span class="portal-game-tag">${g.tag}</span><span class="portal-game-icon">${g.icon}</span><h3>${g.name}</h3><p>${g.desc}</p><span class="portal-game-cta">Mulai Bermain <i aria-hidden="true">→</i></span></a>`).join('');
+    return games.map(g => `<article class="portal-game-card portal-game-card-reference" aria-label="${esc(g.name)} — katalog permainan"><span class="portal-game-tag">${g.tag}</span><span class="portal-game-icon">${g.icon}</span><h3>${esc(g.name)}</h3><p>${esc(g.desc)}</p><span class="portal-game-cta">🏠 Datangi rumah permainan di plaza</span></article>`).join('');
+  }
+  function plazaGameHouses() {
+    const xs=[32,44,56,68], ys=[43,66];
+    const colors=[['#e7b96b','#9c633c'],['#9bc6dc','#527f91'],['#a9ca8c','#557d4d'],['#e9a1a0','#a65f59'],['#d7b6df','#795b8d'],['#d7b77d','#8b693e'],['#9dc9ba','#4d7b6c'],['#e4a96e','#a96842']];
+    return games.map((g,i)=>{
+      const x=xs[i%4], y=ys[Math.floor(i/4)], palette=colors[i];
+      return `<button type="button" class="plaza-game-house" data-game-house="${g.id}" data-game-href="${g.href}" data-house-x="${x}" data-house-y="${y}" style="left:${x}%;top:${y}%;--house-wall:${palette[0]};--house-roof:${palette[1]};z-index:${Math.round(y*10)}" aria-label="Rumah ${esc(g.house)}. Dekatkan avatar lalu tekan untuk masuk."><span class="plaza-house-name">${esc(g.house)}</span><span class="plaza-house-roof" aria-hidden="true"></span><span class="plaza-house-front" aria-hidden="true"><i class="plaza-house-window left"></i><i class="plaza-house-window right"></i><i class="plaza-house-door"></i></span><span class="plaza-house-icon" aria-hidden="true">${g.icon}</span><span class="plaza-house-enter">Masuk</span></button>`;
+    }).join('');
   }
   const plazaPeople = [
-    {name:'Zaid',x:43,y:63,sprite:'zaid.png'},
-    {name:'Maryam',x:35,y:51,sprite:'maryam.png'},
-    {name:'Fatimah',x:29,y:61,sprite:'fatimah.png'},
-    {name:'Aisyah',x:68,y:52,sprite:'aisyah.png'},
-    {name:'Bilal',x:23,y:72,sprite:'bilal.png'},
-    {name:'Ali',x:59,y:65,sprite:'ali.png'},
-    {name:'Rafi',x:39,y:73,sprite:'rafi.png'},
-    {name:'Salma',x:74,y:67,sprite:'salma.png'},
-    {name:'Nabila',x:83,y:70,avatar:'Nabila',color:1},
-    {name:'Zakiyah',x:80,y:55,avatar:'Zakiyah',color:7},
-    {name:'Hafiz',x:64,y:76,avatar:'Hafiz',color:5,cap:1},
-    {name:'Guru Ahmad',x:53,y:46,avatar:'Guru Ahmad',color:8,cap:1,teacher:true}
+    {name:'Zaid',x:16,y:28,sprite:'zaid.png'},
+    {name:'Maryam',x:24,y:28,sprite:'maryam.png'},
+    {name:'Fatimah',x:76,y:28,sprite:'fatimah.png'},
+    {name:'Aisyah',x:84,y:28,sprite:'aisyah.png'},
+    {name:'Bilal',x:16,y:70,sprite:'bilal.png'},
+    {name:'Ali',x:84,y:70,sprite:'ali.png'},
+    {name:'Rafi',x:16,y:87,sprite:'rafi.png'},
+    {name:'Salma',x:84,y:87,sprite:'salma.png'},
+    {name:'Nabila',x:24,y:70,avatar:'Nabila',color:1},
+    {name:'Zakiyah',x:76,y:70,avatar:'Zakiyah',color:7},
+    {name:'Hafiz',x:24,y:87,avatar:'Hafiz',color:5,cap:1},
+    {name:'Guru Ahmad',x:76,y:87,avatar:'Guru Ahmad',color:8,cap:1,teacher:true}
   ];
   function plazaNPCs() {
     return plazaPeople.map(person => {
@@ -240,36 +248,34 @@
   function plazaSection(statsData, isTeacher, profile) {
     const avatarName = statsData.avatarCustom?.name || statsData.avatar || 'Zaid';
     return `<section class="plaza-section" id="plaza">
-      <div class="portal-section-head"><div><span class="portal-eyebrow">BAGIAN 2 · ARENA UTAMA</span><h2>Plaza Belajar Virtual</h2><p>Jelajahi plaza, sapa karakter pendamping, dan buka pintu menuju permainan.</p></div><a class="portal-secondary" href="/arena/?launch=1">Masuk Arena Game →</a></div>
-      <div class="plaza-world" data-plaza-world tabindex="0" role="application" aria-label="Plaza Belajar interaktif. Gunakan tombol panah atau WASD untuk menggerakkan avatar.">
+      <div class="portal-section-head"><div><span class="portal-eyebrow">BAGIAN 2 · ARENA TUNGGU KELAS</span><h2>Plaza Belajar Virtual</h2><p>Jelajahi area tunggu dan datangi salah satu dari delapan rumah permainan.</p></div><span class="plaza-section-note">🏠 8 rumah destinasi</span></div>
+      <div class="plaza-world" data-plaza-world tabindex="0" role="application" aria-label="Arena tunggu kelas. Gerakkan avatar dengan tombol panah atau WASD, dekati rumah permainan, lalu tekan rumah untuk masuk.">
         <nav class="plaza-side-nav" aria-label="Navigasi plaza">
           <button type="button" data-plaza-jump="home">🏡<small>Beranda</small></button>
-          <button type="button" data-plaza-jump="games">🎮<small>Arena Game</small></button>
+          <button type="button" data-plaza-jump="games">🎮<small>Rumah Game</small></button>
           <button type="button" data-plaza-action="class">👥<small>Kelas</small></button>
           <button type="button" data-plaza-jump="plaza">📍<small>Destinasi</small></button>
           <button type="button" data-plaza-action="shop">🛍️<small>Toko</small></button>
         </nav>
-        <div class="plaza-top-hud"><strong>ℹ️ Area Tunggu Kelas</strong><p>${isTeacher?'Atur sesi belajar dan mulai kuis proyektor untuk kelas.':'Sapa teman-temanmu. Setelah siap, pilih permainan atau tunggu arahan guru.'}<br><b>${isTeacher?'Mulai Quiz':'Ayo belajar bersama!'}</b></p></div>
+        <div class="plaza-top-hud"><strong>🏫 Arena Tunggu Kelas</strong><p>${isTeacher?'Dampingi siswa dan gunakan rumah permainan untuk membuka materi kelas.':'Gerakkan avatar menuju rumah permainan. Dekati pintu rumah, lalu tekan untuk mulai bermain.'}<br><b>${isTeacher?'Selamat mengajar!':'Pilih rumah petualanganmu!'}</b></p></div>
         <span class="plaza-npc-count">👥 12 karakter pendamping · NPC</span>
-        <button type="button" class="plaza-hotspot plaza-hotspot-room" data-plaza-action="room" aria-label="Masuk Plaza Belajar"></button>
-        <button type="button" class="plaza-hotspot plaza-hotspot-class" data-plaza-action="class" aria-label="Masuk area kelas Wazan"></button>
-        <button type="button" class="plaza-hotspot plaza-hotspot-board" data-plaza-action="board" aria-label="Buka papan informasi Wazan"></button>
-        <span class="plaza-world-label">✦ Plaza Belajar Shorofland</span>
+        <span class="plaza-world-label">✦ Desa Rumah Permainan Shorofland</span>
         <div class="plaza-gate-open-visual" aria-hidden="true"><span class="gate-leaf left"></span><span class="gate-leaf right"></span></div>
+        <div class="plaza-game-houses" id="plaza-destinations" aria-label="Delapan rumah destinasi permainan">${plazaGameHouses()}</div>
         ${plazaNPCs()}
-        <button type="button" class="plaza-character plaza-player" data-plaza-player style="left:50%;top:81%" aria-label="Avatar pemain ${esc(profile.name)}"><span class="plaza-character-name">${esc(profile.name)}</span>${avatarSVG(statsData,avatarName)}<span class="plaza-player-marker" aria-hidden="true">▼</span></button>
+        <button type="button" class="plaza-character plaza-player" data-plaza-player style="left:50%;top:84%" aria-label="Avatar pemain ${esc(profile.name)}"><span class="plaza-character-name">${esc(profile.name)}</span>${avatarSVG(statsData,avatarName)}<span class="plaza-player-marker" aria-hidden="true">▼</span></button>
         <div class="plaza-social" aria-label="Emote plaza"><button type="button" data-emote="💬" aria-label="Chat">💬</button><button type="button" data-emote="😊" aria-label="Senyum">😊</button><button type="button" data-emote="👍" aria-label="Jempol">👍</button><button type="button" data-emote="👋" aria-label="Lambaian">👋</button></div>
-        <div class="plaza-chat" data-plaza-chat role="status" aria-live="polite">${isTeacher?'Selamat datang, Guru! Ruang tunggu ini menampilkan karakter pendamping (NPC).':'Halo '+esc(profile.name)+'! Gunakan tombol arah untuk menjelajahi plaza.'}</div>
+        <div class="plaza-chat" data-plaza-chat role="status" aria-live="polite">${isTeacher?'Selamat datang, Guru! Arahkan siswa untuk mendatangi rumah permainan.':'Halo '+esc(profile.name)+'! Gunakan tombol arah atau W A S D untuk mendatangi rumah permainan.'}</div>
         <div class="plaza-gate-status" data-gate-label>🔒 Gerbang tertutup</div>
         <div class="plaza-bottom-actions">
           <button type="button" data-plaza-action="roster">👥 Daftar Siswa (12)</button>
-          <button type="button" class="primary" data-plaza-action="quiz">▶ <span>Mulai Quiz</span></button>
+          <button type="button" class="primary" data-plaza-action="quiz">▶ <span>${isTeacher?'Mulai Quiz':'Petunjuk Kelas'}</span></button>
           <button type="button" data-plaza-action="gate">🔓 <span>Buka Pintu</span></button>
         </div>
         <div class="plaza-dpad" aria-label="Kontrol gerak avatar"><button type="button" data-move="up" aria-label="Bergerak ke atas">↑</button><button type="button" data-move="left" aria-label="Bergerak ke kiri">←</button><button type="button" data-move="down" aria-label="Bergerak ke bawah">↓</button><button type="button" data-move="right" aria-label="Bergerak ke kanan">→</button></div>
         <div class="portal-modal-backdrop" data-roster-modal hidden><section class="portal-modal" role="dialog" aria-modal="true" aria-labelledby="plaza-roster-title"><div class="portal-modal-head"><h2 id="plaza-roster-title">Daftar Siswa & Guru Pendamping</h2><button type="button" class="portal-modal-close" data-roster-close aria-label="Tutup">×</button></div><p>Karakter berikut adalah NPC pendamping yang tersedia secara lokal, bukan pemain yang sedang online.</p><div class="plaza-roster-grid">${plazaRosterCards()}</div></section></div>
       </div>
-      <p class="plaza-hint">Gerakkan avatar dengan tombol panah atau W A S D. Di HP, gunakan tombol arah. Ketuk karakter untuk menyapa dan gunakan emote di sisi kanan. Karakter selain akunmu adalah NPC pendamping.</p>
+      <p class="plaza-hint">Gerakkan avatar dengan tombol panah atau W A S D. Di HP, gunakan tombol arah. Jika sudah dekat pintu rumah permainan, tekan rumah tersebut untuk masuk. Karakter selain akunmu adalah NPC pendamping.</p>
     </section>`;
   }
 
@@ -293,7 +299,7 @@
           <h1>Halo, ${esc(profile.name)}! 👋<br><span class="welcome-gold">${isTeacher?'Kelas Shorofland siap dimulai!':'Petualangan belajarmu dimulai!'}</span></h1>
           <p>${isTeacher?'Kelola sesi belajar, dampingi siswa, dan gunakan permainan sebagai media pembelajaran shorof.':'Jelajahi dunia Shorofland, temukan pola kata Arab, kumpulkan XP, dan tingkatkan levelmu.'}</p>
           <div class="portal-profile-meta"><span>👤 Peran aktif: <b>${roleLabel}</b></span><span>📚 Mode belajar: <b>${learningMode}</b></span>${profile.className?`<span>🏫 Kelas: <b>${esc(profile.className)}</b></span>`:''}</div>
-          <a class="portal-primary-link" href="${isTeacher?'/arena/?present=1&launch=1#g0':'/arena/?launch=1'}">${isTeacher?'🧑‍🏫 Masuk ke Mode Kelas':'🎮 Masuk ke Arena Game'} <span>→</span></a>
+          <a class="portal-primary-link" href="${isTeacher?'/arena/?present=1&launch=1#g0':'#plaza-destinations'}" ${isTeacher?'':'data-plaza-nav'}>${isTeacher?'🧑‍🏫 Masuk ke Mode Kelas':'🏠 Jelajahi Rumah Permainan'} <span>→</span></a>
           <a class="portal-secondary" href="/arena/?launch=1#avatars">☺ Avatar Studio</a>
         </div><div class="portal-hero-level"><span>LEVEL</span><strong>${level}</strong><small>${xp} XP</small></div>
       </section>`;
@@ -309,12 +315,12 @@
     </section>`;
     const streak = statsData.streak || {current:0, longest:0, completedToday:false};
     const streakPreview = isTeacher ? '' : `<section class="portal-streak-preview"><div class="portal-streak-flame">🔥</div><div class="portal-streak-copy"><span class="portal-eyebrow">STREAK HARIAN</span><strong>${Number(streak.current)||0} hari berturut-turut</strong><p>${streak.completedToday?'Misi hari ini sudah selesai. Api tetap menyala!':'Selesaikan minimal satu soal hari ini agar api tetap menyala.'}</p></div><a href="#streak" data-open-streak>Lihat kalender streak →</a></section>`;
-    const mission = isTeacher ? `<section class="portal-mission"><span class="mission-icon">🧭</span><div><strong>Rancang alur belajar hari ini</strong><p>Pilih satu permainan untuk pembuka, latihan inti, atau penguatan materi di kelas.</p></div><a href="/arena/">Pilih permainan →</a></section>` : `<section class="portal-mission"><span class="mission-icon">🌟</span><div><strong>Misi hari ini: selesaikan satu tantangan shorof</strong><p>Mulai dari permainan favoritmu dan kumpulkan XP untuk menaikkan level.</p></div><a href="/arena/">Ambil misi →</a></section>`;
+    const mission = isTeacher ? `<section class="portal-mission"><span class="mission-icon">🧭</span><div><strong>Rancang alur belajar hari ini</strong><p>Pilih satu permainan untuk pembuka, latihan inti, atau penguatan materi di kelas.</p></div><a href="/arena/">Pilih permainan →</a></section>` : `<section class="portal-mission"><span class="mission-icon">🌟</span><div><strong>Misi hari ini: selesaikan satu tantangan shorof</strong><p>Mulai dari permainan favoritmu dan kumpulkan XP untuk menaikkan level.</p></div><a href="#plaza-destinations" data-plaza-nav>Ke rumah permainan →</a></section>`;
     const teacherPanel = isTeacher
       ? `<section class="portal-two-col"><div class="portal-panel"><h3>🧑‍🏫 Dashboard guru</h3><p>Pantau streak, XP, nilai, akurasi per permainan, dan aktivitas siswa yang tergabung di kelasmu.</p><a class="portal-primary-link" href="#teacher-dashboard" data-teacher-dashboard>Buka dashboard kelas →</a><div class="teacher-tools"><div class="teacher-tool"><strong>📊 Analitik belajar</strong><small>Rekap harian, mingguan, dan bulanan</small></div><div class="teacher-tool"><strong>🔥 Pantau streak</strong><small>Kenali siswa yang konsisten dan yang mulai tidak aktif</small></div></div></div><div class="portal-panel portal-guide"><h3>📘 Kelola kelas</h3><p>Buat kelas dan bagikan kode bergabung kepada siswa. Hanya siswa yang terdaftar di kelasmu yang dapat kamu pantau.</p><form id="teacher-create-class" class="portal-inline-form"><input name="className" maxlength="80" placeholder="Nama kelas, mis. VII A" required><button type="submit">Buat kelas</button></form><small class="portal-muted">Akun guru harus lebih dahulu disetujui administrator Supabase.</small></div></section>`
-      : `<section class="portal-two-col"><div class="portal-panel"><h3>📖 Jalur belajar yang bisa kamu pilih</h3><p>Mulai dari bentuk kata, lanjutkan ke wazan dan bina’, lalu gunakan dhamir untuk mengenali pelaku dalam kalimat.</p><div class="teacher-tools"><div class="teacher-tool"><strong>01 · Kenali shighat</strong><small>Madhi, mudhari’, amr, dan bentuk lainnya</small></div><div class="teacher-tool"><strong>02 · Temukan wazan</strong><small>Enam bab Tsulatsi Mujarrad</small></div><div class="teacher-tool"><strong>03 · Klasifikasi bina’</strong><small>Shahih dan mu’tal</small></div><div class="teacher-tool"><strong>04 · Cocokkan dhamir</strong><small>Pelaku dan kata ganti</small></div></div></div><div class="portal-panel"><h3>✨ Tips petualangan</h3><p>Jangan terburu-buru memilih jawaban. Perhatikan harakat ‘ain fi’il, posisi huruf asli, dan perubahan bentuk kata. Setiap jawaban yang dikirim membantu menjaga streak harian.</p><a class="portal-secondary" href="/arena/">Masuk ke semua permainan →</a></div><div class="portal-panel"><h3>🏫 Gabung kelas guru</h3><p>Masukkan kode kelas yang dibagikan gurumu agar aktivitas belajarmu muncul pada dashboard kelas yang benar.</p><form id="student-join-class" class="portal-inline-form"><input name="joinCode" maxlength="12" placeholder="Kode kelas" required><button type="submit">Gabung kelas</button></form></div></section>`;
+      : `<section class="portal-two-col"><div class="portal-panel"><h3>📖 Jalur belajar yang bisa kamu pilih</h3><p>Mulai dari bentuk kata, lanjutkan ke wazan dan bina’, lalu gunakan dhamir untuk mengenali pelaku dalam kalimat.</p><div class="teacher-tools"><div class="teacher-tool"><strong>01 · Kenali shighat</strong><small>Madhi, mudhari’, amr, dan bentuk lainnya</small></div><div class="teacher-tool"><strong>02 · Temukan wazan</strong><small>Enam bab Tsulatsi Mujarrad</small></div><div class="teacher-tool"><strong>03 · Klasifikasi bina’</strong><small>Shahih dan mu’tal</small></div><div class="teacher-tool"><strong>04 · Cocokkan dhamir</strong><small>Pelaku dan kata ganti</small></div></div></div><div class="portal-panel"><h3>✨ Tips petualangan</h3><p>Jangan terburu-buru memilih jawaban. Perhatikan harakat ‘ain fi’il, posisi huruf asli, dan perubahan bentuk kata. Setiap jawaban yang dikirim membantu menjaga streak harian.</p><a class="portal-secondary" href="#plaza-destinations" data-plaza-nav>Kunjungi rumah permainan →</a></div><div class="portal-panel"><h3>🏫 Gabung kelas guru</h3><p>Minta kode kepada guru. Guru dapat melihat dan menyalinnya di Dashboard Guru → Kode kelas untuk siswa.</p><form id="student-join-class" class="portal-inline-form"><input name="joinCode" maxlength="12" placeholder="Kode kelas" required><button type="submit">Gabung kelas</button></form></div></section>`;
     const plaza = plazaSection(statsData,isTeacher,profile);
-    const adventures = `<section class="portal-adventures" id="adventures"><div class="portal-section-head"><div><h2>${isTeacher?'Pilih permainan untuk kelas':'Pilih halaman petualangan'}</h2><p>${isTeacher?'Mulai atau tampilkan permainan untuk peserta didik.':'Pilih salah satu dari delapan permainan dan mulai kumpulkan XP.'}</p></div><a class="portal-secondary" href="/arena/">Buka arena lengkap →</a></div><div class="portal-game-grid">${gameCards()}</div></section>`;
+    const adventures = `<section class="portal-adventures" id="adventures"><div class="portal-section-head"><div><h2>${isTeacher?'Katalog permainan untuk kelas':'Pilihan halaman petualangan'}</h2><p>${isTeacher?'Daftar permainan yang tersedia di delapan rumah destinasi.':'Kartu ini adalah katalog bergambar. Untuk bermain, gerakkan avatar di Arena Tunggu Kelas dan datangi rumah permainan.'}</p></div><span class="plaza-section-note">🔒 Akses melalui plaza</span></div><div class="portal-game-grid">${gameCards()}</div></section>`;
     const html = `<div class="portal-dashboard">${hero}${stats}${plaza}${adventures}${streakPreview}${mission}${teacherPanel}</div>`;
     page(html, isTeacher?'teacher-home':'student-home', animate);
   }
@@ -377,7 +383,7 @@
         <section class="streak-hero streak-hero-personal"><div class="streak-mascot mood-${mood}">${avatarSVG(stats,stats.avatarCustom?.name||stats.avatar||profile.name,{mood:mood==='sad'?'bad':mood==='remind'?'concerned':mood==='excited'?'excited':'idle'})}</div><div class="streak-hero-copy"><div class="portal-eyebrow">KEBIASAAN BELAJAR HARIAN</div><h1>🔥 ${current} hari streak</h1><p>${esc(message)}</p><small>${completedToday?'✓ Misi hari ini sudah selesai. Api aman sampai besok.':gap===1?'Satu soal hari ini cukup untuk menjaga streak.':'Selesaikan satu soal hari ini untuk memulai streak baru.'}</small></div><div class="streak-best"><small>REKOR TERBAIK</small><strong>${Number(streak.longest)||0} hari</strong></div></section>
         ${yearStats}
         <section class="portal-panel streak-calendar-panel"><div class="streak-section-head"><div><h2>Kalender aktivitas tahunan</h2><p>Setiap api menandakan minimal satu soal selesai pada tanggal tersebut.</p></div><div class="streak-year-control"><button type="button" data-calendar-prev aria-label="Tahun sebelumnya">‹</button><strong>${calendarYear}</strong><button type="button" data-calendar-next aria-label="Tahun berikutnya">›</button></div></div><div class="streak-calendar-legend"><span><i class="is-done"></i> Ada aktivitas</span><span><i class="is-empty-day"></i> Belum belajar</span><span>• Hari ini</span></div>${calendar.html}<div class="streak-day-detail" id="streak-day-detail">Pilih tanggal pada kalender untuk melihat permainan dan jumlah soal.</div></section>
-        <section class="portal-panel streak-next-panel"><div><h2>🎯 Target berikutnya</h2><p>${nextGoal?`Capai streak ${nextGoal} hari untuk membuka penghargaan berikutnya.`:'Semua target streak utama sudah kamu capai. Pertahankan kebiasaan hebatmu!'}</p><div class="streak-progress-track"><span style="width:${progress}%"></span></div><small>${nextGoal?`${current} dari ${nextGoal} hari`:'Target lengkap'}</small></div><a class="portal-primary-link" href="/arena/">Kerjakan soal hari ini →</a></section>
+        <section class="portal-panel streak-next-panel"><div><h2>🎯 Target berikutnya</h2><p>${nextGoal?`Capai streak ${nextGoal} hari untuk membuka penghargaan berikutnya.`:'Semua target streak utama sudah kamu capai. Pertahankan kebiasaan hebatmu!'}</p><div class="streak-progress-track"><span style="width:${progress}%"></span></div><small>${nextGoal?`${current} dari ${nextGoal} hari`:'Target lengkap'}</small></div><a class="portal-primary-link" href="#plaza-destinations" data-plaza-nav>Ke rumah permainan hari ini →</a></section>
         <section class="portal-panel"><div class="streak-section-head"><div><h2>🏅 Koleksi penghargaan</h2><p>Pencapaian streak 7, 14, 30, 100, dan 365 hari tersimpan pada akunmu.</p></div><span class="streak-earned-count">${earned.size}/${badgeCatalog.length} terbuka</span></div><div class="streak-badge-grid">${badgeCards}</div></section>
         <section class="portal-reward-note"><strong>🎁 Hadiah misi harian</strong><p>Soal pertama setiap hari memberi +5 koin dan +1 bintang. Pencapaian streak membuka bonus koin, bintang, dan permata.</p></section>
       </div>`;
@@ -393,7 +399,7 @@
     page(`<div class="portal-action-page"><section class="portal-panel"><p>Memuat dashboard kelas dari Supabase…</p></section></div>`,'teacher-dashboard',animate);
     (async()=>{
       if(!window.ShoroCloud?.isReady?.()){
-        page(`<div class="portal-action-page"><section class="portal-action-hero"><span class="portal-eyebrow">RUANG GURU</span><h1>📊 Dashboard Guru</h1><p>Hubungkan Supabase untuk memuat daftar siswa, streak, nilai, dan riwayat aktivitas lintas perangkat.</p></section><section class="portal-panel"><strong>Supabase belum aktif.</strong><p>Isi URL proyek dan anon key pada <code>supabase-config.js</code>, jalankan migrasi SQL, lalu masuk kembali dengan akun guru yang telah disetujui administrator.</p></section><a class="portal-secondary" href="/">← Kembali</a></div>`,'teacher-dashboard',false);return;
+        page(`<div class="portal-action-page"><section class="portal-action-hero"><span class="portal-eyebrow">RUANG GURU</span><h1>📊 Dashboard Guru</h1><p>Hubungkan Supabase untuk memuat daftar siswa, streak, nilai, dan riwayat aktivitas lintas perangkat. Setelah aktif, bagian “Kode kelas untuk siswa” akan muncul di bagian atas dashboard ini.</p></section><section class="portal-panel"><strong>Supabase belum aktif.</strong><p>Isi URL proyek dan anon key pada <code>supabase-config.js</code>, jalankan migrasi SQL, lalu masuk kembali dengan akun guru yang telah disetujui administrator. Kode kelas dibuat otomatis oleh Supabase setelah guru membuat kelas.</p></section><a class="portal-secondary" href="/">← Kembali</a></div>`,'teacher-dashboard',false);return;
       }
       let data;
       try{data=await window.ShoroCloud.getTeacherDashboard(filters);}catch(error){page(`<div class="portal-action-page"><section class="portal-panel"><h2>Dashboard belum dapat dimuat</h2><p>${esc(error.message||'Periksa koneksi dan hak akses guru.')}</p><a class="portal-secondary" href="/">Kembali ke beranda</a></section></div>`,'teacher-dashboard',false);return;}
@@ -413,9 +419,12 @@
       const studentRows=students.map(s=>`<tr><td><strong>${esc(s.name)}</strong><small>${esc(s.email||'')}</small></td><td>${esc(s.class_name||'')}</td><td>${Number(s.current_streak)||0} 🔥 <small>rekor ${Number(s.longest_streak)||0}</small></td><td>${Number(s.xp)||0} XP · Lv ${Number(s.level)||1}</td><td>${Number(s.score)||0}</td><td>${Number(s.accuracy)||0}% <small>${Number(s.total_correct)||0}/${Number(s.total_answered)||0}</small></td><td>${esc(formatDateTime(s.last_login_at))}</td><td>${esc(s.last_activity_date?dateLabel(s.last_activity_date,{day:'numeric',month:'short',year:'numeric'}):'Belum ada')}</td><td><button type="button" class="portal-mini-button" data-student-calendar="${s.id}">Kalender</button></td></tr>`).join('');
       const gameRows=gameStats.map(g=>`<tr><td>${esc(g.student_name||teacherStudentNames[g.student_id]||'Siswa')}</td><td>${esc(gameLabel(g.game_id))}</td><td>${Number(g.total_answered)||0}</td><td>${Number(g.total_correct)||0}</td><td>${Number(g.accuracy)||0}%</td></tr>`).join('');
       const activityRows=activities.slice(0,60).map(a=>`<tr><td>${esc(a.student_name||'Siswa')}</td><td>${esc(gameLabel(a.game_id))}</td><td><span class="teacher-result ${a.is_correct?'is-correct':'is-wrong'}">${a.is_correct?'Benar':'Perlu latihan'}</span></td><td>${Number(a.points)||0}</td><td>${esc(formatDateTime(a.created_at))}</td></tr>`).join('');
+      const classCodeCards=classes.map(c=>`<article class="teacher-join-code-card"><div><small>KODE BERGABUNG SISWA</small><strong>${esc(c.join_code||'Belum tersedia')}</strong><span>${esc(c.name)}</span></div>${c.join_code?`<button type="button" data-copy-code="${esc(c.join_code)}">Salin kode</button>`:''}</article>`).join('');
+      const joinCodePanel=`<section class="portal-panel teacher-join-code-panel"><div class="portal-section-head"><div><h2>🔑 Kode kelas untuk siswa</h2><p>Bagikan kode ini kepada siswa agar mereka dapat bergabung ke kelas yang benar.</p></div><span class="streak-earned-count">${classes.length} kelas</span></div><div class="teacher-join-code-grid">${classCodeCards||'<div class="teacher-join-code-empty"><strong>Belum ada kelas.</strong><p>Buat kelas terlebih dahulu. Kode bergabung akan dibuat otomatis dan tampil di sini.</p></div>'}</div><div class="teacher-code-instructions"><strong>Cara membagikan kode</strong><ol><li>Buat kelas menggunakan nama kelas di bawah.</li><li>Salin kode yang muncul pada kartu kelas.</li><li>Kirim kode tersebut kepada siswa untuk diisikan pada bagian “Gabung kelas guru”.</li></ol></div><form id="teacher-create-class" class="portal-inline-form teacher-create-class-form"><input name="className" maxlength="80" placeholder="Nama kelas baru, mis. VII A" required><button type="submit">＋ Buat kelas & kode</button></form></section>`;
       const html=`<div class="portal-action-page teacher-dashboard-page">
         <a href="/" class="portal-secondary">← Kembali ke beranda</a>
         <section class="portal-action-hero"><span class="portal-eyebrow">RUANG GURU · ANALITIK KELAS</span><h1>📊 Dashboard Guru</h1><p>Pantau kebiasaan belajar dan perkembangan siswa yang terdaftar pada kelas yang kamu kelola.</p></section>
+        ${joinCodePanel}
         <section class="portal-stats teacher-metric-grid"><div class="portal-stat"><span>Siswa terdaftar</span><strong>${students.length}</strong><small>Anggota kelas yang dikelola</small></div><div class="portal-stat"><span>Aktif hari ini</span><strong>${activeToday}</strong><small>${inactive} belum aktif hari ini</small></div><div class="portal-stat"><span>Total XP kelas</span><strong>${totalXP}</strong><small>Akumulasi XP siswa</small></div><div class="portal-stat"><span>Rata-rata akurasi</span><strong>${avgAccuracy}%</strong><small>Jawaban benar seluruh siswa</small></div></section>
         <section class="portal-panel"><div class="portal-section-head"><div><h2>Filter laporan</h2><p>Pilih kelas, nama siswa, permainan, dan periode.</p></div></div><form id="teacher-filter-form" class="teacher-filter-form"><label>Kelas<select name="classId"><option value="">Semua kelas</option>${classOptions}</select></label><label>Nama siswa<input name="search" value="${esc(filters.search||'')}" placeholder="Cari nama atau email"></label><label>Permainan<select name="gameId"><option value="">Semua permainan</option>${gameOptions}</select></label><label>Dari tanggal<input type="date" name="from" value="${esc(filters.from||'')}"></label><label>Sampai tanggal<input type="date" name="to" value="${esc(filters.to||'')}"></label><button type="submit">Terapkan filter</button></form></section>
         <section class="portal-panel"><div class="portal-section-head"><div><h2>📈 Perkembangan harian</h2><p>Jumlah soal per hari dalam 14 hari terakhir.</p></div></div>${dailyChart}</section>
@@ -424,7 +433,7 @@
         <section class="portal-panel"><div class="portal-section-head"><div><h2>👩‍🎓 Daftar perkembangan siswa</h2><p>Login terakhir, streak, XP, level, skor, dan akurasi.</p></div><span class="streak-earned-count">${students.length} siswa</span></div><div class="portal-table-wrap"><table class="teacher-data-table"><thead><tr><th>Siswa</th><th>Kelas</th><th>Streak</th><th>XP / Level</th><th>Skor</th><th>Akurasi</th><th>Login terakhir</th><th>Aktivitas terakhir</th><th>Kalender</th></tr></thead><tbody>${studentRows||'<tr><td colspan="9">Belum ada siswa pada kelas ini. Buat kelas dan bagikan kode bergabung.</td></tr>'}</tbody></table></div></section>
         <section class="portal-panel"><div class="portal-section-head"><div><h2>🎮 Nilai per permainan</h2><p>Akurasi dihitung dari jawaban siswa pada setiap permainan dalam periode filter.</p></div></div><div class="portal-table-wrap"><table class="teacher-data-table"><thead><tr><th>Siswa</th><th>Permainan</th><th>Soal</th><th>Benar</th><th>Akurasi</th></tr></thead><tbody>${gameRows||'<tr><td colspan="5">Belum ada data permainan pada filter ini.</td></tr>'}</tbody></table></div></section>
         <section class="portal-panel"><div class="portal-section-head"><div><h2>🕘 Riwayat aktivitas terbaru</h2><p>Catatan pengiriman jawaban dan hasil permainan.</p></div></div><div class="portal-table-wrap"><table class="teacher-data-table"><thead><tr><th>Siswa</th><th>Permainan</th><th>Hasil</th><th>Skor</th><th>Waktu</th></tr></thead><tbody>${activityRows||'<tr><td colspan="5">Belum ada aktivitas.</td></tr>'}</tbody></table></div></section>
-        <section class="portal-panel"><h2>🏫 Kelas yang dikelola</h2><div class="teacher-class-list">${classes.map(c=>`<div class="teacher-class-chip"><strong>${esc(c.name)}</strong><span>Kode: <b>${esc(c.join_code)}</b></span><button type="button" data-copy-code="${esc(c.join_code)}">Salin kode</button></div>`).join('')||'<p>Belum ada kelas. Buat kelas pada beranda guru.</p>'}</div><form id="teacher-create-class" class="portal-inline-form"><input name="className" maxlength="80" placeholder="Nama kelas baru" required><button type="submit">+ Buat kelas</button></form></section>
+        <section class="portal-panel"><h2>🏫 Kelas yang dikelola</h2><div class="teacher-class-list">${classes.map(c=>`<div class="teacher-class-chip"><strong>${esc(c.name)}</strong><span>${esc(c.join_code||'Kode belum tersedia')}</span></div>`).join('')||'<p>Belum ada kelas yang dikelola.</p>'}</div></section>
       </div>`;
       page(html,'teacher-dashboard',false);
     })();
@@ -448,7 +457,7 @@
     const stats = readStats();
     const entries = (profile.role==='siswa' && window.ShoroCloud?.isReady?.()) ? [{name:profile.name,className:profile.className,xp:stats.xp,score:stats.score,level:stats.level}] : (window.ShoroStudentStore?.leaderboard ? window.ShoroStudentStore.leaderboard(profile.className) : [{name:profile.name,className:profile.className,xp:stats.xp,score:stats.score,level:stats.level}]);
     const list = entries.length ? entries.map((entry,index)=>`<div class="portal-rank-row"><span class="portal-rank-medal">${index===0?'🥇':index===1?'🥈':index===2?'🥉':index+1}</span><div><strong>${esc(entry.name||'Siswa')}</strong><small>${esc(entry.className||'Kelas belum diatur')} · Level ${Math.floor((Number(entry.xp)||0)/100)+1}</small></div><b>${Number(entry.xp)||0} XP</b></div>`).join('') : '<p>Belum ada catatan siswa pada perangkat ini.</p>';
-    page(`<div class="portal-action-page"><section class="portal-action-hero"><span class="portal-eyebrow">RUANG PRESTASI</span><h1>🏆 Peringkat Belajar</h1><p>${window.ShoroCloud?.isReady?.()&&profile.role==='siswa'?'Halaman siswa hanya menampilkan progres akunmu sendiri. Data siswa lain tidak dibuka pada akun siswa.':'Peringkat ini merupakan ringkasan profil pada browser/perangkat ini.'}</p></section><section class="portal-panel"><div class="portal-section-head"><div><h2>${window.ShoroCloud?.isReady?.()&&profile.role==='siswa'?'Ringkasan pribadimu':'Peringkat lokal'}</h2><p>${profile.className?'Kelas '+esc(profile.className):'Semua kelas pada perangkat ini'}</p></div><a class="portal-secondary" href="/arena/">Mulai tantangan →</a></div><div class="portal-rank-list">${list}</div></section><a class="portal-secondary" href="/">← Kembali ke beranda</a></div>`, 'leaderboard-page', animate);
+    page(`<div class="portal-action-page"><section class="portal-action-hero"><span class="portal-eyebrow">RUANG PRESTASI</span><h1>🏆 Peringkat Belajar</h1><p>${window.ShoroCloud?.isReady?.()&&profile.role==='siswa'?'Halaman siswa hanya menampilkan progres akunmu sendiri. Data siswa lain tidak dibuka pada akun siswa.':'Peringkat ini merupakan ringkasan profil pada browser/perangkat ini.'}</p></section><section class="portal-panel"><div class="portal-section-head"><div><h2>${window.ShoroCloud?.isReady?.()&&profile.role==='siswa'?'Ringkasan pribadimu':'Peringkat lokal'}</h2><p>${profile.className?'Kelas '+esc(profile.className):'Semua kelas pada perangkat ini'}</p></div><a class="portal-secondary" href="${profile.role==='guru'?'/arena/':'#plaza-destinations'}" ${profile.role==='guru'?'':'data-plaza-nav'}>${profile.role==='guru'?'Buka mode kelas':'Ke rumah permainan'} →</a></div><div class="portal-rank-list">${list}</div></section><a class="portal-secondary" href="/">← Kembali ke beranda</a></div>`, 'leaderboard-page', animate);
   }
   const localMessages = [
     {name:'Guru Ahmad',icon:'🧑‍🏫',text:'Assalamu’alaikum! Sudah siap belajar shorof hari ini?'},
@@ -523,11 +532,19 @@
     if(teacherYearNext){event.preventDefault();renderTeacherStudentCalendar(teacherYearNext.dataset.studentId,Number(teacherYearNext.dataset.year)+1);return;}
     const streakLink = event.target.closest('[data-portal-streak], [data-open-streak]');
     if (streakLink) { event.preventDefault(); renderStreakPage(true); return; }
+    const arenaNav = event.target.closest('[data-arena-nav]');
+    if (arenaNav) {
+      event.preventDefault();
+      if (profile?.role==='guru') { location.href='/arena/?present=1&launch=1#g0'; return; }
+      if (!document.getElementById('plaza')) renderDashboard(true);
+      setTimeout(()=>document.getElementById('plaza-destinations')?.scrollIntoView({behavior:'smooth',block:'center'}),80);
+      return;
+    }
     const plazaLink = event.target.closest('[data-plaza-nav]');
     if (plazaLink) {
       event.preventDefault();
       if (!document.getElementById('plaza')) renderDashboard(true);
-      setTimeout(()=>document.getElementById('plaza')?.scrollIntoView({behavior:'smooth',block:'start'}),40);
+      setTimeout(()=>document.getElementById('plaza-destinations')?.scrollIntoView({behavior:'smooth',block:'center'}),80);
       return;
     }
   });
@@ -538,7 +555,7 @@
     }
     if(form.id==='teacher-create-class'){
       event.preventDefault();const input=form.querySelector('[name="className"]'),name=String(input?.value||'').trim();if(!name)return;
-      try{const result=await window.ShoroCloud.createClass(name);window.alert(`Kelas ${result.name} berhasil dibuat.\nKode bergabung siswa: ${result.join_code}`);renderTeacherDashboard(true,lastTeacherFilters);}catch(error){window.alert(error.message||'Kelas belum dapat dibuat.');}return;
+      try{const result=await window.ShoroCloud.createClass(name);window.alert(`Kelas ${result.name} berhasil dibuat.\nKode bergabung siswa: ${result.join_code}\nKode juga ditampilkan di bagian atas Dashboard Guru.`);renderTeacherDashboard(true,lastTeacherFilters);}catch(error){window.alert(error.message||'Kelas belum dapat dibuat.');}return;
     }
     if(form.id==='student-join-class'){
       event.preventDefault();const code=String(new FormData(form).get('joinCode')||'').trim();if(!code)return;

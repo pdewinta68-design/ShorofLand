@@ -128,3 +128,32 @@
 .plaza-gate-open-visual{display:none;position:absolute;z-index:13;left:50%;bottom:0;transform:translateX(-50%);width:48%;height:15%;pointer-events:none}.plaza-world[data-gate="open"] .plaza-gate-open-visual{display:block}.plaza-gate-open-visual:before{content:"";position:absolute;inset:24% 13% 0;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#e8d9b8,#c8b78f);border-top:5px solid #9c8057;box-shadow:0 -4px 10px #3a573b25}.plaza-gate-open-visual .gate-leaf{position:absolute;bottom:0;width:44%;height:83%;border:5px solid #63472f;border-bottom:0;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,#a86d3f 0 14px,#e0b777 15px 20px);box-shadow:0 0 0 3px #e7c989 inset,0 -3px 10px #29432d45}.plaza-gate-open-visual .gate-leaf.left{left:5%;transform:perspective(180px) rotateY(-32deg) rotateZ(-13deg);transform-origin:left bottom}.plaza-gate-open-visual .gate-leaf.right{right:5%;transform:perspective(180px) rotateY(32deg) rotateZ(13deg);transform-origin:right bottom}
 @media(max-width:680px){.plaza-gate-open-visual{width:56%;height:13%}.plaza-gate-open-visual .gate-leaf{border-width:3px}}
 .plaza-player[data-facing="up"] .shoro-chibi{transform:scale(.96) rotateX(14deg);filter:brightness(.92) drop-shadow(0 4px 2px #21462e35)}.plaza-player[data-facing="down"] .shoro-chibi{transform:scale(1.02)}
+
+/* Eight walk-up game houses inside the classroom waiting plaza. */
+.plaza-section-note{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid #e3cf9c;border-radius:999px;background:#fff8e7;color:#72572c;font-size:11px;font-weight:950;white-space:nowrap}
+.plaza-game-houses{position:absolute;inset:0;z-index:auto;pointer-events:none}
+.plaza-game-house{position:absolute;z-index:5;pointer-events:auto;display:block;width:clamp(48px,7.2vw,122px);height:clamp(68px,8.8vw,112px);padding:0;border:0;background:transparent;transform:translate(-50%,-100%);cursor:pointer;overflow:visible;touch-action:manipulation;filter:drop-shadow(0 5px 3px #233c2c40);transition:filter .16s,scale .16s}
+.plaza-game-house:hover,.plaza-game-house:focus-visible{scale:1.07;filter:drop-shadow(0 7px 5px #173f3670);outline:none}
+.plaza-game-house:focus-visible .plaza-house-name{outline:3px solid #ffe08a;outline-offset:2px}
+.plaza-house-name{position:absolute;z-index:5;top:-17px;left:50%;max-width:140px;transform:translateX(-50%);padding:3px 7px;border:1px solid #e8d49f;border-radius:7px;background:#fff9e9;color:#244a3b;font-size:clamp(7px,.72vw,10px);font-weight:950;line-height:1.15;white-space:nowrap;box-shadow:0 2px 4px #294a3b30}
+.plaza-house-roof{position:absolute;z-index:2;left:0;top:0;width:100%;height:42%;background:var(--house-roof,#8c6042);clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 2px 1px #503a2a80)}
+.plaza-house-front{position:absolute;z-index:3;left:12%;right:12%;bottom:8%;height:61%;border:2px solid #674832;border-radius:7px 7px 3px 3px;background:linear-gradient(145deg,#fff1c9 0%,var(--house-wall,#e8c17a) 45%,#d49d5e 100%);box-shadow:inset 0 0 0 2px #fff2d36b,0 3px 0 #674832}
+.plaza-house-window{position:absolute;top:24%;width:19%;height:28%;border:2px solid #fff4d8;border-radius:4px;background:linear-gradient(145deg,#b9e8eb,#72b8c1);box-shadow:0 0 0 1px #72523a}
+.plaza-house-window.left{left:8%}.plaza-house-window.right{right:8%}
+.plaza-house-door{position:absolute;left:39%;bottom:0;width:22%;height:48%;border:2px solid #68452f;border-bottom:0;border-radius:8px 8px 0 0;background:linear-gradient(90deg,#865739,#b27a4d);box-shadow:inset 2px 0 #e5b879}
+.plaza-house-door:after{content:"";position:absolute;right:3px;top:55%;width:3px;height:3px;border-radius:50%;background:#f7dc8e}
+.plaza-house-icon{position:absolute;z-index:4;left:50%;top:42%;transform:translate(-50%,-50%);font-size:clamp(13px,1.7vw,24px);line-height:1;filter:drop-shadow(0 1px 1px #fff)}
+.plaza-house-enter{position:absolute;z-index:6;left:50%;bottom:-1px;transform:translate(-50%,50%);padding:2px 7px;border:1px solid #f4d995;border-radius:99px;background:#1e684d;color:#fff9e8;font-size:clamp(6px,.6vw,8px);font-weight:950;opacity:.94;white-space:nowrap}
+.plaza-game-house.is-near{filter:drop-shadow(0 0 7px #fff1a1) drop-shadow(0 5px 3px #233c2c55);scale:1.08}
+.plaza-game-house.is-near .plaza-house-name{background:#f6df9e;border-color:#b58b43}
+.plaza-game-house.is-too-far{animation:plazaHouseNudge .22s ease-in-out 2}
+@keyframes plazaHouseNudge{25%{translate:-3px 0}75%{translate:3px 0}}
+.plaza-player{transition:left .09s linear,top .09s linear}
+.plaza-npc{transition:left .65s ease,top .65s ease}
+.plaza-chat{max-width:min(440px,48%)}
+.portal-game-card-reference{cursor:default;user-select:text}
+.portal-game-card-reference:hover{transform:none;border-color:#e3dac6;box-shadow:0 7px 20px rgba(41,58,43,.06)}
+.portal-game-card-reference .portal-game-cta{color:#8a6b34;font-size:11px}
+@media(max-width:900px){.plaza-game-house{width:clamp(46px,8.2vw,74px);height:clamp(64px,11vw,90px)}.plaza-house-name{font-size:7px}.plaza-house-icon{font-size:16px}.plaza-house-enter{font-size:6px}.plaza-section-note{font-size:9px;padding:6px 8px}}
+@media(max-width:680px){.plaza-game-house{width:40px;height:64px}.plaza-house-name{top:-14px;max-width:56px;padding:2px 4px;font-size:6px;white-space:normal;text-align:center}.plaza-house-roof{height:40%}.plaza-house-front{left:10%;right:10%;height:60%;border-width:1.5px}.plaza-house-window{border-width:1px}.plaza-house-icon{font-size:14px}.plaza-house-enter{bottom:0;font-size:6px;padding:1px 5px}.plaza-chat{max-width:calc(100% - 150px)}.plaza-section .portal-section-head{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.plaza-game-house,.plaza-npc,.plaza-player{transition:none!important}.plaza-game-house.is-too-far{animation:none!important}}

@@ -1,0 +1,75 @@
+PATCH SHOROFLAND — 8 RUMAH PERMAINAN DI ARENA TUNGGU KELAS
+
+Tujuan revisi
+1. Menambahkan 8 rumah destinasi di dalam Plaza/Arena Tunggu Kelas:
+   - Shighat Match
+   - Shighat Express
+   - Wazan Puzzle
+   - Tebak Bina’
+   - Word Builder
+   - Wazan Explorer
+   - Dhamir Match
+   - Arabic Movie Maker
+2. Siswa harus menggerakkan avatar mendekati pintu rumah, lalu menekan rumah untuk membuka permainan.
+3. Kartu permainan pada halaman “Pilihan halaman petualangan” tetap tampil sebagai katalog bergambar, tetapi tidak lagi bisa diklik untuk membuka game.
+4. Navigasi Arena Game untuk siswa diarahkan ke rumah-rumah permainan di plaza.
+5. Akses langsung ke rute game Arena untuk siswa dibatasi: siswa diarahkan kembali ke Plaza jika membuka game tanpa masuk melalui rumah destinasi. Guru tetap dapat memakai mode kelas/proyektor.
+6. Kode kelas siswa ditampilkan lebih jelas di bagian atas Dashboard Guru dan dapat disalin.
+
+FILE KODE YANG PERLU DIUPLOAD (8 FILE)
+Upload dan TIMPA file dengan path yang sama pada repository GitHub:
+
+ROOT PROJECT:
+1. index.html
+2. portal.js
+3. plaza-world.js
+4. plaza.css
+5. portal.css
+
+FOLDER arena/:
+6. arena/index.html
+7. arena/portal-gate.js
+8. arena/style.css
+
+CARA UPLOAD AGAR TIDAK MELEBIHI BATAS FILE GITHUB
+1. Unduh ZIP patch ini lalu ekstrak di komputer.
+2. Buka repository Shorofland di GitHub.
+3. Upload 5 file dari root project ke folder utama repository. Pilih Replace jika GitHub meminta konfirmasi.
+4. Buka folder arena pada repository.
+5. Upload 3 file dari folder arena pada ZIP ke folder arena di GitHub. Jangan mengubah nama atau struktur folder.
+6. Commit changes.
+7. Tunggu Vercel selesai melakukan deployment.
+8. Buka website dan tekan Ctrl + F5 agar file CSS/JavaScript versi baru dimuat.
+
+ZIP INI HANYA BERISI 10 FILE (8 FILE KODE + 2 DOKUMENTASI), jadi tidak perlu mengunggah seluruh project atau aset lama.
+Jangan menghapus folder assets, arena-gabungan, Supabase, audio, atau file game lama. Patch ini hanya mengganti 8 file di atas.
+
+CARA SISWA MEMAINKAN GAME
+1. Login sebagai siswa.
+2. Pada Beranda, klik Arena Game atau tombol Jelajahi Rumah Permainan. Halaman akan menuju Plaza.
+3. Gerakkan avatar memakai tombol panah/WASD atau tombol arah di layar.
+4. Dekati rumah permainan yang diinginkan.
+5. Jika sudah dekat pintu, tekan rumah tersebut. Jika masih jauh, sistem memberi petunjuk agar avatar didekatkan dahulu.
+6. Untuk membuka game lain, kembali ke Beranda Shorofland lalu datangi rumah tujuan yang berbeda.
+
+KARTU PERMAINAN
+Kartu-kartu di bawah plaza tetap ditampilkan seperti katalog sebelumnya (ikon, nama, dan deskripsi), tetapi bukan tombol/link. Siswa tidak dapat memulai game langsung dari kartu tersebut.
+
+CARA GURU MELIHAT DAN MEMBAGIKAN KODE KELAS
+1. Login menggunakan akun Guru.
+2. Klik Dashboard pada menu akun atau tombol “Buka dashboard kelas” di beranda guru.
+3. Di bagian atas Dashboard Guru, buka panel “Kode kelas untuk siswa”.
+4. Jika belum memiliki kelas, isi nama kelas lalu tekan “Buat kelas & kode”.
+5. Kode bergabung akan muncul pada kartu kelas. Tekan “Salin kode” lalu bagikan kepada siswa.
+6. Siswa memasukkan kode tersebut pada panel “Gabung kelas guru” di beranda.
+
+CATATAN SUPABASE
+Pembuatan kode kelas menggunakan fungsi Supabase yang sudah ada (shorof_create_class). Supabase harus sudah terhubung dan migrasi kelas sebelumnya sudah dijalankan. Jika Dashboard Guru menampilkan “Supabase belum aktif”, kode belum bisa dibuat sampai konfigurasi Supabase pada project diaktifkan.
+
+PENGUJIAN SETELAH DEPLOY
+- Siswa: kartu katalog tidak bisa diklik.
+- Siswa: klik Arena Game mengarah ke rumah-rumah permainan di plaza.
+- Siswa: klik rumah dari jauh hanya menampilkan petunjuk; setelah avatar dekat pintu, rumah bisa dibuka.
+- Siswa: mencoba membuka URL game langsung akan diarahkan kembali ke Plaza.
+- Guru: tombol mode kelas/proyektor tetap tersedia.
+- Guru: kode kelas terlihat di bagian atas Dashboard Guru dan tombol salin berfungsi.
