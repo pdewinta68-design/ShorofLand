@@ -1,0 +1,38 @@
+PATCH SHOROFLAND — GERAK PLAZA + TAMBAHAN VARIASI AVATAR STUDIO
+
+Isi revisi:
+1. Plaza Belajar:
+   - Avatar pemain sekarang bergerak lebih rapi.
+   - Tidak mudah bertabrakan atau berdiri di atas NPC/orang lain.
+   - NPC sekarang bisa bergerak/jalan pelan secara otomatis di area plaza.
+   - Layer/z-index karakter disesuaikan agar tidak terlihat menumpuk aneh.
+   - Ditambahkan area tabrakan sederhana pada rumah, bangku, air mancur, papan, dan gerbang.
+
+2. Avatar Studio:
+   - Tambahan variasi baju/pakaian baru untuk ikhwan dan akhwat.
+   - Tambahan variasi rok/celana, sepatu, jilbab, rambut, kopiah, tas, aksesori, kacamata, dan headset.
+   - Preview avatar ikut memakai model baru melalui renderer yang diperbarui.
+
+FILE YANG PERLU DIUPLOAD KE GITHUB (cukup 3 file kode):
+1. plaza-world.js
+   lokasi upload: folder utama project
+
+2. avatar-renderer.js
+   lokasi upload: folder utama project
+
+3. avatar-plus.js
+   lokasi upload: folder arena
+   path lengkap: arena/avatar-plus.js
+
+URUTAN UPLOAD YANG DISARANKAN:
+1. Upload plaza-world.js
+2. Upload avatar-renderer.js
+3. Upload arena/avatar-plus.js
+4. Commit changes
+5. Tunggu Vercel deploy ulang
+6. Setelah deploy, lakukan hard refresh (Ctrl + F5)
+
+CATATAN:
+- Tidak perlu upload ulang aset/audio/backend Supabase.
+- Patch ini dibuat kecil supaya mudah diupload ke GitHub dan jauh di bawah batas 100 file.
+- Jika sebelumnya kamu memakai paket patch lain, file ini aman dijadikan patch lanjutan.
