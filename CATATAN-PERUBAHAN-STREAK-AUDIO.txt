@@ -4,7 +4,7 @@ SHOROF LAND — PEMBARUAN KONTROL MUSIK, STREAK, DAN APRESIASI
 1. Menambahkan tombol Musik ON/OFF mengambang di beranda dan Arena Game. Preferensi musik tersimpan di browser. Efek jawaban benar/salah tetap berjalan terpisah.
 2. Menambahkan halaman Streak dengan jumlah streak saat ini, rekor terbaik, kalender aktivitas 28 hari, progres target, dan koleksi lencana.
 3. Aktivitas streak dicatat saat siswa menjawab minimal satu soal per hari. Hari pertama aktivitas memberi +5 koin dan +1 bintang. Melewatkan satu hari kalender penuh memadamkan streak saat ini, tetapi tidak menghapus rekor terbaik.
-4. Menambahkan lencana Langkah Pertama, streak 3/7/14/30 hari, serta 10/25/50 jawaban benar. Lencana milestone memberi bonus koin dan bintang.
+4. Menambahkan lencana Langkah Pertama, streak 3/7/14/30 hari, serta 10/25/50 jawaban benar. Lencana milestone memberi bonus koin dan bintang; pencapaian tertentu juga memberi permata.
 5. Menambahkan notifikasi apresiasi, confetti/animasi, dan shortcut streak di Arena Game.
 6. Mempertahankan audio MP3, permainan, data profil, dan struktur paket versi sebelumnya.
 

@@ -1,0 +1,35 @@
+CATATAN PERUBAHAN — PLAZA BELAJAR & AVATAR STUDIO PLUS
+=====================================================
+
+1. Beranda
+- Hero sambutan personal dengan nama pemain, avatar, peran aktif, mode belajar, level, dan XP.
+- Statistik XP, level, skor, nilai, koin, permata, dan bintang.
+- Header HUD berisi avatar/nama/level/XP, koin/permata, Misi, Peringkat, Inventori, Pesan, Pengaturan, dan Keluar.
+- Plaza muncul setelah profil/statistik; delapan kartu petualangan muncul setelah plaza.
+
+2. Plaza
+- Latar SVG original dibuat khusus untuk Shorofland, bukan salinan screenshot.
+- Komponen: gedung Plaza Belajar, tenda kelas Wazan, papan informasi, air mancur, pepohonan, bunga, bangku, jalan setapak, lampu, pagar, dan gerbang.
+- Delapan sprite chibi dipotong dari lembar karakter referensi yang diberikan pengguna; empat karakter lain menggunakan shared avatar renderer.
+- Semua karakter selain akun aktif adalah NPC lokal. Tidak dibuat klaim multiplayer.
+- Avatar bergerak empat arah dengan panah/WASD/D-pad; tersedia idle/walk, nama di atas kepala, dan emote.
+- Hotspot gedung, kelas, dan papan Wazan terhubung ke rute permainan.
+- Daftar Siswa membuka modal 12 karakter pendamping. Mulai Quiz Guru membuka permainan dalam mode proyektor. Buka Pintu mengubah status gerbang.
+
+3. Avatar Studio Plus
+- Tiga panel: preview full-body, kategori/daftar item, dan inventori/outfit.
+- Kategori baju, celana/rok, sepatu, jilbab/rambut, topi/kopiah, tas, aksesori, kacamata, headset, dan warna.
+- Item dapat dipreview, dibeli memakai koin akun yang sama, dipakai, atau dilepas.
+- Random outfit, reset, simpan penampilan, dan tiga slot outfit.
+- avatar-renderer.js dipakai bersama oleh portal dan Arena sehingga avatar utama konsisten.
+
+4. Data
+- student-data.js tetap menjadi satu penyimpanan profil; ditambahkan ownedAvatarItems, avatarOutfits, dan gems.
+- Record lama digabung dengan defaults tanpa menghapus XP, skor, koin, bintang, streak, atau achievement yang sudah ada.
+- Permata diberikan pada milestone achievement tertentu. Saldo lama yang belum memiliki field gems dimulai dari 0.
+
+5. Batasan
+- Login email tetap profil lokal browser, bukan verifikasi email/password online.
+- Leaderboard lokal hanya membaca profil siswa pada perangkat yang sama.
+- Pesan dan NPC bersifat lokal; multiplayer/chat real-time belum tersedia.
+- Deploy Vercel dan uji pada perangkat pengguna tetap perlu dilakukan oleh pemilik repository.

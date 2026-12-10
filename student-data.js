@@ -8,7 +8,7 @@
   const normalizeEmail = value => String(value || '').trim().toLowerCase();
   const defaults = () => ({
     xp: 0, score: 0, totalCorrect: 0, totalAnswered: 0,
-    coins: 0, stars: 0, avatar: 'Zaid', bestGames: {},
+    coins: 0, stars: 0, gems: 0, avatar: 'Zaid', bestGames: {},
     streak: { current: 0, longest: 0, lastActivity: '', activityDays: [] },
     achievements: [], createdAt: new Date().toISOString()
   });
@@ -41,13 +41,13 @@
   }
   const ACHIEVEMENTS = [
     { id: 'first_mission', title: 'Langkah Pertama', description: 'Menyelesaikan soal pertamamu.', icon: '🌱', coins: 0, stars: 0 },
-    { id: 'streak_3', title: 'Api Mulai Menyala', description: 'Menjaga streak selama 3 hari.', icon: '🔥', coins: 10, stars: 2 },
-    { id: 'streak_7', title: 'Pekan Konsisten', description: 'Menjaga streak selama 7 hari.', icon: '🏅', coins: 20, stars: 3 },
-    { id: 'streak_14', title: 'Dua Pekan Hebat', description: 'Menjaga streak selama 14 hari.', icon: '🌟', coins: 40, stars: 5 },
-    { id: 'streak_30', title: 'Legenda Shorof', description: 'Menjaga streak selama 30 hari.', icon: '🏆', coins: 100, stars: 10 },
-    { id: 'correct_10', title: 'Sepuluh Jawaban Benar', description: 'Mengumpulkan 10 jawaban benar.', icon: '✨', coins: 10, stars: 2 },
-    { id: 'correct_25', title: 'Pembelajar Tangguh', description: 'Mengumpulkan 25 jawaban benar.', icon: '💎', coins: 25, stars: 4 },
-    { id: 'correct_50', title: 'Ahli Tashrif', description: 'Mengumpulkan 50 jawaban benar.', icon: '👑', coins: 50, stars: 6 }
+    { id: 'streak_3', title: 'Api Mulai Menyala', description: 'Menjaga streak selama 3 hari.', icon: '🔥', coins: 10, stars: 2, gems: 1 },
+    { id: 'streak_7', title: 'Pekan Konsisten', description: 'Menjaga streak selama 7 hari.', icon: '🏅', coins: 20, stars: 3, gems: 2 },
+    { id: 'streak_14', title: 'Dua Pekan Hebat', description: 'Menjaga streak selama 14 hari.', icon: '🌟', coins: 40, stars: 5, gems: 4 },
+    { id: 'streak_30', title: 'Legenda Shorof', description: 'Menjaga streak selama 30 hari.', icon: '🏆', coins: 100, stars: 10, gems: 10 },
+    { id: 'correct_10', title: 'Sepuluh Jawaban Benar', description: 'Mengumpulkan 10 jawaban benar.', icon: '✨', coins: 10, stars: 2, gems: 1 },
+    { id: 'correct_25', title: 'Pembelajar Tangguh', description: 'Mengumpulkan 25 jawaban benar.', icon: '💎', coins: 25, stars: 4, gems: 2 },
+    { id: 'correct_50', title: 'Ahli Tashrif', description: 'Mengumpulkan 50 jawaban benar.', icon: '👑', coins: 50, stars: 6, gems: 5 }
   ];
   function activeProfile() {
     if (window.SHOROF_PROFILE && window.SHOROF_PROFILE.email) return window.SHOROF_PROFILE;
@@ -170,6 +170,7 @@
     next.totalAnswered = Math.max(0, Number(next.totalAnswered) || 0);
     next.coins = Math.max(0, Number(next.coins) || 0);
     next.stars = Math.max(0, Number(next.stars) || 0);
+    next.gems = Math.max(0, Number(next.gems) || 0);
     records[id] = next;
     writeAll(records);
     if (identity(activeProfile()) === id) {
@@ -195,7 +196,7 @@
     let dailyMissionCompleted = false;
     let dailyCoins = 0, dailyStars = 0;
     let newAchievements = [];
-    let achievementCoins = 0, achievementStars = 0;
+    let achievementCoins = 0, achievementStars = 0, achievementGems = 0;
     const isStudent = !!profile && profile.role !== 'guru';
     if (isStudent) {
       const today = localDayKey();
@@ -221,7 +222,7 @@
         (a.id === 'correct_50' && nextCorrect >= 50)
       );
       newAchievements = catalog.filter(a => !earned.has(a.id));
-      newAchievements.forEach(a => { earned.add(a.id); achievementCoins += a.coins; achievementStars += a.stars; });
+      newAchievements.forEach(a => { earned.add(a.id); achievementCoins += a.coins; achievementStars += a.stars; achievementGems += Number(a.gems)||0; });
       var achievements = [...earned];
     }
     const result = update(profile, {
@@ -232,13 +233,14 @@
         streak,
         achievements,
         coins: current.coins + dailyCoins + achievementCoins,
-        stars: current.stars + dailyStars + achievementStars
+        stars: current.stars + dailyStars + achievementStars,
+        gems: current.gems + achievementGems
       } : {})
     });
     const enriched = {
       ...result,
       dailyMissionCompleted,
-      dailyReward: dailyMissionCompleted ? { coins: dailyCoins, stars: dailyStars } : null,
+      dailyReward: dailyMissionCompleted ? { coins: dailyCoins, stars: dailyStars, gems: 0 } : null,
       newAchievements,
       streak: normalizeStreak(result.streak)
     };
@@ -264,6 +266,10 @@
     const current = getStats(profile);
     return update(profile, { stars: Math.max(0, current.stars + (Number(amount) || 0)) });
   }
+  function addGems(amount, profile = activeProfile()) {
+    const current = getStats(profile);
+    return update(profile, { gems: Math.max(0, current.gems + (Number(amount) || 0)) });
+  }
   function setBest(game, score, profile = activeProfile()) {
     const current = getStats(profile);
     const bestGames = { ...(current.bestGames || {}) };
@@ -273,6 +279,15 @@
   function getBest(game, profile = activeProfile()) {
     const current = getStats(profile);
     return Number(current.bestGames?.[String(game)]) || 0;
+  }
+
+  function leaderboard(className = '') {
+    const wantedClass = String(className || '').trim();
+    return Object.values(readAll())
+      .filter(record => record && record.role !== 'guru' && record.name && (!wantedClass || String(record.className || '').trim() === wantedClass))
+      .map(record => ({ name: String(record.name), className: String(record.className || ''), xp: Math.max(0, Number(record.xp) || 0), score: Math.max(0, Number(record.score) || 0) }))
+      .sort((a,b) => b.xp-a.xp || b.score-a.score || a.name.localeCompare(b.name, 'id'))
+      .slice(0, 30);
   }
   function summary(profile = activeProfile()) {
     const s = getStats(profile);
@@ -285,6 +300,6 @@
   window.ShoroStudentStore = {
     PROFILE_KEY, RECORDS_KEY, normalizeEmail, activeProfile, identity,
     ensure, migrateLegacy, getStats, summary, update, setXP, addXP, recordAnswer,
-    addCoins, addStars, setBest, getBest, localDayKey, dayDistance, normalizeStreak, ACHIEVEMENTS
+    addCoins, addStars, addGems, leaderboard, setBest, getBest, localDayKey, dayDistance, normalizeStreak, ACHIEVEMENTS
   };
 })();

@@ -1,0 +1,77 @@
+PANDUAN PLAZA BELAJAR INTERAKTIF — SHOROFLAND
+================================================
+
+A. URUTAN BERANDA
+1. Login peran Siswa/Guru yang sudah ada tetap menjadi gerbang awal.
+2. Beranda menampilkan sapaan personal: "Halo, [Nama]!", avatar, ajakan petualangan, peran aktif, mode belajar, level, XP, skor, nilai, koin, permata, dan bintang.
+3. Tombol "Masuk ke Arena Game" membuka Arena yang sudah ada.
+4. Setelah profil dan statistik, tampil Plaza Belajar Virtual.
+5. Setelah plaza, tampil delapan kartu "Pilih Halaman Petualangan".
+
+B. PLAZA BELAJAR
+- Latar plaza dibuat sebagai ilustrasi SVG original: gedung Plaza Belajar, tenda kelas Wazan, papan kelas, air mancur, pepohonan, taman bunga, bangku, jalan setapak, lampu, pagar, dan gerbang.
+- Tombol hotspot pada gedung kiri membuka Shighat Match; area tenda/kelas dan papan Wazan membuka Wazan Jungle Adventure.
+- Panel "Area Tunggu Kelas" memberi konteks ruang tunggu.
+- Terdapat 12 karakter pendamping dengan nama: Zaid, Maryam, Fatimah, Aisyah, Bilal, Ali, Rafi, Salma, Nabila, Zakiyah, Hafiz, dan Guru Ahmad.
+- Delapan karakter memakai potongan sprite chibi dari gambar referensi yang diunggah; karakter lainnya dirender dengan avatar chibi Shorofland.
+- Semua karakter selain avatar akun aktif adalah NPC lokal. Mereka bukan pengguna online atau multiplayer sungguhan.
+- Ketuk NPC untuk melihat sapaan. Tombol emote menampilkan chat, senyum, jempol, dan lambaian.
+- Tombol "Daftar Siswa" membuka daftar 12 NPC pendamping.
+- Tombol "Buka Pintu" mengubah status gerbang terbuka/tertutup.
+- Tombol "Mulai Quiz" untuk akun Guru membuka Arena dalam mode proyektor pada permainan awal. Pada akun Siswa, tombol menampilkan pesan bahwa kuis kelas menunggu arahan guru.
+- Gerak avatar: klik area plaza, lalu gunakan tombol panah atau W/A/S/D. Pada HP gunakan D-pad.
+
+C. AVATAR STUDIO PLUS
+- Avatar Studio berada di Arena melalui menu Avatar Studio atau Inventori pada header beranda.
+- Tata letak terdiri dari tiga panel: preview avatar, koleksi item, dan inventori/outfit.
+- Kategori: baju, celana/rok, sepatu, jilbab atau rambut, topi/kopiah, tas, aksesori, kacamata, headset, dan warna.
+- Item terkunci menampilkan harga. Tombol Beli mengurangi koin pada profil yang sama; item yang dimiliki dapat dipakai atau dilepas.
+- Tersedia preview langsung, pilihan warna, random outfit, reset, dan tiga slot simpan outfit.
+- Kostum/avatar disimpan sebagai avatarCustom pada record ShoroStudentStore yang sama, bersama koin, XP, level, dan progres akun. Tidak dibuat wallet atau sistem profil terpisah.
+- Avatar renderer bersama digunakan oleh beranda/plaza dan Arena. Perubahan kostum tampil setelah pengguna kembali ke beranda atau memuat ulang halaman.
+
+D. HEADER DAN NAVIGASI
+Header berisi logo, avatar/nama, level/XP, koin, permata, Misi, Peringkat, Inventori, Pesan, Pengaturan, dan Keluar.
+- Misi membuka halaman streak yang sudah tersedia.
+- Peringkat menggunakan profil siswa yang tersimpan pada browser/perangkat ini. Ini bukan leaderboard online lintas perangkat.
+- Inventori membuka Avatar Studio.
+- Pesan adalah ruang sapaan latihan dengan NPC, bukan chat real-time antar pengguna.
+- Pengaturan menyediakan kontrol Musik ON/OFF.
+Navigasi samping plaza: Beranda, Arena Game, Kelas, Destinasi, dan Toko.
+
+E. DELAPAN HALAMAN PETUALANGAN
+1. Shighat Match — /arena/?launch=1#g0
+2. Shighat Express — /arena/?launch=1&portalExpress=1#sh1
+3. Wazan Puzzle — /arena/?launch=1#g1
+4. Tebak Bina’ — /arena/?launch=1#g2
+5. Word Builder — /arena/?launch=1#g3
+6. Wazan Explorer: Jungle Adventure — /arena/?launch=1#g4
+7. Dhamir Match — /arena/?launch=1#g6
+8. Arabic Movie Maker — /arena/?launch=1#movie-maker
+Kartu Shighat Match dan Shighat Express ditampilkan terpisah. Shighat Express juga tetap tersedia melalui alur Shighat Match.
+
+F. BATASAN TEKNIS YANG PERLU DIKETAHUI
+- Login email pada paket ini tetap menggunakan profil lokal browser yang sudah ada; email menjadi kunci profil, bukan verifikasi email/password online.
+- XP, koin, bintang, permata, item kostum, dan outfit tersimpan pada record lokal akun yang sama. Sinkronisasi antardevais membutuhkan Supabase Auth/database/RLS.
+- NPC dan pesan NPC adalah simulasi lokal. Belum ada multiplayer, chat online, atau daftar siswa real-time.
+- Peringkat lokal hanya menampilkan profil siswa yang tersimpan pada browser/perangkat yang sama.
+- Kuis Guru membuka permainan dalam mode proyektor. Kuis bersama real-time memerlukan backend sesi kelas/multiplayer.
+- Permata ditambahkan sebagai properti pada record siswa yang sama. Permata diberikan pada pencapaian tertentu; saldo profil lama otomatis dimulai dari 0 tanpa menghapus XP/koin/bintang yang sudah ada.
+
+G. FILE PENTING
+- index.html, portal.js, portal.css, plaza.css: beranda, header, kartu permainan, dan tampilan plaza.
+- plaza-world.js: gerak, NPC, emote, modal daftar siswa, gerbang, dan navigasi plaza.
+- assets/plaza/plaza-courtyard.svg: latar ilustrasi plaza original.
+- assets/plaza/characters/*.png: sprite karakter chibi dari referensi pengguna.
+- avatar-renderer.js: renderer avatar bersama untuk portal dan Arena.
+- arena/avatar-plus.js dan arena/avatar-plus.css: Avatar Studio Plus.
+- student-data.js: penyimpanan profil dan progres yang sama, termasuk item kostum, outfit, dan permata.
+
+H. CARA MENJALANKAN / DEPLOY
+Proyek ini berupa website statis HTML/CSS/JavaScript dan tidak memerlukan proses build npm.
+1. Ekstrak ZIP.
+2. Unggah seluruh isi ZIP ke root repository GitHub, bukan ZIP sebagai satu file.
+3. Pertahankan folder arena/, arena-gabungan/, dan assets/.
+4. Pada Vercel, gunakan deployment static tanpa build command khusus. Root directory adalah folder repository yang berisi index.html.
+5. Setelah deploy, buka website dan lakukan hard refresh (Ctrl+F5).
+6. Uji login, beranda, gerak plaza, daftar siswa, emote, tombol gerbang, delapan kartu, Avatar Studio, beli/pakai/lepas item, dan slot outfit.

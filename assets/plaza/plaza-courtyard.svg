@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820" role="img" aria-label="Plaza Belajar Shorofland dengan gedung, tenda kelas, taman, air mancur, jalan setapak dan gerbang">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a9d9c7"/><stop offset=".48" stop-color="#cce7c1"/><stop offset="1" stop-color="#85bd7e"/></linearGradient>
+  <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#8fc47f"/><stop offset="1" stop-color="#5c9d68"/></linearGradient>
+  <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#f5e8c8"/><stop offset="1" stop-color="#d7c49b"/></linearGradient>
+  <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#d79b5e"/><stop offset="1" stop-color="#995d38"/></linearGradient>
+  <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#815239"/><stop offset="1" stop-color="#4b382d"/></linearGradient>
+  <linearGradient id="tent" x2="0" y2="1"><stop stop-color="#ffe2a6"/><stop offset="1" stop-color="#e6b96e"/></linearGradient>
+  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#baf0eb"/><stop offset="1" stop-color="#4da6b4"/></linearGradient>
+  <pattern id="pavers" width="90" height="58" patternUnits="userSpaceOnUse"><path d="M0 2H88M2 2V28M45 2V28M88 2V28M-43 29H45M45 29H133M0 29V57M88 29V57" fill="none" stroke="#bda77c" stroke-width="3" opacity=".42"/><path d="M4 5H42M49 5H84M5 32H40M50 32H84" stroke="#fff5d8" stroke-width="2" opacity=".55"/></pattern>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <g id="tree"><path d="M49 113Q56 72 48 30" stroke="#785137" stroke-width="19" stroke-linecap="round" fill="none"/><path d="M49 65L20 37M51 51L81 23" stroke="#785137" stroke-width="10" stroke-linecap="round"/><g stroke="#39774c" stroke-width="3"><circle cx="20" cy="36" r="30" fill="#5eaa60"/><circle cx="48" cy="18" r="34" fill="#78bd65"/><circle cx="79" cy="33" r="30" fill="#4c9857"/><circle cx="49" cy="52" r="35" fill="#4d9957"/><circle cx="13" cy="60" r="20" fill="#72b967"/></g><g fill="#b9db7b"><circle cx="20" cy="24" r="7"/><circle cx="48" cy="6" r="7"/><circle cx="74" cy="22" r="6"/><circle cx="54" cy="43" r="8"/></g></g>
+  <g id="flower"><path d="M0 20V0" stroke="#377c4b" stroke-width="4"/><circle cx="0" cy="-3" r="6" fill="#f4c35e"/><g fill="#f3a7a5"><ellipse cx="0" cy="-14" rx="6" ry="9"/><ellipse cx="11" cy="-3" rx="6" ry="9" transform="rotate(90 11 -3)"/><ellipse cx="0" cy="8" rx="6" ry="9"/><ellipse cx="-11" cy="-3" rx="6" ry="9" transform="rotate(90 -11 -3)"/></g></g>
+ </defs>
+ <rect width="1400" height="820" fill="url(#sky)"/>
+ <path d="M0 240Q160 100 300 210T610 170T940 205T1400 160V820H0Z" fill="#8abf83" opacity=".62"/>
+ <path d="M0 330Q180 220 360 300T710 265T1070 300T1400 245V820H0Z" fill="url(#grass)"/>
+ <path d="M0 0H1400V115Q1220 150 1050 110T690 125T350 112T0 145Z" fill="#4f9257" opacity=".25"/>
+ <!-- surrounding foliage -->
+ <g opacity=".98"><use href="#tree" x="-15" y="20" transform="translate(-10 10) scale(1.35)"/><use href="#tree" transform="translate(250 -30) scale(1.15)"/><use href="#tree" transform="translate(1040 -28) scale(1.18)"/><use href="#tree" transform="translate(1290 38) scale(1.35)"/><use href="#tree" transform="translate(10 500) scale(1.05)"/><use href="#tree" transform="translate(1260 470) scale(1.12)"/></g>
+ <!-- far garden beds -->
+ <path d="M0 330Q180 275 350 325L365 385Q180 355 0 405Z" fill="#3f8854" opacity=".65"/><path d="M1030 310Q1220 270 1400 325V410Q1210 360 1020 390Z" fill="#3e8651" opacity=".7"/>
+ <!-- plaza floor and curving paths -->
+ <path d="M245 220Q490 160 720 220T1160 235Q1320 390 1185 585Q1030 730 690 690Q330 725 180 570Q80 390 245 220Z" fill="url(#stone)" stroke="#b9a477" stroke-width="12"/>
+ <path d="M245 220Q490 160 720 220T1160 235Q1320 390 1185 585Q1030 730 690 690Q330 725 180 570Q80 390 245 220Z" fill="url(#pavers)" opacity=".8"/>
+ <path d="M410 0Q470 130 600 205Q690 280 680 410Q670 520 770 640L900 820H540Q575 700 545 590Q510 470 520 360Q520 240 360 145Z" fill="#e8d7ad" opacity=".92"/>
+ <path d="M405 0Q468 125 600 205Q695 286 682 414Q672 525 773 640" fill="none" stroke="#c7b185" stroke-width="8" stroke-dasharray="3 16" opacity=".7"/>
+ <!-- left Plaza building -->
+ <ellipse cx="220" cy="400" rx="205" ry="35" fill="#244f3a" opacity=".22" filter="url(#shadow)"/>
+ <g transform="translate(55 145)">
+  <rect x="15" y="78" width="310" height="260" rx="13" fill="#8b5737"/>
+  <rect x="28" y="95" width="284" height="236" rx="8" fill="url(#wood)" stroke="#f0c78b" stroke-width="8"/>
+  <path d="M-5 112L170 0L348 112L326 142L170 47L17 142Z" fill="url(#roof)" stroke="#5a3e2d" stroke-width="9"/>
+  <path d="M21 112L170 31L323 112" fill="none" stroke="#d8a46d" stroke-width="8"/>
+  <rect x="119" y="169" width="103" height="169" rx="48" fill="#51392e" stroke="#e6c28a" stroke-width="8"/>
+  <circle cx="202" cy="252" r="5" fill="#e9c27a"/>
+  <rect x="43" y="161" width="54" height="86" rx="26" fill="#bde2e5" stroke="#fff0d1" stroke-width="8"/>
+  <path d="M70 166V242M48 205H92" stroke="#fff7de" stroke-width="4" opacity=".7"/>
+  <rect x="242" y="161" width="54" height="86" rx="26" fill="#bde2e5" stroke="#fff0d1" stroke-width="8"/>
+  <path d="M269 166V242M247 205H291" stroke="#fff7de" stroke-width="4" opacity=".7"/>
+  <rect x="76" y="100" width="190" height="52" rx="9" fill="#f8e8bd" stroke="#a47a43" stroke-width="5"/>
+  <text x="171" y="122" text-anchor="middle" font-size="17" font-weight="900" fill="#1c4939" font-family="Georgia,serif">سَاحَةُ التَّعَلُّمِ</text>
+  <text x="171" y="141" text-anchor="middle" font-size="13" font-weight="800" fill="#795633" font-family="Arial,sans-serif">PLAZA BELAJAR</text>
+  <path d="M28 332H312" stroke="#6b452f" stroke-width="14"/>
+  <path d="M12 341H329" stroke="#e8c58c" stroke-width="5"/>
+  <g fill="#d9b37b" opacity=".7"><circle cx="39" cy="281" r="5"/><circle cx="292" cy="281" r="5"/><circle cx="171" cy="318" r="4"/></g>
+ </g>
+ <!-- right class tent -->
+ <ellipse cx="1195" cy="425" rx="185" ry="31" fill="#254f38" opacity=".22" filter="url(#shadow)"/>
+ <g transform="translate(1000 160)">
+  <path d="M25 132L170 5L320 132L303 288H44Z" fill="#f5dfad" stroke="#a97c4c" stroke-width="8"/>
+  <path d="M0 134L169 0L340 134L302 154L170 51L38 154Z" fill="#b85d4c" stroke="#744537" stroke-width="8"/>
+  <path d="M40 116L169 30L300 116L279 145L169 72L61 145Z" fill="#f1c77e"/>
+  <path d="M40 145L80 145L66 288H42Z" fill="#d86e56"/><path d="M122 145H166L170 288H116Z" fill="#f4d08b"/><path d="M205 145H249L284 288H238Z" fill="#d86e56"/>
+  <rect x="100" y="179" width="142" height="79" rx="10" fill="#fff4d4" stroke="#a47b48" stroke-width="5"/>
+  <text x="171" y="208" text-anchor="middle" font-size="18" font-weight="900" fill="#1e503e" font-family="Arial,sans-serif">KELAS WAZAN</text>
+  <text x="171" y="234" text-anchor="middle" font-size="16" font-weight="800" fill="#8c6139" font-family="Arial,sans-serif">ENAM BAB</text>
+  <path d="M55 288V311M286 288V311" stroke="#714d36" stroke-width="9" stroke-linecap="round"/>
+  <path d="M26 315H317" stroke="#855638" stroke-width="11" stroke-linecap="round"/>
+ </g>
+ <!-- garden hedges -->
+ <g fill="#3c8551" stroke="#2f7146" stroke-width="5"><ellipse cx="365" cy="240" rx="75" ry="31"/><ellipse cx="1040" cy="250" rx="74" ry="31"/><ellipse cx="1250" cy="590" rx="100" ry="38"/><ellipse cx="245" cy="600" rx="95" ry="36"/></g>
+ <g fill="#83bf6a"><circle cx="322" cy="226" r="15"/><circle cx="375" cy="215" r="19"/><circle cx="410" cy="233" r="14"/><circle cx="1000" cy="237" r="17"/><circle cx="1050" cy="222" r="20"/><circle cx="1092" cy="244" r="13"/><circle cx="1210" cy="573" r="18"/><circle cx="1262" cy="565" r="19"/><circle cx="1300" cy="587" r="15"/></g>
+ <!-- fountain lower left -->
+ <ellipse cx="195" cy="650" rx="118" ry="24" fill="#214b39" opacity=".22" filter="url(#shadow)"/>
+ <g transform="translate(95 520)">
+  <ellipse cx="100" cy="140" rx="105" ry="42" fill="#9a7b50" stroke="#6c573b" stroke-width="8"/>
+  <ellipse cx="100" cy="126" rx="96" ry="36" fill="#f2e3bd" stroke="#c6aa76" stroke-width="7"/>
+  <ellipse cx="100" cy="124" rx="77" ry="26" fill="url(#water)" stroke="#6eb7ba" stroke-width="6"/>
+  <ellipse cx="100" cy="123" rx="44" ry="15" fill="none" stroke="#e9ffff" stroke-width="4" opacity=".9"/>
+  <path d="M100 118Q83 79 100 43Q117 78 100 118Z" fill="#a8e6eb" stroke="#fff" stroke-width="3"/>
+  <path d="M100 47Q77 27 87 4Q112 18 100 47Z" fill="#d5fbf5"/>
+  <circle cx="100" cy="121" r="12" fill="#d9f9f5"/>
+  <path d="M62 128Q100 143 138 128" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
+ </g>
+ <!-- benches -->
+ <g transform="translate(320 590)"><path d="M0 0H125V22H0Z" fill="#b77843" stroke="#71492e" stroke-width="5"/><path d="M0 -24H125V-2H0Z" fill="#d69a5c" stroke="#71492e" stroke-width="5"/><path d="M17 22V55M108 22V55" stroke="#68462f" stroke-width="10"/></g>
+ <g transform="translate(1065 570)"><path d="M0 0H120V22H0Z" fill="#b77843" stroke="#71492e" stroke-width="5"/><path d="M0 -24H120V-2H0Z" fill="#d69a5c" stroke="#71492e" stroke-width="5"/><path d="M16 22V54M104 22V54" stroke="#68462f" stroke-width="10"/></g>
+ <!-- signpost -->
+ <g transform="translate(1270 465)"><path d="M35 55V190" stroke="#765139" stroke-width="14"/><path d="M0 25H110L95 72H-15Z" fill="#dca85d" stroke="#795335" stroke-width="7"/><text x="48" y="54" text-anchor="middle" font-size="16" font-weight="900" fill="#244b3b" font-family="Arial,sans-serif">ARENA →</text></g>
+ <!-- flower beds -->
+ <g transform="translate(400 715)"><use href="#flower"/><use href="#flower" x="38" y="4"/><use href="#flower" x="76" y="0"/><use href="#flower" x="115" y="5"/><use href="#flower" x="152" y="-1"/></g>
+ <g transform="translate(950 710)"><use href="#flower"/><use href="#flower" x="38" y="4"/><use href="#flower" x="76" y="0"/><use href="#flower" x="115" y="5"/><use href="#flower" x="152" y="-1"/></g>
+ <!-- gate and fence at bottom -->
+ <g transform="translate(370 690)">
+  <path d="M-280 65H0M660 65H1000" stroke="#b8a27a" stroke-width="17" stroke-linecap="round"/>
+  <path d="M-260 28V92M-215 28V92M-170 28V92M-125 28V92M-80 28V92M-35 28V92M700 28V92M745 28V92M790 28V92M835 28V92M880 28V92M925 28V92" stroke="#f6edd8" stroke-width="13" stroke-linecap="round"/>
+  <path d="M-280 38H-5M665 38H1000" stroke="#e8d9b8" stroke-width="11"/>
+  <path d="M-280 87H-5M665 87H1000" stroke="#987a51" stroke-width="9"/>
+  <rect x="-8" y="7" width="680" height="106" rx="22" fill="#765038" stroke="#4d3b2d" stroke-width="8"/>
+  <rect x="8" y="20" width="648" height="83" rx="17" fill="#a66c3e" stroke="#e4bd79" stroke-width="6"/>
+  <path d="M35 37H625" stroke="#f2d89d" stroke-width="4" opacity=".7"/>
+  <path d="M38 103V10M626 103V10" stroke="#6c4931" stroke-width="9"/>
+  <rect x="220" y="27" width="220" height="64" rx="12" fill="#315f48" stroke="#e9cb83" stroke-width="5"/>
+  <text x="330" y="55" text-anchor="middle" font-size="20" font-weight="900" fill="#fff2ce" font-family="Arial,sans-serif">GERBANG PLAZA</text>
+  <text x="330" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#f5d99a" font-family="Arial,sans-serif">SHOROF LAND</text>
+  <g transform="translate(165 -10)"><rect x="0" y="0" width="18" height="35" rx="4" fill="#344f53"/><path d="M9 0L9 -24" stroke="#745037" stroke-width="5"/><circle cx="9" cy="-28" r="13" fill="#ffe6a0" stroke="#a98147" stroke-width="4"/></g>
+  <g transform="translate(485 -10)"><rect x="0" y="0" width="18" height="35" rx="4" fill="#344f53"/><path d="M9 0L9 -24" stroke="#745037" stroke-width="5"/><circle cx="9" cy="-28" r="13" fill="#ffe6a0" stroke="#a98147" stroke-width="4"/></g>
+ </g>
+ <!-- small stepping stones -->
+ <g fill="#e5d8b7" stroke="#bba67e" stroke-width="4"><ellipse cx="545" cy="600" rx="31" ry="15"/><ellipse cx="600" cy="620" rx="29" ry="14"/><ellipse cx="660" cy="637" rx="31" ry="15"/><ellipse cx="720" cy="649" rx="30" ry="14"/><ellipse cx="780" cy="650" rx="32" ry="15"/></g>
+ <!-- small lanterns -->
+ <g transform="translate(520 540)"><path d="M0 0V55" stroke="#76533a" stroke-width="6"/><rect x="-13" y="-22" width="26" height="34" rx="6" fill="#34564c" stroke="#d8b779" stroke-width="4"/><path d="M-17 -23L0 -40L17 -23Z" fill="#b7894c"/><circle cy="-6" r="6" fill="#ffe9a6"/></g>
+ <g transform="translate(885 545)"><path d="M0 0V55" stroke="#76533a" stroke-width="6"/><rect x="-13" y="-22" width="26" height="34" rx="6" fill="#34564c" stroke="#d8b779" stroke-width="4"/><path d="M-17 -23L0 -40L17 -23Z" fill="#b7894c"/><circle cy="-6" r="6" fill="#ffe9a6"/></g>
+</svg>

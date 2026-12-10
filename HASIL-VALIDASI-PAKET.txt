@@ -1,33 +1,42 @@
-HASIL VALIDASI SHOROF LAND — KONTROL MUSIK, STREAK, DAN APRESIASI
-==================================================================
+HASIL VALIDASI SHOROFLAND — PLAZA BELAJAR & AVATAR STUDIO PLUS
+================================================================
 
 Basis proyek:
-ShorofLand_Audio_MP3_MovieMaker_FishingFix.zip
+ShorofLand_Streak_Music_Control_Student_Rewards.zip (ZIP terakhir yang tersedia pada percakapan), ditambah folder hasil ekstraksi yang memuat draft awal Plaza Belajar.
 
-Integritas proyek:
-- Seluruh 73 file dari ZIP basis dipertahankan.
-- Ditambahkan 4 file pendukung: engagement.css, PANDUAN-STREAK-APRESIASI.txt, CATATAN-PERUBAHAN-STREAK-AUDIO.txt, dan PANDUAN-FITUR-STREAK-MUSIK.txt.
-- Total isi paket: 77 file.
-- Empat MP3 pengguna dan seluruh permainan/aset versi basis tetap disertakan.
+Integritas file:
+- Seluruh 77 file dari ZIP basis dipertahankan; tidak ada file basis yang hilang.
+- Ditambahkan 14 file: panduan/catatan plaza, 8 sprite karakter chibi, ilustrasi SVG plaza, avatar-renderer.js, plaza-world.js, dan plaza.css.
+- Total paket kerja: 91 file.
+- Tidak ada folder node_modules atau .git.
+- Empat file MP3, seluruh permainan, folder arena-gabungan, dan aset lama tetap disertakan.
 
-Perubahan yang diterapkan:
-1. Tombol Musik ON/OFF mengambang tersedia di halaman utama dan Arena Game. Preferensi tersimpan di localStorage dan berlaku saat navigasi. Efek suara benar/salah tetap berjalan terpisah dari musik latar.
-2. Halaman Streak dapat dibuka dari navigasi Beranda atau chip api di Arena. Menampilkan streak saat ini, rekor terbaik, kalender aktivitas 28 hari, target berikutnya, dan koleksi lencana.
-3. Aktivitas harian dicatat saat siswa menjawab minimal satu soal dalam satu hari kalender. Jawaban benar maupun salah dihitung sebagai aktivitas mengerjakan soal. Melewatkan satu hari penuh memadamkan streak saat ini; rekor terbaik tetap tersimpan.
-4. Soal pertama setiap hari memberi +5 koin dan +1 bintang. Lencana Langkah Pertama, streak 3/7/14/30 hari, dan 10/25/50 jawaban benar ditambahkan. Lencana milestone memberi bonus koin/bintang.
-5. Notifikasi apresiasi dan animasi muncul saat misi harian pertama atau pencapaian baru terbuka.
-6. Semua file audio MP3, perbaikan Shighat Fishing, Shighat Match, dan Arabic Movie Maker dari basis dipertahankan.
+Perubahan utama:
+1. Beranda personal dengan avatar, XP, level, skor, nilai, peran, mode belajar, koin, permata, dan bintang.
+2. Header HUD dengan Misi, Peringkat, Inventori, Pesan, Pengaturan, dan Keluar.
+3. Plaza Belajar original SVG dengan gedung, tenda kelas Wazan, papan informasi, air mancur, taman, bangku, jalan setapak, lampu, pagar, dan gerbang.
+4. Dua belas karakter pendamping (NPC) dengan nama; karakter dapat disapa dan diberi emote.
+5. Gerak avatar empat arah melalui panah/WASD/D-pad, beserta animasi idle/berjalan.
+6. Tombol Daftar Siswa, Mulai Quiz, Buka Pintu, hotspot gedung/kelas/papan Wazan, dan navigasi plaza.
+7. Delapan kartu petualangan tetap ditampilkan terpisah dan terhubung ke rute permainan yang ada.
+8. Avatar Studio tiga panel dengan kategori kostum, warna, pembelian koin, inventori, pakai/lepas, random outfit, reset, dan tiga slot outfit.
+9. Avatar renderer bersama digunakan portal dan Arena.
+10. student-data.js menambah gems, ownedAvatarItems, avatarOutfits, dan leaderboard lokal tanpa mengganti key profil/progres lama.
 
-Validasi teknis:
-- Semua file JavaScript paket lolos node --check.
-- File HTML root dan Arena berhasil diparse.
-- Referensi engagement.css, audio-manager.js, student-data.js, dan global-audio.js terpasang pada halaman yang sesuai.
-- Uji logika store: aktivitas hari pertama, penghindaran bonus ganda pada hari yang sama, kenaikan streak hari berurutan, streak padam setelah satu hari terlewat, dan mulai ulang streak berhasil.
-- Uji lencana: streak 3 hari, 10 jawaban benar, serta bonus koin/bintang berhasil.
-- Pemeriksaan integritas arsip ZIP hasil dilakukan setelah pembuatan.
+Validasi teknis yang berhasil:
+- Seluruh file JavaScript lolos `node --check`.
+- Enam file HTML berhasil diparse.
+- Empat belas file CSS lolos pemeriksaan keseimbangan kurung kurawal.
+- Referensi script/style lokal pada index.html dan arena/index.html ditemukan.
+- Delapan sprite NPC yang dipanggil portal.js tersedia.
+- Ilustrasi plaza SVG berhasil dirender ke PNG melalui CairoSVG.
+- Uji logika ShoroStudentStore berhasil: pemisahan dua profil email, hadiah misi harian, hadiah permata milestone, penyimpanan outfit, leaderboard lokal, dan penggabungan record lama tanpa menghilangkan XP/koin/bintang.
+- Seluruh file dari ZIP basis dibandingkan dengan paket kerja; tidak ada yang hilang.
 
-Batasan:
-- Pengujian sintaks dan logika dilakukan lokal; deployment Vercel dan pemutaran audio pada perangkat pengguna belum diuji.
-- Musik dimulai setelah interaksi pertama sesuai kebijakan autoplay browser.
-- Streak, lencana, dan hadiah tersimpan per profil pada browser/perangkat lokal. Sinkronisasi lintas perangkat memerlukan Supabase Auth, database, dan Row Level Security.
-- ZIP tidak mengubah website online secara langsung. Perubahan aktif setelah isi ZIP diunggah ke GitHub dan deployment Vercel berhasil.
+Batasan validasi:
+- Browser automation pada lingkungan kerja diblokir oleh kebijakan runtime (`ERR_BLOCKED_BY_ADMINISTRATOR`), sehingga klik/animasi perlu diuji sekali lagi setelah ZIP dipasang di GitHub/Vercel.
+- Proyek berupa website statis HTML/CSS/JavaScript dan tidak memiliki package.json/build script; tidak ada langkah npm build yang diperlukan.
+- Deployment ke Vercel tidak dilakukan dari sini dan website online tidak diubah langsung.
+- Login email tetap profil lokal browser, bukan autentikasi online terverifikasi.
+- NPC, daftar siswa pendamping, dan pesan adalah simulasi lokal; belum ada multiplayer/chat real-time.
+- Peringkat membaca profil pada perangkat yang sama. Sinkronisasi lintas perangkat memerlukan Supabase Auth/database/RLS.

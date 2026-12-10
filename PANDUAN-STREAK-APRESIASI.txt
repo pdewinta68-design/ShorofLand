@@ -5,7 +5,7 @@ PANDUAN STREAK HARIAN DAN APRESIASI SISWA
 2. Menjawab minimal satu soal dalam satu hari kalender akan menyalakan api streak hari itu. Jawaban benar maupun salah tetap dihitung sebagai aktivitas mengerjakan soal.
 3. Jika siswa mengerjakan soal pada hari berikutnya, streak bertambah satu hari. Jika melewatkan satu hari kalender penuh, streak saat ini padam dan dimulai kembali dari 1 ketika siswa menjawab soal lagi. Rekor terbaik tetap tersimpan.
 4. Setiap hari saat soal pertama dikerjakan, siswa mendapat +5 koin dan +1 bintang. Bonus harian hanya diberikan sekali per hari.
-5. Lencana pencapaian: Langkah Pertama; streak 3, 7, 14, dan 30 hari; serta 10, 25, dan 50 jawaban benar. Lencana milestone memberi bonus koin/bintang sesuai detail di halaman Streak.
+5. Lencana pencapaian: Langkah Pertama; streak 3, 7, 14, dan 30 hari; serta 10, 25, dan 50 jawaban benar. Lencana milestone memberi bonus koin/bintang; pencapaian tertentu juga memberi permata.
 6. Halaman Streak dapat dibuka dari navigasi Beranda atau tombol api di Arena Game. Kalender menampilkan 28 hari terakhir.
 7. Data disimpan pada localStorage per profil di browser/perangkat yang digunakan. Versi ini tidak menyinkronkan streak antarperangkat; sinkronisasi memerlukan Supabase Auth + database + Row Level Security.
 

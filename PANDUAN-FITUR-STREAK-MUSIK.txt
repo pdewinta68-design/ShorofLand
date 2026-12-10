@@ -14,6 +14,6 @@ STREAK
 - Jika satu hari penuh terlewat, streak saat ini menjadi 0. Kerjakan satu soal lagi untuk memulai streak baru.
 
 APRESIASI
-- Soal pertama yang dikerjakan setiap hari memberi +5 koin dan +1 bintang.
+- Soal pertama yang dikerjakan setiap hari memberi +5 koin dan +1 bintang. Pencapaian milestone tertentu juga memberi permata.
 - Lencana muncul saat mencapai target pertama, 3/7/14/30 hari streak, dan 10/25/50 jawaban benar.
 - Notifikasi apresiasi tampil di Arena Game setelah misi harian atau lencana tercapai.

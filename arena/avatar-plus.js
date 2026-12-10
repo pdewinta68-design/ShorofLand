@@ -1,32 +1,209 @@
-/* Custom player avatar, independent from instructional NPCs. */
-(()=>{
- const profile=window.SHOROF_PROFILE||(()=>{try{return JSON.parse(localStorage.getItem('shorofland-profile-v1')||'null')}catch{return null}})();
- const key='shorof-avatar-custom-v2:'+encodeURIComponent(String(profile?.email||'guest').trim().toLowerCase());
- const profileStats=window.ShoroStudentStore?.getStats(profile)||{};
- const options={shirt:['Kaos','Kemeja','Hoodie','Tunik'],pants:['Celana lurus','Jogger','Celana lebar','Jeans'],shoes:['Sneaker','Sepatu formal','Boot'],hair:['Rapi','Belah samping','Ikal','Poni'],hijab:['Segi empat','Pashmina','Khimar'],accessory:['Tanpa aksesori','Kacamata','Tas','Headset','Topi','Bunga']};
- const colorNames=['Hijau','Biru','Terakota','Ungu','Emas','Toska','Merah muda','Zaitun','Hitam','Krem'];
- const colors=[...palette,'#34404b','#f0e0bf'];
- const defaults={shirt:0,pants:0,shoes:0,hair:0,hijab:0,accessory:0,shirtColor:outfit%8,pantsColor:8,shoesColor:8,hairColor:8,hijabColor:2,accessoryColor:4,name:''};
- let saved={};try{saved=profileStats.avatarCustom||JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
- let cfg={...defaults};for(const k of Object.keys(defaults)){if(k==='name'){if(typeof saved[k]==='string')cfg[k]=saved[k].slice(0,24);continue}const limit=k.endsWith('Color')?colors.length:options[k].length;if(Number.isInteger(saved[k])&&saved[k]>=0&&saved[k]<limit)cfg[k]=saved[k]}
- if(!roster.includes(avatar))avatar='Zaid';
- const previousPerson=person;
- const female=()=>roster.indexOf(avatar)%2===1;
- const label=()=>cfg.name.trim()||avatar;
- function save(){try{localStorage.setItem(key,JSON.stringify(cfg));localStorage.setItem('shorof-avatar',avatar);localStorage.setItem('shorof-outfit',Math.min(cfg.shirtColor,7));if(window.ShoroStudentStore&&profile)window.ShoroStudentStore.update(profile,{avatar,avatarCustom:cfg})}catch{}}
- function svg(mood='idle',walking=false){const girl=female(),skin=['#f1c5a0','#d9a47d','#b77e56','#edbc98'][Math.floor(roster.indexOf(avatar)/2)%4],c=colors[cfg.shirtColor],p=colors[cfg.pantsColor],shoe=colors[cfg.shoesColor],h=colors[cfg.hairColor],j=colors[cfg.hijabColor],a=colors[cfg.accessoryColor];
- const hair=[`<path d="M32 36Q27 8 60 8Q92 8 89 36L78 25 41 27Z" fill="${h}"/>`,`<path d="M30 38Q25 8 65 8Q94 10 90 39L76 20Q55 37 30 38" fill="${h}"/>`,`<g fill="${h}">${[34,45,56,68,80,87].map((x,i)=>`<circle cx="${x}" cy="${22+Math.abs(i-2.5)*3}" r="13"/>`).join('')}</g>`,`<path d="M29 42Q22 7 60 7Q99 8 91 40L72 28 61 42 54 27 38 41Z" fill="${h}"/>`][cfg.hair];
- const hijab=[`<path d="M25 51Q20 8 60 7Q100 8 95 51L102 85 60 99 18 85Z" fill="${j}"/>`,`<path d="M24 50Q21 7 60 7Q99 8 96 50L98 117 65 108 25 85Z" fill="${j}"/>`,`<path d="M24 50Q21 7 60 7Q99 8 96 50L112 107Q60 126 8 107Z" fill="${j}"/>`][cfg.hijab];
- const top=[`M34 80Q60 67 86 80L88 116H32Z`,`M34 80L48 73 60 84 72 73 86 80 88 116H32Z`,`M32 80Q60 65 88 80L91 118H29Z`,`M35 79Q60 70 85 79L94 128H26Z`][cfg.shirt];
- const legWidth=[14,11,19,15][cfg.pants],shoeH=[7,5,13][cfg.shoes];
- const legs=[44,76].map((x,i)=>`<g class="av-leg av-leg-${i}"><path d="M${x} 112L${x} 137" stroke="${p}" stroke-width="${legWidth}" stroke-linecap="round"/><rect x="${x-10}" y="${140-shoeH}" width="22" height="${shoeH+3}" rx="4" fill="${shoe}"/><path d="M${x-9} 143h20" stroke="#fff" stroke-opacity=".75" stroke-width="2"/></g>`).join('');
- const accessory=['',`<g stroke="${a}" stroke-width="3" fill="none"><rect x="37" y="45" width="19" height="15" rx="5"/><rect x="64" y="45" width="19" height="15" rx="5"/><path d="M56 51h8"/></g>`,`<path d="M40 78L83 112" stroke="${a}" stroke-width="5"/><rect x="72" y="102" width="24" height="22" rx="5" fill="${a}"/>`,`<path d="M29 49Q29 6 60 6Q91 6 91 49" stroke="${a}" stroke-width="5" fill="none"/><rect x="24" y="43" width="9" height="21" rx="4" fill="${a}"/><rect x="87" y="43" width="9" height="21" rx="4" fill="${a}"/>`,`<path d="M25 30Q26 4 60 4Q94 4 95 30Z" fill="${a}"/><path d="M21 30h79" stroke="${a}" stroke-width="6" stroke-linecap="round"/>`,`<g fill="${a}">${[0,72,144,216,288].map(t=>`<ellipse cx="84" cy="20" rx="4" ry="9" transform="rotate(${t} 84 27)"/>`).join('')}<circle cx="84" cy="27" r="4" fill="#fff4bd"/></g>`][cfg.accessory];
- return `<svg class="person av-custom ${walking?'av-walking':''} ${esc(mood)}" viewBox="0 0 120 152" role="img" aria-label="Avatar ${esc(label())}"><ellipse cx="60" cy="146" rx="37" ry="4" fill="#274c3c" opacity=".17"/>${legs}<path d="${top}" fill="${c}"/><path d="M35 83L20 106M85 83L100 106" stroke="${c}" stroke-width="14" stroke-linecap="round"/><circle cx="19" cy="108" r="7" fill="${skin}"/><circle cx="101" cy="108" r="7" fill="${skin}"/>${girl?hijab:''}<ellipse cx="60" cy="46" rx="29" ry="32" fill="${skin}"/>${girl?'':hair}<circle cx="48" cy="49" r="3.5" fill="#263934"/><circle cx="72" cy="49" r="3.5" fill="#263934"/><circle cx="40" cy="59" r="5" fill="#ee9f96" opacity=".55"/><circle cx="80" cy="59" r="5" fill="#ee9f96" opacity=".55"/><path d="${mood==='bad'?'M53 65Q60 58 67 65':'M52 61Q60 69 68 61'}" stroke="#874e43" stroke-width="2.7" fill="none" stroke-linecap="round"/>${cfg.shirt===1?'<path d="M60 84v30" stroke="#fff" stroke-opacity=".6"/><circle cx="63" cy="94" r="1.5" fill="white"/>':cfg.shirt===2?'<path d="M48 82L54 98M72 82L66 98M45 109h30" stroke="#fff" stroke-opacity=".65" stroke-width="2"/>':''}${accessory}</svg>`}
- person=function(role=0,mood='idle',who=avatar){return who===avatar?svg(mood):previousPerson(role,mood,who)};
- function update(){const preview=document.querySelector('#av-preview');if(preview)preview.innerHTML=svg('idle',true);const n=document.querySelector('#av-preview-name');if(n)n.textContent=label();const greeting=main.querySelector('.avatar-picker strong');if(greeting)greeting.textContent='Halo, '+label()+'!'}
- function selects(k,title){return `<label>${title}<select data-av-option="${k}">${options[k].map((x,i)=>`<option value="${i}" ${i===cfg[k]?'selected':''}>${x}</option>`).join('')}</select></label>`}
- function swatch(k,title){return `<label>${title}<select data-av-option="${k}">${colorNames.map((x,i)=>`<option value="${i}" ${i===cfg[k]?'selected':''}>${x}</option>`).join('')}</select></label>`}
- avatarStudio=function(){main.innerHTML=`<section class="hero"><small>SHOROF LAND • KARAKTER 2D</small><h1>Avatar Studio</h1><p>Pilih karakter, nama, model baju, celana, sepatu, rambut atau jilbab, warna, dan aksesori. Avatar menjadi pion pada petualangan.</p></section><section class="panel av-studio"><div class="av-preview-card"><div id="av-preview">${svg('idle',true)}</div><h2 id="av-preview-name">${esc(label())}</h2><small>${female()?'Akhwat':'Ikhwan'}</small></div><div class="av-editor"><label>Nama panggilan (opsional)<input id="av-custom-name" maxlength="24" value="${esc(cfg.name)}" placeholder="${esc(avatar)}"></label><label>Karakter<select id="av-character">${roster.map((w,i)=>`<option value="${w}" ${w===avatar?'selected':''}>${w} — ${i%2?'Akhwat':'Ikhwan'}</option>`).join('')}</select></label><div class="av-options">${selects('shirt','Model baju')}${swatch('shirtColor','Warna baju')}${selects('pants','Model celana')}${swatch('pantsColor','Warna celana')}${selects('shoes','Model sepatu')}${swatch('shoesColor','Warna sepatu')}${female()?selects('hijab','Model jilbab')+swatch('hijabColor','Warna jilbab'):selects('hair','Model rambut')+swatch('hairColor','Warna rambut')}${selects('accessory','Aksesori')}${swatch('accessoryColor','Warna aksesori')}</div><p class="status" id="av-save-status" role="status">Pilihan tersimpan otomatis di browser.</p><button onclick="location.hash=''">Selesai & kembali ke arena</button><button class="alt" id="av-reset">Reset kostum</button></div></section>`;
- document.getElementById('av-character').onchange=e=>{avatar=e.target.value;cfg.name='';save();avatarStudio();update()};document.getElementById('av-custom-name').oninput=e=>{cfg.name=e.target.value.slice(0,24);save();update()};main.querySelectorAll('[data-av-option]').forEach(el=>el.onchange=e=>{cfg[e.target.dataset.avOption]=Number(e.target.value);save();update()});document.getElementById('av-reset').onclick=()=>{cfg={...defaults};save();avatarStudio();update()};update()};
- window.addEventListener('hashchange',update);update();if(location.hash==='#avatars')avatarStudio();
+/* Avatar Studio Plus — per-student costume inventory and shared avatar rendering. */
+(() => {
+  'use strict';
+  const profile = window.SHOROF_PROFILE || (() => { try { return JSON.parse(localStorage.getItem('shorofland-profile-v1') || 'null'); } catch (_) { return null; } })();
+  const key = 'shorof-avatar-custom-v2:' + encodeURIComponent(String(profile?.email || 'guest').trim().toLowerCase());
+  const stats = window.ShoroStudentStore?.getStats(profile) || {};
+  const colors = ['#44866b','#416c9d','#bf7750','#8b78ad','#c68a43','#267b83','#a64e68','#657b39','#34404b','#f0e0bf'];
+  const colorNames = ['Hijau','Biru','Terakota','Ungu','Emas','Toska','Merah muda','Zaitun','Hitam','Krem'];
+  const defaults = { shirt:0,pants:0,shoes:0,hair:0,hijab:0,accessory:0,cap:1,bag:0,glasses:0,headset:0,shirtColor:0,pantsColor:8,shoesColor:8,hairColor:8,hijabColor:2,accessoryColor:4,name:'' };
+  const catalog = {
+    shirt:[
+      {name:'Baju koko dasar',emoji:'👕',price:0},{name:'Koko motif',emoji:'🥻',price:18},{name:'Hoodie santai',emoji:'🧥',price:25},{name:'Tunik panjang',emoji:'👚',price:22,gender:'female'}
+    ],
+    pants:[
+      {name:'Celana lurus',emoji:'👖',price:0},{name:'Jogger',emoji:'👖',price:15},{name:'Rok panjang',emoji:'🩳',price:20,gender:'female'},{name:'Celana lebar',emoji:'👖',price:20}
+    ],
+    shoes:[
+      {name:'Sneaker',emoji:'👟',price:0},{name:'Sepatu formal',emoji:'👞',price:18},{name:'Boot',emoji:'🥾',price:25}
+    ],
+    hijab:[
+      {name:'Jilbab segi empat',emoji:'🧕',price:0,gender:'female'},{name:'Pashmina',emoji:'🧕',price:18,gender:'female'},{name:'Khimar',emoji:'🧕',price:25,gender:'female'}
+    ],
+    hair:[
+      {name:'Rambut rapi',emoji:'💇',price:0,gender:'male'},{name:'Belah samping',emoji:'💇',price:15,gender:'male'},{name:'Rambut ikal',emoji:'💇',price:20,gender:'male'},{name:'Poni',emoji:'💇',price:18,gender:'male'}
+    ],
+    cap:[
+      {name:'Tanpa kopiah',emoji:'',price:0,gender:'male'},{name:'Kopiah putih',emoji:'🕌',price:0,gender:'male'},{name:'Kopiah hitam',emoji:'🧢',price:15,gender:'male'},{name:'Topi kasual',emoji:'🧢',price:20,gender:'male'}
+    ],
+    bag:[
+      {name:'Tanpa tas',emoji:'',price:0},{name:'Tas ransel',emoji:'🎒',price:18},{name:'Tas selempang',emoji:'👜',price:20}
+    ],
+    accessory:[
+      {name:'Tanpa aksesori',emoji:'',price:0},{name:'Jepit bunga',emoji:'🌼',price:12,gender:'female'},{name:'Pin bintang',emoji:'⭐',price:12}
+    ],
+    glasses:[
+      {name:'Tanpa kacamata',emoji:'',price:0},{name:'Kacamata bulat',emoji:'👓',price:16},{name:'Kacamata kotak',emoji:'🕶️',price:20}
+    ],
+    headset:[
+      {name:'Tanpa headset',emoji:'',price:0},{name:'Headset',emoji:'🎧',price:24}
+    ]
+  };
+  const categoryNames = {shirt:'Baju',pants:'Celana / Rok',shoes:'Sepatu',hijab:'Jilbab',hair:'Rambut',cap:'Topi / Kopiah',bag:'Tas',accessory:'Aksesori',glasses:'Kacamata',headset:'Headset',colors:'Warna'};
+  const colorProps = [
+    ['shirtColor','Warna baju'],['pantsColor','Warna celana / rok'],['shoesColor','Warna sepatu'],['hijabColor','Warna jilbab'],['hairColor','Warna rambut'],['accessoryColor','Warna aksesori']
+  ];
+  const roster = Array.isArray(window.SHORO_AVATAR_ROSTER) ? window.SHORO_AVATAR_ROSTER : ['Zaid','Aisyah','Umar','Maryam','Hasan','Fatimah','Ali','Khadijah','Yusuf','Hafshah','Bilal','Salma','Hamzah','Nadia','Faris','Hana'];
+  let saved = {};
+  try { saved = stats.avatarCustom || JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (_) {}
+  let cfg = { ...defaults, ...(saved && typeof saved === 'object' ? saved : {}) };
+  avatar = stats.avatar || localStorage.getItem('shorof-avatar') || avatar || 'Zaid';
+  if (!roster.includes(avatar)) avatar = 'Zaid';
+  let owned = Array.isArray(stats.ownedAvatarItems) ? [...stats.ownedAvatarItems] : [];
+  let outfits = stats.avatarOutfits && typeof stats.avatarOutfits === 'object' ? { ...stats.avatarOutfits } : {};
+  let activeCategory = 'shirt';
+  let selectedItem = null;
+  let previewCfg = { ...cfg };
+  let statusMessage = 'Kostum tersimpan pada profil siswa ini.';
+  const isFemale = () => roster.indexOf(avatar) >= 0 ? roster.indexOf(avatar) % 2 === 1 : window.ShoroAvatarRenderer?.female(avatar) || false;
+  const label = () => String(cfg.name || '').trim() || avatar;
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const itemId = (cat,index) => `${cat}:${index}`;
+  const categoryItems = cat => (catalog[cat] || []).map((item,index)=>({...item,index})).filter(item=>!item.gender || item.gender === (isFemale()?'female':'male'));
+  const hasItem = (cat,index) => {
+    const item = catalog[cat]?.[index];
+    return !!item && (item.price === 0 || owned.includes(itemId(cat,index)) || Number(cfg[cat]) === index);
+  };
+  const storeStats = () => window.ShoroStudentStore?.getStats(profile) || stats;
+  const balance = () => Number(storeStats().coins) || 0;
+  function renderAvatar(mood='idle', custom=previewCfg, walking=false) {
+    if (window.ShoroAvatarRenderer) return window.ShoroAvatarRenderer.render(custom,avatar,label(),{mood,walking});
+    return `<svg viewBox="0 0 120 156"><circle cx="60" cy="48" r="30" fill="#f1c5a0"/><path d="M35 82H85V130H35Z" fill="#44866b"/></svg>`;
+  }
+  function save() {
+    const patch = { avatar, avatarCustom: { ...cfg }, ownedAvatarItems: [...new Set(owned)], avatarOutfits: { ...outfits } };
+    try {
+      localStorage.setItem(key, JSON.stringify(cfg));
+      localStorage.setItem('shorof-avatar', avatar);
+      localStorage.setItem('shorof-outfit', String(Math.min(Number(cfg.shirtColor)||0,7)));
+      if (window.ShoroStudentStore && profile) window.ShoroStudentStore.update(profile, patch);
+    } catch (_) {}
+    previewCfg = { ...cfg };
+  }
+  function update() {
+    const preview = document.querySelector('#av-preview');
+    if (preview) preview.innerHTML = renderAvatar('idle',previewCfg,true);
+    const name = document.querySelector('#av-preview-name'); if (name) name.textContent = label();
+    const type = document.querySelector('#av-preview-type'); if (type) type.textContent = isFemale()?'Akhwat':'Ikhwan';
+    const coin = document.querySelector('#av-coin-balance'); if (coin) coin.textContent = String(balance());
+    const status = document.querySelector('#av-save-status'); if (status) status.textContent = statusMessage;
+    const homeGreeting = main.querySelector('.avatar-picker strong'); if (homeGreeting) homeGreeting.textContent = 'Halo, '+label()+'!';
+  }
+  function categoryButtons() {
+    const cats = ['shirt','pants','shoes',isFemale()?'hijab':'hair',...(isFemale()?[]:['cap']),'bag','accessory','glasses','headset','colors'];
+    return cats.map(cat=>`<button type="button" class="av-category ${activeCategory===cat?'is-active':''}" data-av-category="${cat}"><span>${({shirt:'👕',pants:'👖',shoes:'👟',hijab:'🧕',hair:'💇',cap:'🕌',bag:'🎒',accessory:'🌼',glasses:'👓',headset:'🎧',colors:'🎨'})[cat]}</span><small>${categoryNames[cat]}</small></button>`).join('');
+  }
+  function itemGrid() {
+    if (activeCategory === 'colors') {
+      return `<div class="av-color-groups">${colorProps.filter(([prop])=>prop!=='hijabColor'&&prop!=='hairColor'||(isFemale()?prop==='hijabColor':prop==='hairColor')).map(([prop,title])=>`<section class="av-color-group"><h4>${title}</h4><div class="av-color-swatches">${colors.map((c,i)=>`<button type="button" data-av-color-prop="${prop}" data-av-color="${i}" class="av-color-chip ${Number(previewCfg[prop])===i?'is-selected':''}" style="--swatch:${c}" aria-label="${colorNames[i]}"><span>${Number(previewCfg[prop])===i?'✓':''}</span></button>`).join('')}</div></section>`).join('')}</div>`;
+    }
+    const items = categoryItems(activeCategory);
+    return `<div class="av-item-grid">${items.map(item=>{
+      const ownedItem=hasItem(activeCategory,item.index), equipped=Number(cfg[activeCategory])===item.index, selected=selectedItem?.cat===activeCategory&&selectedItem?.index===item.index;
+      return `<button type="button" class="av-item-card ${equipped?'is-equipped':''} ${selected?'is-selected':''} ${ownedItem?'is-owned':'is-locked'}" data-av-item="${item.index}"><span class="av-item-art">${item.emoji||'◌'}</span><strong>${esc(item.name)}</strong><small>${ownedItem?(equipped?'Sedang dipakai':'Dimiliki'):`🔒 ${item.price} koin`}</small>${equipped?'<i>✓</i>':''}</button>`;
+    }).join('')}</div>`;
+  }
+  function wornList() {
+    const rows = [];
+    const keys = ['shirt','pants','shoes',isFemale()?'hijab':'hair',...(isFemale()?[]:['cap']),'bag','accessory','glasses','headset'];
+    keys.forEach(cat=>{
+      const index=Number(cfg[cat])||0, item=catalog[cat]?.[index];
+      if (item && (index>0 || ['shirt','pants','shoes',isFemale()?'hijab':'hair'].includes(cat))) rows.push(`<li><span>${item.emoji||'•'} ${esc(item.name)}<small>${categoryNames[cat]}</small></span><button type="button" data-av-remove="${cat}">Lepas</button></li>`);
+    });
+    return rows.length?rows.join(''):'<li><span>Kostum dasar</span><small>Default</small></li>';
+  }
+  function selectedPanel() {
+    if (!selectedItem) return `<div class="av-selected-empty"><span>✨</span><strong>Pilih item untuk melihat detail</strong><small>Item yang sudah dimiliki bisa langsung dipakai. Item terkunci dapat dibeli menggunakan koin akunmu.</small></div>`;
+    const item=catalog[selectedItem.cat]?.[selectedItem.index];
+    if (!item) return '';
+    const ownedItem=hasItem(selectedItem.cat,selectedItem.index);
+    return `<div class="av-selected-item"><span class="av-selected-art">${item.emoji||'◌'}</span><strong>${esc(item.name)}</strong><small>${ownedItem?'Item sudah dimiliki':`Harga ${item.price} koin`}</small>${ownedItem?`<button type="button" data-av-equip-selected>✓ Pakai item</button>`:`<button type="button" data-av-buy-selected ${balance()<item.price?'disabled':''}>🪙 Beli · ${item.price} koin</button>`}</div>`;
+  }
+  function inventoryCount() { return Object.keys(catalog).reduce((total,cat)=>total+categoryItems(cat).filter(item=>hasItem(cat,item.index)).length,0); }
+  function outfitSlots() {
+    return [1,2,3].map(slot=>{
+      const data=outfits[slot];
+      return `<div class="av-outfit-slot ${data?'has-outfit':''}"><strong>Outfit ${slot}</strong><small>${data?esc(data.name||data.avatar||'Tersimpan'):'Slot kosong'}</small><div><button type="button" data-av-save-slot="${slot}">Simpan</button><button type="button" data-av-load-slot="${slot}" ${data?'':'disabled'}>Pakai</button></div></div>`;
+    }).join('');
+  }
+  function avatarStudio() {
+    const profileName=profile?.name||'Pemain';
+    main.innerHTML=`
+      <section class="hero av-studio-hero"><small>SHOROF LAND · RUANG GANTI KOSTUM</small><h1>Avatar Studio</h1><p>Rancang penampilan chibi-mu. Kostum, warna, dan outfit tersimpan pada profil yang sedang aktif.</p><a href="/" class="av-back-home">← Kembali ke Beranda</a></section>
+      <section class="av-studio-layout">
+        <aside class="av-preview-card"><div class="av-preview-heading"><span>PREVIEW KARAKTER</span><b>Lv. ${Math.floor((Number(storeStats().xp)||0)/100)+1}</b></div><div id="av-preview">${renderAvatar('idle',previewCfg,true)}</div><h2 id="av-preview-name">${esc(label())}</h2><small id="av-preview-type">${isFemale()?'Akhwat':'Ikhwan'}</small><label class="av-name-label">Nama panggilan<input id="av-custom-name" maxlength="24" value="${esc(cfg.name)}" placeholder="${esc(profileName)}"></label><label class="av-character-label">Pilih karakter<select id="av-character">${roster.map((name,i)=>`<option value="${name}" ${name===avatar?'selected':''}>${name} · ${i%2?'Akhwat':'Ikhwan'}</option>`).join('')}</select></label><div class="av-preview-actions"><button type="button" data-av-random>🎲 Acak outfit</button><button type="button" data-av-reset>Reset</button></div><button type="button" class="av-save-look" data-av-save-look>✓ Simpan penampilan</button><p class="av-status" id="av-save-status" role="status">${esc(statusMessage)}</p></aside>
+        <section class="av-wardrobe-panel"><div class="av-panel-heading"><div><span>KOLEKSI KOSTUM</span><h2>Pilih item</h2></div><span class="av-coin-pill">🪙 <b id="av-coin-balance">${balance()}</b> koin</span></div><nav class="av-category-tabs" aria-label="Kategori kostum">${categoryButtons()}</nav><div class="av-item-area">${itemGrid()}</div></section>
+        <aside class="av-inventory-panel"><div class="av-panel-heading"><div><span>INVENTORI</span><h2>Item & outfit</h2></div><span class="av-inventory-count">${inventoryCount()} item</span></div><section class="av-selected-panel"><h3>Detail item</h3>${selectedPanel()}</section><section class="av-worn-panel"><h3>👗 Sedang dipakai</h3><ul>${wornList()}</ul></section><section class="av-outfits-panel"><h3>💾 Set Outfit</h3><p>Simpan tiga kombinasi kostum favoritmu.</p><div class="av-outfit-slots">${outfitSlots()}</div></section></aside>
+      </section>
+      <div class="av-studio-footer"><span>Perubahan kostum ikut tampil di Beranda dan Plaza Belajar setelah kembali.</span><button type="button" data-av-finish>✓ Selesai & kembali ke Arena</button></div>`;
+    const character=document.getElementById('av-character');
+    character?.addEventListener('change',event=>{
+      avatar=event.target.value; activeCategory='shirt'; cfg={...defaults,name:''}; if(isFemale()) cfg.cap=0; else cfg.hijab=0;
+      previewCfg={...cfg}; selectedItem=null; save(); statusMessage='Karakter diganti. Pilih kostum yang kamu sukai.'; avatarStudio();
+    });
+    document.getElementById('av-custom-name')?.addEventListener('input',event=>{cfg.name=event.target.value.slice(0,24);previewCfg={...cfg};save();update();});
+    main.querySelectorAll('[data-av-category]').forEach(button=>button.addEventListener('click',()=>{activeCategory=button.dataset.avCategory;selectedItem=null;previewCfg={...cfg};avatarStudio()}));
+    main.querySelectorAll('[data-av-item]').forEach(button=>button.addEventListener('click',()=>{
+      const index=Number(button.dataset.avItem),cat=activeCategory;
+      selectedItem={cat,index};
+      if(hasItem(cat,index)){cfg[cat]=index;previewCfg={...cfg};save();statusMessage=`${catalog[cat][index].name} dipakai.`;}else{previewCfg={...cfg,[cat]:index};statusMessage=`Preview ${catalog[cat][index].name}. Beli untuk menyimpan item ini.`;}
+      avatarStudio();
+    }));
+    main.querySelectorAll('[data-av-color-prop]').forEach(button=>button.addEventListener('click',()=>{const prop=button.dataset.avColorProp;cfg[prop]=Number(button.dataset.avColor);previewCfg={...cfg};selectedItem=null;save();statusMessage='Warna kostum diperbarui.';avatarStudio()}));
+    main.querySelector('[data-av-buy-selected]')?.addEventListener('click',buySelected);
+    main.querySelector('[data-av-equip-selected]')?.addEventListener('click',equipSelected);
+    main.querySelectorAll('[data-av-remove]').forEach(button=>button.addEventListener('click',()=>{const cat=button.dataset.avRemove;cfg[cat]=0;previewCfg={...cfg};save();statusMessage=`${categoryNames[cat]} dilepas atau dikembalikan ke item dasar.`;avatarStudio()}));
+    main.querySelectorAll('[data-av-save-slot]').forEach(button=>button.addEventListener('click',()=>saveSlot(Number(button.dataset.avSaveSlot))));
+    main.querySelectorAll('[data-av-load-slot]').forEach(button=>button.addEventListener('click',()=>loadSlot(Number(button.dataset.avLoadSlot))));
+    main.querySelector('[data-av-random]')?.addEventListener('click',randomOutfit);
+    main.querySelector('[data-av-reset]')?.addEventListener('click',resetOutfit);
+    main.querySelector('[data-av-save-look]')?.addEventListener('click',()=>{save();statusMessage='Penampilan berhasil disimpan pada akun ini.';avatarStudio()});
+    main.querySelector('[data-av-finish]')?.addEventListener('click',()=>{save();location.hash=''});
+    update();
+  }
+  function buySelected() {
+    if (!selectedItem) return;
+    const {cat,index}=selectedItem, item=catalog[cat]?.[index];
+    if (!item || hasItem(cat,index)) { equipSelected(); return; }
+    const current=storeStats(), coins=Number(current.coins)||0;
+    if (coins < item.price) { statusMessage=`Koin belum cukup. Kamu memiliki ${coins} koin, sedangkan harga item ${item.price} koin.`; avatarStudio(); return; }
+    owned=[...new Set([...owned,itemId(cat,index)])];
+    if (window.ShoroStudentStore && profile) window.ShoroStudentStore.update(profile,{coins:coins-item.price,ownedAvatarItems:owned});
+    cfg[cat]=index; previewCfg={...cfg}; selectedItem=null; save(); statusMessage=`Berhasil membeli dan memakai ${item.name}!`; avatarStudio();
+  }
+  function equipSelected() {
+    if (!selectedItem) return;
+    const {cat,index}=selectedItem;
+    if (!hasItem(cat,index)) { statusMessage='Item ini belum dimiliki. Beli terlebih dahulu.'; avatarStudio(); return; }
+    cfg[cat]=index; previewCfg={...cfg}; selectedItem=null; save(); statusMessage=`${catalog[cat][index].name} sekarang dipakai.`; avatarStudio();
+  }
+  function saveSlot(slot) {
+    outfits[slot]={avatar, name:label(), avatarCustom:{...cfg}};
+    save(); statusMessage=`Outfit ${slot} berhasil disimpan.`; avatarStudio();
+  }
+  function loadSlot(slot) {
+    const data=outfits[slot]; if(!data){statusMessage=`Slot ${slot} masih kosong.`;avatarStudio();return;}
+    avatar=data.avatar||avatar; cfg={...defaults,...(data.avatarCustom||{})}; previewCfg={...cfg}; selectedItem=null; save(); statusMessage=`Outfit ${slot} berhasil dipakai.`; avatarStudio();
+  }
+  function randomOutfit() {
+    const next={...cfg};
+    Object.keys(catalog).forEach(cat=>{
+      const options=catalog[cat].map((item,index)=>({item,index})).filter(({item,index})=>(!item.gender||item.gender===(isFemale()?'female':'male'))&&hasItem(cat,index));
+      if(options.length) next[cat]=options[Math.floor(Math.random()*options.length)].index;
+    });
+    ['shirtColor','pantsColor','shoesColor',isFemale()?'hijabColor':'hairColor'].forEach(prop=>next[prop]=Math.floor(Math.random()*colors.length));
+    cfg=next; previewCfg={...cfg}; selectedItem=null; save(); statusMessage='✨ Outfit acak berhasil dibuat!'; avatarStudio();
+  }
+  function resetOutfit() {
+    cfg={...defaults,name:''}; if(isFemale()) cfg.cap=0; else cfg.hijab=0;
+    previewCfg={...cfg}; selectedItem=null; save(); statusMessage='Kostum kembali ke tampilan dasar.'; avatarStudio();
+  }
+  const previousPerson = person;
+  person = function(role=0,mood='idle',who=avatar) {
+    if (who === avatar && window.ShoroAvatarRenderer) return window.ShoroAvatarRenderer.render(cfg,avatar,label(),{mood,walking:mood==='walk'});
+    return previousPerson(role,mood,who);
+  };
+  window.avatarStudio = avatarStudio;
+  window.addEventListener('hashchange',()=>{if(location.hash==='#avatars')avatarStudio()});
+  if(location.hash==='#avatars') avatarStudio();
 })();

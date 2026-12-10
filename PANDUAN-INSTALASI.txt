@@ -1,33 +1,29 @@
-SHOROF LAND — PANDUAN INSTALASI LOGIN & INTERACTIVE LEARNING BOOK
-==================================================================
+SHOROFLAND — PANDUAN INSTALASI DAN DEPLOY
+=========================================
 
 1. Cadangkan repository GitHub yang terhubung ke Vercel.
-2. Ekstrak ZIP terbaru.
+2. Ekstrak ZIP final.
 3. Unggah seluruh ISI ZIP ke root repository, bukan ZIP sebagai satu file.
-4. Timpa file yang bernama sama. Pertahankan folder arena/, arena-gabungan/, assets/, serta konfigurasi Vercel yang sudah ada.
-5. Commit changes dan tunggu deployment Vercel selesai.
-6. Buka https://shorofland.vercel.app/ dan tekan Ctrl+F5.
-7. Halaman pertama menampilkan pilihan peran Siswa/Guru. Setelah masuk, beranda akan disesuaikan dengan peran.
-8. Akses langsung ke /arena/ tanpa profil akan diarahkan ke login. Tombol Keluar menghapus profil lokal.
-9. Navigasi beranda dan permainan memakai efek buka halaman buku 3D.
+4. Timpa file yang bernama sama. Pertahankan folder arena/, arena-gabungan/, dan assets/.
+5. Proyek ini berupa website statis HTML/CSS/JavaScript. Tidak diperlukan npm install atau build command khusus.
+6. Pada Vercel, pilih repository tersebut dan pastikan Root Directory adalah folder yang berisi index.html. Gunakan deployment static tanpa build command.
+7. Setelah deployment selesai, buka website dan lakukan hard refresh (Ctrl+F5).
 
-CATATAN LOGIN: profil Siswa/Guru pada paket ini disimpan lokal di browser. Belum ada autentikasi online, verifikasi email/password, database kelas, atau sinkronisasi lintas perangkat. Untuk login aman diperlukan Supabase Auth dan Row Level Security.
+ALUR PENGGUNAAN
+- Login peran Siswa/Guru.
+- Beranda menampilkan sapaan, profil/avatar, XP, level, skor, nilai, peran aktif, dan mode belajar.
+- Jelajahi Plaza Belajar Virtual. Klik plaza lalu gunakan tombol panah/WASD, atau gunakan D-pad pada HP.
+- Ketuk NPC untuk sapaan, gunakan emote, buka daftar siswa pendamping, dan buka/tutup gerbang.
+- Pilih salah satu dari delapan kartu permainan.
+- Buka Inventori/Avatar Studio untuk mengganti kostum. Pembelian menggunakan koin pada profil yang sama; item dapat dipakai/dilepas dan outfit dapat disimpan ke tiga slot.
 
-PANDUAN TERBARU: Setelah instalasi, baca PANDUAN-REVISI-RINGKAS-PERMAINAN.txt untuk batas soal dan reset sesi terbaru. Panduan lama tentang 10 soal atau empat stasiun tidak berlaku untuk revisi ini.
+CATATAN DATA DAN MULTIPLAYER
+Login email yang sudah ada tetap berupa profil lokal pada browser, bukan autentikasi online terverifikasi. Progres, koin, permata, inventori, dan outfit tetap tersimpan pada record akun lokal yang sama. Sinkronisasi lintas perangkat memerlukan Supabase Auth, database, dan Row Level Security.
 
+Plaza menggunakan karakter pendamping NPC lokal. Daftar siswa dan pesan NPC bukan daftar pemain/chat online. Tombol Mulai Quiz untuk Guru membuka permainan dalam mode proyektor; kuis real-time untuk banyak perangkat memerlukan backend sesi kelas/multiplayer.
 
-PEMBARUAN AUDIO & PERBAIKAN TERBARU
-1. Pastikan folder assets/audio/ ikut diunggah ke root repository. Isinya empat file MP3 dari pengguna.
-2. Pastikan audio-manager.js di root dan arena/global-audio.js ikut terunggah.
-3. Shighat Express tidak lagi menjadi kartu mandiri di dashboard utama; buka Arena Game > Shighat Match untuk memilih Fishing atau Express. Tautan langsung/tautan lama akan diarahkan kembali ke pemilih Shighat Match.
-4. Arabic Movie Maker kini menerima susunan VSO dan SVO yang benar.
-5. Musik dimulai setelah interaksi pertama (klik/sentuh/keyboard) karena pembatasan autoplay browser.
-6. Baca PANDUAN-AUDIO-MP3.txt untuk pemetaan setiap file audio.
-
-
-PEMBARUAN KONTROL MUSIK, STREAK, DAN APRESIASI
-- Tombol Musik ON/OFF tersedia di beranda dan Arena Game; efek jawaban tetap aktif saat musik dimatikan.
-- Halaman 🔥 Streak menampilkan api harian, kalender 28 hari, rekor terbaik, dan lencana. Satu soal per hari menjaga streak. Melewatkan satu hari penuh memadamkan streak saat ini.
-- Soal pertama setiap hari memberi +5 koin dan +1 bintang. Lencana 3/7/14/30 hari serta 10/25/50 jawaban benar memberi penghargaan tambahan.
-- Streak dan lencana tersimpan per profil di browser lokal; belum tersinkron antarperangkat tanpa Supabase.
-- Pastikan file engagement.css dan CATATAN-PERUBAHAN-STREAK-AUDIO.txt ikut diunggah.
+PANDUAN LANJUTAN
+- PANDUAN-PLAZA-BELAJAR-INTERAKTIF.txt
+- PANDUAN-AUDIO-MP3.txt
+- PANDUAN-FITUR-STREAK-MUSIK.txt
+- PANDUAN-WAZAN-JUNGLE-EMAIL-SISWA.txt

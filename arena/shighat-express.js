@@ -164,7 +164,21 @@
 
   const previousRoute=route;
   window.removeEventListener("hashchange",previousRoute);
-  route=function(){if(location.hash==="#sh1"){let fromMatch=window.__shorofExpressFromMatch===true;window.__shorofExpressFromMatch=false;try{fromMatch=fromMatch||sessionStorage.getItem("shorof-express-from-match")==="1";sessionStorage.removeItem("shorof-express-from-match");}catch{}if(fromMatch){epoch++;games=[];home();}else{location.hash="#g0";}}else previousRoute();};
+  route=function(){
+    if(location.hash==="#sh1"){
+      let fromMatch=window.__shorofExpressFromMatch===true;
+      window.__shorofExpressFromMatch=false;
+      try{
+        fromMatch=fromMatch||sessionStorage.getItem("shorof-express-from-match")==="1";
+        sessionStorage.removeItem("shorof-express-from-match");
+      }catch{}
+      const url=new URL(location.href);
+      if(url.searchParams.get("portalExpress")==="1"){
+        fromMatch=true;url.searchParams.delete("portalExpress");history.replaceState(null,"",url.pathname+url.search+url.hash);
+      }
+      if(fromMatch){epoch++;games=[];shStart(1);}else{location.hash="#g0";}
+    }else previousRoute();
+  };
   window.addEventListener("hashchange",route);
   route();
 })();
