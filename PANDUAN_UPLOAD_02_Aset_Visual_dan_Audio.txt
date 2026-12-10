@@ -1,0 +1,14 @@
+PAKET 2 — ASET VISUAL DAN AUDIO
+Jumlah: 19 file aset + 1 panduan = 20 file.
+
+Isi:
+- assets/audio/: backsound beranda, backsound gameplay, efek benar, dan efek salah.
+- assets/plaza/: latar plaza dan karakter.
+- assets/: ikon/ilustrasi pendukung.
+
+CARA UPLOAD:
+1. Ekstrak ZIP ini.
+2. Upload folder assets/ ke ROOT repository GitHub yang sama dengan Paket 1.
+3. Pilih gabungkan folder jika GitHub meminta konfirmasi.
+4. Jangan mengubah nama file atau lokasi aset.
+5. Jangan membuat repository baru untuk Paket 2.
