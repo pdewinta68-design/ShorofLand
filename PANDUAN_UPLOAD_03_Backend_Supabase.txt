@@ -1,0 +1,19 @@
+PAKET 3 — BACKEND SUPABASE
+Jumlah: 5 file backend + 1 panduan = 6 file.
+
+Isi:
+- supabase/migrations/: tabel, fungsi RPC, trigger, dan kebijakan RLS untuk Daily Streak/progres/dashboard.
+- supabase/functions/: Edge Functions notifikasi aktivitas dan pengingat.
+- supabase/cron/: SQL jadwal pengingat harian.
+- supabase/config.toml.
+
+CARA UPLOAD:
+1. Ekstrak ZIP ini.
+2. Upload folder supabase/ ke ROOT repository GitHub yang sama.
+3. Setelah ketiga paket tergabung, jalankan migration SQL di Supabase SQL Editor.
+4. Deploy Edge Functions dan isi secrets di Supabase sesuai README.md.
+5. Jangan memasukkan service-role key, Resend API key, VAPID private key, atau cron secret ke frontend.
+
+Catatan:
+- supabase-config.js dan supabase-client.js berada di Paket 1 karena dipakai oleh website.
+- File supabase/ di paket ini adalah backend/migration.
