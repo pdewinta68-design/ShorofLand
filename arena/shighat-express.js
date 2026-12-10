@@ -17,12 +17,13 @@
   let state = null;
 
   function toolbar() {
-    return `<div class="toolbar"><button onclick="location.hash='#g0'">← Pilih mode</button><button onclick="document.documentElement.requestFullscreen?.().catch(()=>{})">Layar penuh</button></div>`;
+    return `<div class="toolbar"><button onclick="location.hash=''">← Kembali ke Arena</button><button onclick="document.documentElement.requestFullscreen?.().catch(()=>{})">Layar penuh</button></div>`;
   }
   function home() {
     main.innerHTML = `${toolbar()}
       <section class="sx-hero"><small>ARENA 01 • KERETA TASHRIF</small><h1>🚂 Shighat Express</h1>
         <p>Latihan ringkas tiga stasiun. Enam shighat tetap lengkap, dikelompokkan ke dalam tiga gerbong.</p></section>
+      <div class="sx-train-track sx-home-train" aria-label="Kereta dengan tiga gerbong"><div class="sx-train-engine">🚂</div>${carriages.map((c,i)=>`<div class="sx-track-car" title="${c.title}">🚃<small>${i+1}</small></div>`).join("")}</div>
       <section class="sx-select panel"><h2>Pilih kata dasar</h2>
         <p>Setiap perjalanan berisi 3 stasiun × 3 soal. Satu gerbong memuat dua bentuk shighat.</p>
         <div class="sx-root-grid">${familyKeys.map(key=>{const f=families[key];return `<button class="sx-root-card" onclick="shighatExpressStart('${key}')">
@@ -166,17 +167,15 @@
   window.removeEventListener("hashchange",previousRoute);
   route=function(){
     if(location.hash==="#sh1"){
-      let fromMatch=window.__shorofExpressFromMatch===true;
-      window.__shorofExpressFromMatch=false;
-      try{
-        fromMatch=fromMatch||sessionStorage.getItem("shorof-express-from-match")==="1";
-        sessionStorage.removeItem("shorof-express-from-match");
-      }catch{}
+      // Shighat Express is a standalone train game, not a mode inside Shighat Match.
       const url=new URL(location.href);
-      if(url.searchParams.get("portalExpress")==="1"){
-        fromMatch=true;url.searchParams.delete("portalExpress");history.replaceState(null,"",url.pathname+url.search+url.hash);
+      if(url.searchParams.has("portalExpress")){
+        url.searchParams.delete("portalExpress");
+        history.replaceState(null,"",url.pathname+url.search+url.hash);
       }
-      if(fromMatch){epoch++;games=[];shStart(1);}else{location.hash="#g0";}
+      window.__shorofExpressFromMatch=false;
+      try{sessionStorage.removeItem("shorof-express-from-match");}catch{}
+      epoch++;games=[];state=null;home();
     }else previousRoute();
   };
   window.addEventListener("hashchange",route);

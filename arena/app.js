@@ -47,7 +47,7 @@ window.removeEventListener('hashchange',route);
 const allowedGames=[0,1,2,3,4,6];
 names[2]="Tebak Bina’ (Detektif)";
 home=function(){main.innerHTML=`<section class="hero"><small>GAME BASED LEARNING • MTs</small><h1>Shorof Studio</h1><p>Enam arena, tujuh permainan shorof.</p></section><div class="avatar-picker">${person(3,'idle',avatar)}<div><strong>Halo, ${esc(avatar)}!</strong><p><a href="#avatars">Avatar Studio →</a></p></div></div><h2>Pilih arena permainan</h2><div class="grid">${allowedGames.map(i=>`<a class="tile" href="#g${i}" style="--t:${['#dcebd9','#f6e4b9','#dce9f7','#f2d9e2'][i%4]}"><div class="emoji">${icons[i]}</div><h3>${names[i]}</h3><p>${i===0?'Fishing dan Express':desc[i]}</p><strong>Main →</strong></a>`).join('')}</div>`};
-shHome=function(){main.innerHTML=`<section class="hero"><h1>Shighat Match</h1><p>Pilih Fishing atau Express.</p><a href="#">← Beranda</a></section>${tiles(0,2)}`};
+shHome=function(){main.innerHTML=`<section class="hero"><h1>Shighat Match</h1><p>Pilih Shighat Fishing untuk berlatih menangkap bentuk kata Arab yang tepat.</p><a href="#">← Beranda</a></section>${tiles(0,1)}`};
 route=function(){epoch++;games=[];let h=location.hash;if(h==='#g0')shHome();else if(h==='#sh0'||h==='#sh1'){shStart(+h.slice(3));}else if(h==='#avatars')avatarStudio();else if(/^#g[12346]$/.test(h)){start(BANK[+h[2]]);let back=main.querySelector('.toolbar button');if(back)back.onclick=()=>{location.hash=''};}else home()};
 $('menu').innerHTML='<a href="#">⌂ Beranda</a><small>ARENA PERMAINAN</small>'+allowedGames.map(i=>`<a href="#g${i}">${icons[i]} ${names[i]}</a>`).join('')+'<a href="#avatars">☺ Avatar Studio</a>';
 window.addEventListener('hashchange',route);

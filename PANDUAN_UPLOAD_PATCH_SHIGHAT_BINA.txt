@@ -1,0 +1,51 @@
+PATCH REVISI SHOROFLAND — SHIGHAT EXPRESS & TEBAK BINA'
+Versi: 10 Desember 2026
+
+ISI PATCH
+Patch ini berisi 6 file sumber yang sudah direvisi dan 1 panduan ini (7 file total; jauh di bawah batas 99 file per unggahan GitHub).
+
+PERUBAHAN
+1. Shighat Express dibuka sebagai permainan kereta mandiri. Tampilan menampilkan lokomotif dan tiga gerbong; tidak lagi masuk ke mode Shighat Match lama yang menampilkan ilustrasi avatar besar.
+2. Menu Shighat Match hanya menyisakan Shighat Fishing. Kartu Shighat Express di dalam menu Shighat Match dihilangkan.
+3. Kartu Shighat Express pada bagian Pilih Halaman Petualangan tetap tersedia sebagai permainan terpisah.
+4. Halaman utama Tebak Bina' hanya menampilkan judul dan empat kartu materi klasifikasi. Ilustrasi NPC/orang besar di bawah banner dihapus.
+5. Nomor versi pemanggilan script diperbarui agar browser/Vercel memuat file hasil revisi, bukan cache versi lama.
+
+FILE YANG HARUS DI-REPLACE DI REPOSITORY GITHUB
+Ekstrak ZIP patch, lalu unggah keenam file berikut ke root repository yang sama dengan index.html. Pilih Replace/Overwrite jika GitHub meminta konfirmasi.
+
+- index.html
+- portal.js
+- arena/index.html
+- arena/app.js
+- arena/shighat-express.js
+- arena/new-features.js
+
+PENTING
+- Patch ini ditujukan untuk source core dari ShorofLand_Bagian_1_Website_Game.zip.
+- Jangan mengunggah ZIP patch sebagai satu file ke repository. Ekstrak dahulu, lalu unggah file sesuai struktur folder di atas.
+- Jangan mengubah nama folder arena atau memindahkan file ke root.
+- Tidak perlu mengunggah ulang aset audio, gambar, folder assets, atau file Supabase/backend karena tidak diubah oleh patch ini.
+- Jangan menghapus file lama lainnya. Patch hanya mengganti enam file yang disebutkan.
+
+LANGKAH GITHUB
+1. Buka repository GitHub Shorofland.
+2. Unggah/replace index.html dan portal.js di root repository.
+3. Pastikan folder arena sudah ada, lalu unggah/replace empat file di dalam folder arena.
+4. Commit perubahan, misalnya dengan pesan: Fix Shighat Express navigation and Bina' layout.
+5. Tunggu Vercel selesai deploy.
+6. Buka website dan lakukan hard refresh (Ctrl+F5) bila tampilan lama masih tersimpan di cache.
+
+CEK SETELAH DEPLOY
+1. Klik Shighat Match: hanya Shighat Fishing yang muncul.
+2. Kembali ke beranda dan klik kartu Shighat Express: halaman pilihan kata dasar permainan kereta terbuka.
+3. Mulai satu kata: tampil lokomotif dan tiga gerbong, tanpa gambar orang besar.
+4. Klik Tebak Bina': banner Materi Latihan Klasifikasi tampil tanpa ilustrasi NPC/orang besar; empat kartu materi tetap tersedia.
+5. Pastikan permainan lain tetap dapat dibuka.
+
+HASIL PEMERIKSAAN LOKAL
+- Pemeriksaan sintaks JavaScript (node --check): lulus untuk arena/app.js, arena/shighat-express.js, arena/new-features.js, dan portal.js.
+- Pemeriksaan statis alur menu dan rute: lulus.
+- Patch ini tidak mengubah data siswa, XP, koin, inventori, database, migrasi, maupun Edge Functions.
+
+Catatan: build/deploy Vercel aktual perlu dijalankan pada repository milik pengguna setelah file diunggah. Tidak ada perubahan langsung pada website online dari proses pembuatan patch ini.

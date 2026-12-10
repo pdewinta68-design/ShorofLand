@@ -24,8 +24,8 @@
     profile = await window.ShoroCloud.restoreSession().catch(() => null);
   }
   const games = [
-    {icon:'🎣',name:'Shighat Match',desc:'Pilih Shighat Fishing atau susun tashrif melalui Shighat Express.',href:'/arena/?launch=1#g0',tag:'Shighat'},
-    {icon:'🚂',name:'Shighat Express',desc:'Masuki perjalanan kereta tashrif: tiga stasiun, tiga gerbong, enam shighat.',href:'/arena/?launch=1&portalExpress=1#sh1',tag:'Kereta tashrif'},
+    {icon:'🎣',name:'Shighat Match',desc:'Berlatih mengenali bentuk dan makna kata Arab melalui Shighat Fishing.',href:'/arena/?launch=1#g0',tag:'Shighat'},
+    {icon:'🚂',name:'Shighat Express',desc:'Masuki perjalanan kereta tashrif: tiga stasiun, tiga gerbong, enam shighat.',href:'/arena/?launch=1#sh1',tag:'Kereta tashrif'},
     {icon:'⚖️',name:'Wazan Puzzle',desc:'Susun huruf Fa’, ‘Ain, dan Lam Fi’il dalam tantangan singkat.',href:'/arena/?launch=1#g1',tag:'Akar kata'},
     {icon:'🔎',name:'Tebak Bina’',desc:'Latihan Mudha’af, Mahmuz, Mitsal/Ajwaf, Naqis/Lafif.',href:'/arena/?launch=1#g2',tag:'Klasifikasi'},
     {icon:'🌻',name:'Word Builder',desc:'Rawat kebun kata dan pelajari enam bab Tsulatsi Mujarrad.',href:'/arena/?launch=1#g3',tag:'Kebun'},
