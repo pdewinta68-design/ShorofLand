@@ -58,3 +58,11 @@ File JavaScript diperiksa dengan `node --check`. Pengujian browser lokal tidak d
 - Arabic Movie Maker menerima urutan VSO maupun SVO yang benar dan memberi petunjuk susunan dari kanan ke kiri.
 - MP3 beranda/destinasi dan gameplay dipakai sebagai musik latar; MP3 jawaban benar/salah dipakai sebagai efek respons. Musik mulai setelah interaksi pertama karena autoplay browser.
 - Lihat `PANDUAN-AUDIO-MP3.txt`.
+
+
+PEMBARUAN KONTROL MUSIK, STREAK, DAN APRESIASI
+- Tombol Musik ON/OFF tersedia di beranda dan Arena Game; efek jawaban tetap aktif saat musik dimatikan.
+- Halaman 🔥 Streak menampilkan api harian, kalender 28 hari, rekor terbaik, dan lencana. Satu soal per hari menjaga streak. Melewatkan satu hari penuh memadamkan streak saat ini.
+- Soal pertama setiap hari memberi +5 koin dan +1 bintang. Lencana 3/7/14/30 hari serta 10/25/50 jawaban benar memberi penghargaan tambahan.
+- Streak dan lencana tersimpan per profil di browser lokal; belum tersinkron antarperangkat tanpa Supabase.
+- Pastikan file engagement.css dan CATATAN-PERUBAHAN-STREAK-AUDIO.txt ikut diunggah.

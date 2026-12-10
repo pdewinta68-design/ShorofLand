@@ -15,7 +15,7 @@ Paket gabungan dari ZIP terakhir (41 file) dan pembaruan Word Builder. Beranda l
 - Wazan Puzzle: hanya Kereta Huruf Fi'il, 10 soal.
 - Tebak Bina': hanya empat materi latihan klasifikasi — Mudha'af, Mahmuz, Mitsal/Ajwaf, dan Naqis/Lafif. Kartu Kuis Tebak Bina' dan Pasangkan Klasifikasi tidak ditampilkan.
 - Wazan Explorer (Wazan Bubble), Dhamir Match visual dengan suara pemandu laki-laki/perempuan, Avatar Studio, dan Arabic Movie Maker enam adegan.
-- Kontrol kamera dan Sound ON/OFF tidak ditampilkan. Efek suara jawaban tetap otomatis.
+- Kontrol kamera tidak ditampilkan. Tombol Musik ON/OFF tersedia; efek suara jawaban tetap otomatis dan tidak ikut dimatikan.
 
 ## Instalasi
 Ekstrak ZIP dan unggah seluruh ISI ke root repository Shorof Land, timpa file dengan nama sama. Pertahankan folder arena, arena-gabungan, assets dan konfigurasi deployment yang memang sudah ada. Commit ke branch Vercel. Jangan unggah ZIP sebagai satu file. Setelah deploy selesai, buka website dan tekan Ctrl+F5.

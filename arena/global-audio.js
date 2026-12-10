@@ -28,6 +28,59 @@
     else if(kind==='wrong')wrongFx();
   };
 
+
+
+  // Daily streak shortcut remains visible in the arena and opens the dedicated streak page.
+  let streakChip = null;
+  function updateStreakChip() {
+    const store = window.ShoroStudentStore;
+    const profile = store?.activeProfile?.();
+    if (!document.body) return;
+    if (!streakChip) {
+      streakChip = document.createElement('a');
+      streakChip.className = 'shoro-streak-chip';
+      streakChip.href = '/?streak=1';
+      streakChip.setAttribute('aria-label', 'Buka halaman streak harian');
+      streakChip.innerHTML = '<span aria-hidden="true">🔥</span><b>0</b><small>hari</small>';
+      document.body.appendChild(streakChip);
+    }
+    if (!profile || profile.role === 'guru') { streakChip.hidden = true; return; }
+    streakChip.hidden = false;
+    const streak = store.summary(profile).streak || { current: 0, completedToday: false };
+    streakChip.querySelector('b').textContent = String(streak.current || 0);
+    streakChip.classList.toggle('is-lit', !!streak.current);
+    streakChip.title = streak.completedToday ? 'Streak hari ini sudah aman. Lanjutkan besok!' : 'Selesaikan satu soal hari ini untuk menjaga api streak.';
+  }
+  function showMissionReward(detail) {
+    if (!detail || (!detail.dailyMissionCompleted && !(detail.newAchievements || []).length)) return;
+    document.querySelector('.shoro-mission-toast')?.remove();
+    const toast = document.createElement('section');
+    toast.className = 'shoro-mission-toast';
+    toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
+    const head = document.createElement('div'); head.className = 'shoro-toast-head';
+    const title = document.createElement('strong');
+    title.textContent = detail.newAchievements?.length ? '🏅 Penghargaan baru terbuka!' : '🔥 Misi harian selesai!';
+    const close = document.createElement('button'); close.type = 'button'; close.className = 'shoro-toast-close'; close.textContent = '×'; close.setAttribute('aria-label', 'Tutup notifikasi');
+    close.addEventListener('click', () => toast.remove()); head.append(title, close); toast.appendChild(head);
+    const message = document.createElement('p');
+    const count = Number(detail.streak?.current) || 0;
+    message.textContent = detail.dailyMissionCompleted
+      ? `Api streak menyala ${count} hari. Hadiah harian: +${detail.dailyReward?.coins || 0} koin dan +${detail.dailyReward?.stars || 0} bintang.`
+      : `Kamu sudah menjaga streak ${count} hari. Teruskan kebiasaan baikmu!`;
+    toast.appendChild(message);
+    (detail.newAchievements || []).forEach(item => {
+      const badge = document.createElement('div'); badge.className = 'shoro-toast-badge';
+      badge.textContent = `${item.icon || '🏅'} ${item.title || 'Pencapaian baru'} · +${item.coins || 0} koin · +${item.stars || 0} bintang`;
+      toast.appendChild(badge);
+    });
+    document.body.appendChild(toast);
+    if (detail.newAchievements?.length) winFx(); else successFx();
+    window.setTimeout(() => toast.remove(), 6500);
+    updateStreakChip();
+  }
+  window.addEventListener('shorof:mission-update', event => showMissionReward(event.detail));
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateStreakChip, { once: true }); else updateStreakChip();
+
   // Shared voice gender selector: uses available Arabic system voices, with pitch fallback.
   let voiceGender='female';
   try{voiceGender=localStorage.getItem('shorof-voice-gender')||'female'}catch{}

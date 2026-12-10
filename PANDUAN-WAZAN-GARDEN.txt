@@ -23,7 +23,7 @@ PEMBARUAN SUARA DAN PETUNJUK PERMAINAN
 - Jika pola belum cocok, terdengar bunyi jawaban salah dan petunjuk ditampilkan.
 - Saat panen berhasil, terdengar bunyi kemenangan dan pemain memperoleh +15 XP.
 - Panel “Cara bermain Wazan Garden” tampil di atas kebun dan menjelaskan enam langkah permainan.
-- Suara aktif otomatis setelah interaksi pertama; tidak ada tombol Sound ON/OFF tambahan.
+- Musik aktif setelah interaksi pertama dan dapat dikendalikan melalui tombol Musik ON/OFF di beranda maupun Arena. Efek suara jawaban tetap terpisah.
 
 URUTAN SINGKAT BERMAIN
 1. Pilih pot Bab 1–6.

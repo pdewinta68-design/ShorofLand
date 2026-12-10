@@ -23,3 +23,11 @@ PEMBARUAN AUDIO & PERBAIKAN TERBARU
 4. Arabic Movie Maker kini menerima susunan VSO dan SVO yang benar.
 5. Musik dimulai setelah interaksi pertama (klik/sentuh/keyboard) karena pembatasan autoplay browser.
 6. Baca PANDUAN-AUDIO-MP3.txt untuk pemetaan setiap file audio.
+
+
+PEMBARUAN KONTROL MUSIK, STREAK, DAN APRESIASI
+- Tombol Musik ON/OFF tersedia di beranda dan Arena Game; efek jawaban tetap aktif saat musik dimatikan.
+- Halaman 🔥 Streak menampilkan api harian, kalender 28 hari, rekor terbaik, dan lencana. Satu soal per hari menjaga streak. Melewatkan satu hari penuh memadamkan streak saat ini.
+- Soal pertama setiap hari memberi +5 koin dan +1 bintang. Lencana 3/7/14/30 hari serta 10/25/50 jawaban benar memberi penghargaan tambahan.
+- Streak dan lencana tersimpan per profil di browser lokal; belum tersinkron antarperangkat tanpa Supabase.
+- Pastikan file engagement.css dan CATATAN-PERUBAHAN-STREAK-AUDIO.txt ikut diunggah.

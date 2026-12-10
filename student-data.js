@@ -8,8 +8,47 @@
   const normalizeEmail = value => String(value || '').trim().toLowerCase();
   const defaults = () => ({
     xp: 0, score: 0, totalCorrect: 0, totalAnswered: 0,
-    coins: 0, stars: 0, avatar: 'Zaid', bestGames: {}, createdAt: new Date().toISOString()
+    coins: 0, stars: 0, avatar: 'Zaid', bestGames: {},
+    streak: { current: 0, longest: 0, lastActivity: '', activityDays: [] },
+    achievements: [], createdAt: new Date().toISOString()
   });
+  function localDayKey(date = new Date()) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+  function dayDistance(from, to) {
+    if (!from || !to) return Infinity;
+    const a = from.split('-').map(Number), b = to.split('-').map(Number);
+    if (a.length !== 3 || b.length !== 3 || [...a, ...b].some(n => !Number.isFinite(n))) return Infinity;
+    return Math.round((Date.UTC(b[0], b[1]-1, b[2]) - Date.UTC(a[0], a[1]-1, a[2])) / 86400000);
+  }
+  function normalizeStreak(value) {
+    const raw = value && typeof value === 'object' ? value : {};
+    const today = localDayKey();
+    const lastActivity = String(raw.lastActivity || '');
+    const distance = lastActivity ? dayDistance(lastActivity, today) : Infinity;
+    const current = distance <= 1 ? Math.max(0, Number(raw.current) || 0) : 0;
+    return {
+      current,
+      longest: Math.max(current, Number(raw.longest) || 0),
+      lastActivity,
+      activityDays: Array.isArray(raw.activityDays) ? raw.activityDays.filter(x => /^\d{4}-\d{2}-\d{2}$/.test(String(x))).slice(-365) : [],
+      completedToday: lastActivity === today,
+      active: current > 0
+    };
+  }
+  const ACHIEVEMENTS = [
+    { id: 'first_mission', title: 'Langkah Pertama', description: 'Menyelesaikan soal pertamamu.', icon: '🌱', coins: 0, stars: 0 },
+    { id: 'streak_3', title: 'Api Mulai Menyala', description: 'Menjaga streak selama 3 hari.', icon: '🔥', coins: 10, stars: 2 },
+    { id: 'streak_7', title: 'Pekan Konsisten', description: 'Menjaga streak selama 7 hari.', icon: '🏅', coins: 20, stars: 3 },
+    { id: 'streak_14', title: 'Dua Pekan Hebat', description: 'Menjaga streak selama 14 hari.', icon: '🌟', coins: 40, stars: 5 },
+    { id: 'streak_30', title: 'Legenda Shorof', description: 'Menjaga streak selama 30 hari.', icon: '🏆', coins: 100, stars: 10 },
+    { id: 'correct_10', title: 'Sepuluh Jawaban Benar', description: 'Mengumpulkan 10 jawaban benar.', icon: '✨', coins: 10, stars: 2 },
+    { id: 'correct_25', title: 'Pembelajar Tangguh', description: 'Mengumpulkan 25 jawaban benar.', icon: '💎', coins: 25, stars: 4 },
+    { id: 'correct_50', title: 'Ahli Tashrif', description: 'Mengumpulkan 50 jawaban benar.', icon: '👑', coins: 50, stars: 6 }
+  ];
   function activeProfile() {
     if (window.SHOROF_PROFILE && window.SHOROF_PROFILE.email) return window.SHOROF_PROFILE;
     try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null'); }
@@ -38,6 +77,8 @@
     const previous = records[id] || defaults();
     const record = {
       ...defaults(), ...previous,
+      streak: { ...defaults().streak, ...(previous.streak || {}) },
+      achievements: Array.isArray(previous.achievements) ? previous.achievements : [],
       email: normalizeEmail(profile.email),
       role: profile.role || 'siswa',
       name: String(profile.name || '').trim(),
@@ -109,7 +150,11 @@
     const id = identity(profile);
     if (!id) return defaults();
     const record = readAll()[id];
-    return record ? { ...defaults(), ...record } : defaults();
+    if (!record) return defaults();
+    const merged = { ...defaults(), ...record };
+    merged.streak = normalizeStreak(merged.streak);
+    merged.achievements = Array.isArray(merged.achievements) ? merged.achievements : [];
+    return merged;
   }
   function update(profile, patch) {
     const id = identity(profile);
@@ -117,6 +162,8 @@
     const records = readAll();
     const current = { ...defaults(), ...(records[id] || {}) };
     const next = { ...current, ...patch, updatedAt: new Date().toISOString() };
+    if (patch.streak) next.streak = { ...current.streak, ...patch.streak };
+    if (patch.achievements) next.achievements = [...patch.achievements];
     next.xp = Math.max(0, Number(next.xp) || 0);
     next.score = Math.max(0, Number(next.score) || 0);
     next.totalCorrect = Math.max(0, Number(next.totalCorrect) || 0);
@@ -131,7 +178,7 @@
         localStorage.setItem('shorof-game-coins', String(next.coins));
       } catch (_) {}
     }
-    return { ...next };
+    return { ...next, streak: normalizeStreak(next.streak), achievements: Array.isArray(next.achievements) ? [...next.achievements] : [] };
   }
   function setXP(profile, value) {
     return update(profile, { xp: Math.max(0, Number(value) || 0) });
@@ -142,11 +189,72 @@
   }
   function recordAnswer(correct, points = 10, profile = activeProfile()) {
     const current = getStats(profile);
-    return update(profile, {
-      totalAnswered: current.totalAnswered + 1,
-      totalCorrect: current.totalCorrect + (correct ? 1 : 0),
-      score: current.score + (correct ? Math.max(0, Number(points) || 0) : 0)
+    const nextAnswered = current.totalAnswered + 1;
+    const nextCorrect = current.totalCorrect + (correct ? 1 : 0);
+    let streak = { ...current.streak, activityDays: [...(current.streak?.activityDays || [])] };
+    let dailyMissionCompleted = false;
+    let dailyCoins = 0, dailyStars = 0;
+    let newAchievements = [];
+    let achievementCoins = 0, achievementStars = 0;
+    const isStudent = !!profile && profile.role !== 'guru';
+    if (isStudent) {
+      const today = localDayKey();
+      const last = String(streak.lastActivity || '');
+      if (last !== today) {
+        dailyMissionCompleted = true;
+        streak.current = last && dayDistance(last, today) === 1 ? Math.max(0, Number(streak.current) || 0) + 1 : 1;
+        streak.longest = Math.max(Number(streak.longest) || 0, streak.current);
+        streak.lastActivity = today;
+        streak.activityDays = [...new Set([...streak.activityDays, today])].sort().slice(-365);
+        dailyCoins = 5;
+        dailyStars = 1;
+      }
+      const earned = new Set(Array.isArray(current.achievements) ? current.achievements : []);
+      const catalog = ACHIEVEMENTS.filter(a =>
+        (a.id === 'first_mission' && nextAnswered >= 1) ||
+        (a.id === 'streak_3' && streak.current >= 3) ||
+        (a.id === 'streak_7' && streak.current >= 7) ||
+        (a.id === 'streak_14' && streak.current >= 14) ||
+        (a.id === 'streak_30' && streak.current >= 30) ||
+        (a.id === 'correct_10' && nextCorrect >= 10) ||
+        (a.id === 'correct_25' && nextCorrect >= 25) ||
+        (a.id === 'correct_50' && nextCorrect >= 50)
+      );
+      newAchievements = catalog.filter(a => !earned.has(a.id));
+      newAchievements.forEach(a => { earned.add(a.id); achievementCoins += a.coins; achievementStars += a.stars; });
+      var achievements = [...earned];
+    }
+    const result = update(profile, {
+      totalAnswered: nextAnswered,
+      totalCorrect: nextCorrect,
+      score: current.score + (correct ? Math.max(0, Number(points) || 0) : 0),
+      ...(isStudent ? {
+        streak,
+        achievements,
+        coins: current.coins + dailyCoins + achievementCoins,
+        stars: current.stars + dailyStars + achievementStars
+      } : {})
     });
+    const enriched = {
+      ...result,
+      dailyMissionCompleted,
+      dailyReward: dailyMissionCompleted ? { coins: dailyCoins, stars: dailyStars } : null,
+      newAchievements,
+      streak: normalizeStreak(result.streak)
+    };
+    if (isStudent && (dailyMissionCompleted || newAchievements.length)) {
+      try {
+        window.dispatchEvent(new CustomEvent('shorof:mission-update', { detail: {
+          dailyMissionCompleted,
+          dailyReward: enriched.dailyReward,
+          newAchievements,
+          streak: enriched.streak,
+          totalAnswered: nextAnswered,
+          totalCorrect: nextCorrect
+        }}));
+      } catch (_) {}
+    }
+    return enriched;
   }
   function addCoins(amount, profile = activeProfile()) {
     const current = getStats(profile);
@@ -177,6 +285,6 @@
   window.ShoroStudentStore = {
     PROFILE_KEY, RECORDS_KEY, normalizeEmail, activeProfile, identity,
     ensure, migrateLegacy, getStats, summary, update, setXP, addXP, recordAnswer,
-    addCoins, addStars, setBest, getBest
+    addCoins, addStars, setBest, getBest, localDayKey, dayDistance, normalizeStreak, ACHIEVEMENTS
   };
 })();

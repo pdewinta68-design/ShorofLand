@@ -1,0 +1,19 @@
+CARA MENGGUNAKAN FITUR BARU
+===========================
+
+MUSIK
+- Tekan tombol Musik ON untuk memutar musik latar.
+- Tekan tombol Musik OFF untuk menghentikan musik latar.
+- Efek suara jawaban benar dan salah tetap aktif.
+
+STREAK
+- Dari beranda, tekan menu 🔥 Streak.
+- Dari Arena Game, tekan tombol api di kiri bawah.
+- Kerjakan minimal satu soal setiap hari untuk menyalakan api.
+- Kalender menunjukkan tanggal saat siswa mengerjakan soal.
+- Jika satu hari penuh terlewat, streak saat ini menjadi 0. Kerjakan satu soal lagi untuk memulai streak baru.
+
+APRESIASI
+- Soal pertama yang dikerjakan setiap hari memberi +5 koin dan +1 bintang.
+- Lencana muncul saat mencapai target pertama, 3/7/14/30 hari streak, dan 10/25/50 jawaban benar.
+- Notifikasi apresiasi tampil di Arena Game setelah misi harian atau lencana tercapai.

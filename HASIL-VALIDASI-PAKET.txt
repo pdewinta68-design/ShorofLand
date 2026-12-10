@@ -1,33 +1,33 @@
-HASIL VALIDASI PAKET SHOROF LAND — AUDIO & MOVIE MAKER FIX
-=========================================================
+HASIL VALIDASI SHOROF LAND — KONTROL MUSIK, STREAK, DAN APRESIASI
+==================================================================
 
 Basis proyek:
-ShorofLand_Wazan_Jungle_Adventure_Email_Login_Profiles.zip
+ShorofLand_Audio_MP3_MovieMaker_FishingFix.zip
 
 Integritas proyek:
-- Seluruh 67 file dari ZIP basis dipertahankan (67/67).
-- Ditambahkan 6 file: audio-manager.js, empat MP3, dan PANDUAN-AUDIO-MP3.txt.
-- Total isi paket: 73 file.
-- Arsip ZIP sumber berhasil dibuka dan tidak memiliki kerusakan.
+- Seluruh 73 file dari ZIP basis dipertahankan.
+- Ditambahkan 4 file pendukung: engagement.css, PANDUAN-STREAK-APRESIASI.txt, CATATAN-PERUBAHAN-STREAK-AUDIO.txt, dan PANDUAN-FITUR-STREAK-MUSIK.txt.
+- Total isi paket: 77 file.
+- Empat MP3 pengguna dan seluruh permainan/aset versi basis tetap disertakan.
 
 Perubahan yang diterapkan:
-1. Shighat Fishing: karakter pemancing overlay yang membuat ilustrasi ganda dihapus. Latar fishing-landscape.webp dipakai sebagai satu ilustrasi utuh; efek visual benar/salah tetap ada.
-2. Shighat Match: kartu Shighat Express di dashboard utama dihapus. Express tetap menjadi pilihan kedua di dalam Shighat Match, bersama Shighat Fishing.
-3. Arabic Movie Maker: pemeriksaan menerima susunan fi'il–fa'il–maf'ul (VSO) dan fa'il–fi'il–maf'ul (SVO). Harakat kata tetap dipertahankan dalam validasi.
-4. Audio: musik beranda/destinasi, musik gameplay, efek jawaban benar, dan efek jawaban salah memakai MP3 yang diunggah pengguna.
-5. Dua unggahan 01-jawaban-benar diperiksa identik byte-per-byte; satu salinan disertakan untuk menghindari duplikasi.
+1. Tombol Musik ON/OFF mengambang tersedia di halaman utama dan Arena Game. Preferensi tersimpan di localStorage dan berlaku saat navigasi. Efek suara benar/salah tetap berjalan terpisah dari musik latar.
+2. Halaman Streak dapat dibuka dari navigasi Beranda atau chip api di Arena. Menampilkan streak saat ini, rekor terbaik, kalender aktivitas 28 hari, target berikutnya, dan koleksi lencana.
+3. Aktivitas harian dicatat saat siswa menjawab minimal satu soal dalam satu hari kalender. Jawaban benar maupun salah dihitung sebagai aktivitas mengerjakan soal. Melewatkan satu hari penuh memadamkan streak saat ini; rekor terbaik tetap tersimpan.
+4. Soal pertama setiap hari memberi +5 koin dan +1 bintang. Lencana Langkah Pertama, streak 3/7/14/30 hari, dan 10/25/50 jawaban benar ditambahkan. Lencana milestone memberi bonus koin/bintang.
+5. Notifikasi apresiasi dan animasi muncul saat misi harian pertama atau pencapaian baru terbuka.
+6. Semua file audio MP3, perbaikan Shighat Fishing, Shighat Match, dan Arabic Movie Maker dari basis dipertahankan.
 
 Validasi teknis:
-- Pemeriksaan sintaks Node.js: 22 file JavaScript, 0 kesalahan.
-- Pemeriksaan referensi script dan stylesheet pada halaman root dan Arena: lulus.
-- Pemeriksaan keberadaan empat MP3 dan durasi file: lulus.
-- Uji logika Movie Maker: VSO diterima, SVO diterima, urutan yang salah ditolak.
-- Pemeriksaan struktur menu: tidak ada kartu mandiri Shighat Express pada dashboard; akses Express tetap berada di menu Shighat Match dan tautan langsung diarahkan kembali ke pemilih Shighat Match.
-- Pemeriksaan Shighat Fishing: markup avatar pemancing tambahan dan referensinya dihapus.
-- Pemeriksaan integritas arsip hasil: dilakukan setelah ZIP dibuat.
+- Semua file JavaScript paket lolos node --check.
+- File HTML root dan Arena berhasil diparse.
+- Referensi engagement.css, audio-manager.js, student-data.js, dan global-audio.js terpasang pada halaman yang sesuai.
+- Uji logika store: aktivitas hari pertama, penghindaran bonus ganda pada hari yang sama, kenaikan streak hari berurutan, streak padam setelah satu hari terlewat, dan mulai ulang streak berhasil.
+- Uji lencana: streak 3 hari, 10 jawaban benar, serta bonus koin/bintang berhasil.
+- Pemeriksaan integritas arsip ZIP hasil dilakukan setelah pembuatan.
 
-Batasan pengujian:
-- Pemutaran audio fisik dan deployment ke akun Vercel pengguna belum diuji.
-- Browser membatasi autoplay; musik dimulai setelah interaksi pertama (klik/sentuh/keyboard), lalu dicoba kembali saat navigasi.
+Batasan:
+- Pengujian sintaks dan logika dilakukan lokal; deployment Vercel dan pemutaran audio pada perangkat pengguna belum diuji.
+- Musik dimulai setelah interaksi pertama sesuai kebijakan autoplay browser.
+- Streak, lencana, dan hadiah tersimpan per profil pada browser/perangkat lokal. Sinkronisasi lintas perangkat memerlukan Supabase Auth, database, dan Row Level Security.
 - ZIP tidak mengubah website online secara langsung. Perubahan aktif setelah isi ZIP diunggah ke GitHub dan deployment Vercel berhasil.
-- Login siswa pada basis proyek tetap berupa profil lokal browser; Supabase Auth/database tidak ditambahkan pada revisi ini.
