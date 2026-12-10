@@ -1,19 +1,24 @@
-CARA MENGGUNAKAN FITUR BARU
-===========================
+PANDUAN FITUR STREAK DAN MUSIK
+==============================
 
 MUSIK
 - Tekan tombol Musik ON untuk memutar musik latar.
 - Tekan tombol Musik OFF untuk menghentikan musik latar.
-- Efek suara jawaban benar dan salah tetap aktif.
+- Efek suara jawaban benar dan salah tetap terpisah dari musik.
 
-STREAK
-- Dari beranda, tekan menu 🔥 Streak.
-- Dari Arena Game, tekan tombol api di kiri bawah.
-- Kerjakan minimal satu soal setiap hari untuk menyalakan api.
-- Kalender menunjukkan tanggal saat siswa mengerjakan soal.
-- Jika satu hari penuh terlewat, streak saat ini menjadi 0. Kerjakan satu soal lagi untuk memulai streak baru.
+DAILY STREAK
+- Kerjakan minimal satu soal setiap hari kalender Asia/Jakarta.
+- Login tidak menambah streak; yang dihitung adalah soal/misi yang dikirim.
+- Jawaban benar maupun salah tetap menandai hari aktif.
+- Soal pertama setiap hari memberi +5 koin dan +1 bintang.
+- Milestone streak: 3, 7, 14, 30, 100, dan 365 hari.
+- Kalender tahunan tersedia dari menu 🔥 Streak atau pintasan api di Arena.
 
-APRESIASI
-- Soal pertama yang dikerjakan setiap hari memberi +5 koin dan +1 bintang. Pencapaian milestone tertentu juga memberi permata.
-- Lencana muncul saat mencapai target pertama, 3/7/14/30 hari streak, dan 10/25/50 jawaban benar.
-- Notifikasi apresiasi tampil di Arena Game setelah misi harian atau lencana tercapai.
+NOTIFIKASI
+- Atur Email aktivitas, Pengingat harian, dan Web Push di Beranda > Pengaturan.
+- Email aktivitas dikirim satu kali per hari setelah soal pertama selesai.
+- Pengingat siswa dan digest guru dijalankan setiap hari pukul 17.00 WIB setelah Edge Function dan cron di Supabase dikonfigurasi.
+
+PENTING
+- Jika Supabase belum diatur, streak tetap dapat diuji secara lokal tetapi tidak tersinkron antarperangkat.
+- Untuk mengaktifkan autentikasi cloud, email, push, dan dashboard guru, ikuti README.md.

@@ -1,42 +1,54 @@
-HASIL VALIDASI SHOROFLAND — PLAZA BELAJAR & AVATAR STUDIO PLUS
-================================================================
+HASIL VALIDASI SHOROFLAND — DAILY STREAK, KALENDER, NOTIFIKASI, DAN DASHBOARD GURU
+================================================================================
 
 Basis proyek:
-ShorofLand_Streak_Music_Control_Student_Rewards.zip (ZIP terakhir yang tersedia pada percakapan), ditambah folder hasil ekstraksi yang memuat draft awal Plaza Belajar.
+ShorofLand_Plaza_Belajar_Avatar_Studio_Final.zip (ZIP terakhir yang tersedia di percakapan). Seluruh berkas dari ZIP tersebut dipertahankan dan digabungkan dengan fondasi streak yang sudah tersedia pada paket kerja sebelumnya.
 
-Integritas file:
-- Seluruh 77 file dari ZIP basis dipertahankan; tidak ada file basis yang hilang.
-- Ditambahkan 14 file: panduan/catatan plaza, 8 sprite karakter chibi, ilustrasi SVG plaza, avatar-renderer.js, plaza-world.js, dan plaza.css.
-- Total paket kerja: 91 file.
-- Tidak ada folder node_modules atau .git.
-- Empat file MP3, seluruh permainan, folder arena-gabungan, dan aset lama tetap disertakan.
+Integritas paket:
+- Seluruh 91 file dari ZIP basis dipertahankan; tidak ada file basis yang hilang.
+- Fondasi streak sebelumnya (manifest, service worker, konfigurasi/client Supabase, dan migration awal) dipertahankan serta diperbarui.
+- Ditambahkan dashboard kalender/notifikasi, dua Edge Functions, konfigurasi Supabase, jadwal cron, dan panduan setup.
+- Total paket final: 102 file.
+- Tidak menyertakan node_modules atau .git.
+- Seluruh folder permainan, plaza, avatar, arena-gabungan, aset, audio, dan panduan lama tetap disertakan.
 
-Perubahan utama:
-1. Beranda personal dengan avatar, XP, level, skor, nilai, peran, mode belajar, koin, permata, dan bintang.
-2. Header HUD dengan Misi, Peringkat, Inventori, Pesan, Pengaturan, dan Keluar.
-3. Plaza Belajar original SVG dengan gedung, tenda kelas Wazan, papan informasi, air mancur, taman, bangku, jalan setapak, lampu, pagar, dan gerbang.
-4. Dua belas karakter pendamping (NPC) dengan nama; karakter dapat disapa dan diberi emote.
-5. Gerak avatar empat arah melalui panah/WASD/D-pad, beserta animasi idle/berjalan.
-6. Tombol Daftar Siswa, Mulai Quiz, Buka Pintu, hotspot gedung/kelas/papan Wazan, dan navigasi plaza.
-7. Delapan kartu petualangan tetap ditampilkan terpisah dan terhubung ke rute permainan yang ada.
-8. Avatar Studio tiga panel dengan kategori kostum, warna, pembelian koin, inventori, pakai/lepas, random outfit, reset, dan tiga slot outfit.
-9. Avatar renderer bersama digunakan portal dan Arena.
-10. student-data.js menambah gems, ownedAvatarItems, avatarOutfits, dan leaderboard lokal tanpa mengganti key profil/progres lama.
+Fitur yang diperbarui:
+1. Daily Streak berbasis aktivitas menyelesaikan soal, bukan login.
+2. Perhitungan tanggal server/client memakai Asia/Jakarta dan hanya memberi kenaikan streak satu kali per hari.
+3. Hadiah misi harian +5 koin dan +1 bintang; milestone 3, 7, 14, 30, 100, dan 365 hari.
+4. Ikon api pada profil, pesan motivasi yang menyebut nama siswa, serta avatar chibi dengan ekspresi senang, bersemangat, mengingatkan, dan sedih.
+5. Kalender tahunan Januari–Desember dengan detail game, jumlah soal, jawaban benar, rekap harian/mingguan/bulanan, dan rekor streak.
+6. Pengaturan Email aktivitas, pengingat email, Web Push, dan digest guru.
+7. Supabase Auth, profil cloud, sinkronisasi progres, RPC pencatatan jawaban, dan RLS berbasis role.
+8. Dashboard guru dengan filter kelas/nama/game/periode, login terakhir, aktivitas terakhir, XP, level, skor, akurasi, grafik harian/mingguan/bulanan, dan kalender per siswa.
+9. Kode pembuatan kelas dan kode gabung siswa.
+10. Edge Function notifikasi aktivitas, Edge Function pengingat harian/digest guru, tabel log idempotensi, serta contoh cron 17.00 WIB.
+11. Role guru tidak dapat dibuat sendiri oleh pendaftar siswa; role guru harus ditetapkan administrator Supabase.
+12. Fitur lama Plaza Belajar, Avatar Studio, profil, koin, inventori, progres, dan permainan tidak dihapus.
 
-Validasi teknis yang berhasil:
-- Seluruh file JavaScript lolos `node --check`.
-- Enam file HTML berhasil diparse.
-- Empat belas file CSS lolos pemeriksaan keseimbangan kurung kurawal.
-- Referensi script/style lokal pada index.html dan arena/index.html ditemukan.
-- Delapan sprite NPC yang dipanggil portal.js tersedia.
-- Ilustrasi plaza SVG berhasil dirender ke PNG melalui CairoSVG.
-- Uji logika ShoroStudentStore berhasil: pemisahan dua profil email, hadiah misi harian, hadiah permata milestone, penyimpanan outfit, leaderboard lokal, dan penggabungan record lama tanpa menghilangkan XP/koin/bintang.
-- Seluruh file dari ZIP basis dibandingkan dengan paket kerja; tidak ada yang hilang.
+Pemeriksaan teknis yang berhasil:
+- 27 file JavaScript browser lolos `node --check`.
+- 2 Edge Function TypeScript lolos pemeriksaan sintaks/transpilasi TypeScript.
+- 6 file HTML berhasil diparse.
+- 15 file CSS lolos pemeriksaan keseimbangan kurung kurawal.
+- Referensi aset lokal pada file HTML berhasil diperiksa; tidak ditemukan referensi lokal yang hilang.
+- Folder `node_modules` dan `.git` tidak disertakan.
+- Struktur ZIP dan jumlah file diverifikasi.
 
-Batasan validasi:
-- Browser automation pada lingkungan kerja diblokir oleh kebijakan runtime (`ERR_BLOCKED_BY_ADMINISTRATOR`), sehingga klik/animasi perlu diuji sekali lagi setelah ZIP dipasang di GitHub/Vercel.
-- Proyek berupa website statis HTML/CSS/JavaScript dan tidak memiliki package.json/build script; tidak ada langkah npm build yang diperlukan.
-- Deployment ke Vercel tidak dilakukan dari sini dan website online tidak diubah langsung.
-- Login email tetap profil lokal browser, bukan autentikasi online terverifikasi.
-- NPC, daftar siswa pendamping, dan pesan adalah simulasi lokal; belum ada multiplayer/chat real-time.
-- Peringkat membaca profil pada perangkat yang sama. Sinkronisasi lintas perangkat memerlukan Supabase Auth/database/RLS.
+Pemeriksaan yang belum dapat dilakukan:
+- Migration SQL belum dijalankan pada database Supabase pengguna karena kredensial/proyek Supabase tidak tersedia pada sesi ini.
+- Edge Functions belum dideploy dan belum dapat mengirim email/push nyata tanpa secret Resend, VAPID, cron, serta konfigurasi Supabase milik pengguna.
+- Pengujian autentikasi siswa/guru, RLS, pengiriman email, Web Push, dan cron harus dilakukan setelah konfigurasi Supabase diterapkan.
+- Pengujian end-to-end klik/animasi di browser dan deployment Vercel belum dilakukan dari lingkungan ini.
+- Proyek merupakan website statis HTML/CSS/JavaScript; tidak memiliki package.json/build script. Vercel dapat meng-host file statis tanpa perintah npm build.
+
+Batasan dan tindakan sebelum live:
+- Isi URL dan anon/publishable key pada `supabase-config.js`.
+- Jalankan `supabase/migrations/20261210_shorofland_daily_streak.sql`.
+- Buat/otorisasi akun guru melalui Supabase Auth dan SQL administrator.
+- Deploy `shorof-notify-activity` dan `shorof-send-reminders`.
+- Atur Resend, VAPID, SHOROF_CRON_SECRET, Vault, dan jadwal cron seperti pada README.md.
+- Jika konfigurasi Supabase kosong, website masih berjalan dalam mode pratinjau lokal; email, push, sinkronisasi lintas perangkat, dan dashboard guru cloud belum aktif.
+- Email aktivitas dikirim sekali per hari pada aktivitas pertama untuk mencegah spam.
+- Riwayat aktivitas lokal lama dapat diimpor sebagai penanda hari aktif; riwayat jawaban lama per soal tidak dapat direkonstruksi jika tidak pernah disimpan di database.
+- NPC plaza tetap NPC, bukan pemain multiplayer online.

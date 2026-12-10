@@ -13,10 +13,10 @@
     achievements: [], createdAt: new Date().toISOString()
   });
   function localDayKey(date = new Date()) {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, '0');
-    const d = String(date.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
+    // All streaks use the agreed school timezone, not the device's arbitrary timezone.
+    const parts = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jakarta', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(date);
+    const get = type => parts.find(p => p.type === type)?.value || '00';
+    return `${get('year')}-${get('month')}-${get('day')}`;
   }
   function dayDistance(from, to) {
     if (!from || !to) return Infinity;
@@ -44,7 +44,9 @@
     { id: 'streak_3', title: 'Api Mulai Menyala', description: 'Menjaga streak selama 3 hari.', icon: '🔥', coins: 10, stars: 2, gems: 1 },
     { id: 'streak_7', title: 'Pekan Konsisten', description: 'Menjaga streak selama 7 hari.', icon: '🏅', coins: 20, stars: 3, gems: 2 },
     { id: 'streak_14', title: 'Dua Pekan Hebat', description: 'Menjaga streak selama 14 hari.', icon: '🌟', coins: 40, stars: 5, gems: 4 },
-    { id: 'streak_30', title: 'Legenda Shorof', description: 'Menjaga streak selama 30 hari.', icon: '🏆', coins: 100, stars: 10, gems: 10 },
+    { id: 'streak_30', title: 'Penjaga Api Bulanan', description: 'Menjaga streak selama 30 hari.', icon: '🏆', coins: 100, stars: 10, gems: 10 },
+    { id: 'streak_100', title: 'Seratus Hari Gemilang', description: 'Menjaga streak selama 100 hari.', icon: '💎', coins: 300, stars: 25, gems: 10 },
+    { id: 'streak_365', title: 'Legenda Istiqamah', description: 'Menjaga streak selama 365 hari.', icon: '👑', coins: 1000, stars: 50, gems: 50 },
     { id: 'correct_10', title: 'Sepuluh Jawaban Benar', description: 'Mengumpulkan 10 jawaban benar.', icon: '✨', coins: 10, stars: 2, gems: 1 },
     { id: 'correct_25', title: 'Pembelajar Tangguh', description: 'Mengumpulkan 25 jawaban benar.', icon: '💎', coins: 25, stars: 4, gems: 2 },
     { id: 'correct_50', title: 'Ahli Tashrif', description: 'Mengumpulkan 50 jawaban benar.', icon: '👑', coins: 50, stars: 6, gems: 5 }
@@ -217,6 +219,8 @@
         (a.id === 'streak_7' && streak.current >= 7) ||
         (a.id === 'streak_14' && streak.current >= 14) ||
         (a.id === 'streak_30' && streak.current >= 30) ||
+        (a.id === 'streak_100' && streak.current >= 100) ||
+        (a.id === 'streak_365' && streak.current >= 365) ||
         (a.id === 'correct_10' && nextCorrect >= 10) ||
         (a.id === 'correct_25' && nextCorrect >= 25) ||
         (a.id === 'correct_50' && nextCorrect >= 50)

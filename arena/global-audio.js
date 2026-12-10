@@ -64,9 +64,10 @@
     close.addEventListener('click', () => toast.remove()); head.append(title, close); toast.appendChild(head);
     const message = document.createElement('p');
     const count = Number(detail.streak?.current) || 0;
+    const playerName = window.SHOROF_PROFILE?.name || window.ShoroStudentStore?.activeProfile?.()?.name || 'Sahabat Shorofland';
     message.textContent = detail.dailyMissionCompleted
-      ? `Api streak menyala ${count} hari. Hadiah harian: +${detail.dailyReward?.coins || 0} koin dan +${detail.dailyReward?.stars || 0} bintang.`
-      : `Kamu sudah menjaga streak ${count} hari. Teruskan kebiasaan baikmu!`;
+      ? `Hebat, ${playerName}! Kamu sudah belajar ${count} hari berturut-turut. Hadiah harian: +${detail.dailyReward?.coins || 0} koin dan +${detail.dailyReward?.stars || 0} bintang.`
+      : `Terima kasih, ${playerName}! Kamu sudah menjaga streak ${count} hari. Teruskan kebiasaan baikmu!`;
     toast.appendChild(message);
     (detail.newAchievements || []).forEach(item => {
       const badge = document.createElement('div'); badge.className = 'shoro-toast-badge';

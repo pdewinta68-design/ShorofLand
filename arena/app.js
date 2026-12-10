@@ -51,3 +51,11 @@ shHome=function(){main.innerHTML=`<section class="hero"><h1>Shighat Match</h1><p
 route=function(){epoch++;games=[];let h=location.hash;if(h==='#g0')shHome();else if(h==='#sh0'||h==='#sh1'){shStart(+h.slice(3));}else if(h==='#avatars')avatarStudio();else if(/^#g[12346]$/.test(h)){start(BANK[+h[2]]);let back=main.querySelector('.toolbar button');if(back)back.onclick=()=>{location.hash=''};}else home()};
 $('menu').innerHTML='<a href="#">⌂ Beranda</a><small>ARENA PERMAINAN</small>'+allowedGames.map(i=>`<a href="#g${i}">${icons[i]} ${names[i]}</a>`).join('')+'<a href="#avatars">☺ Avatar Studio</a>';
 window.addEventListener('hashchange',route);
+// Refresh the arena's live XP variable after the Supabase session restores cloud progress.
+window.syncStudentXP = () => {
+  try {
+    const active = window.SHOROF_PROFILE || JSON.parse(localStorage.getItem('shorofland-profile-v1') || 'null');
+    const stats = window.ShoroStudentStore?.getStats(active);
+    if (stats) { xp = Number(stats.xp) || 0; points(); }
+  } catch (_) {}
+};

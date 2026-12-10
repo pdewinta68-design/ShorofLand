@@ -1,29 +1,27 @@
-SHOROFLAND — PANDUAN INSTALASI DAN DEPLOY
-=========================================
+PANDUAN INSTALASI DAN DEPLOY SHOROFLAND
+======================================
 
 1. Cadangkan repository GitHub yang terhubung ke Vercel.
 2. Ekstrak ZIP final.
 3. Unggah seluruh ISI ZIP ke root repository, bukan ZIP sebagai satu file.
-4. Timpa file yang bernama sama. Pertahankan folder arena/, arena-gabungan/, dan assets/.
-5. Proyek ini berupa website statis HTML/CSS/JavaScript. Tidak diperlukan npm install atau build command khusus.
-6. Pada Vercel, pilih repository tersebut dan pastikan Root Directory adalah folder yang berisi index.html. Gunakan deployment static tanpa build command.
-7. Setelah deployment selesai, buka website dan lakukan hard refresh (Ctrl+F5).
+4. Pertahankan folder arena/, arena-gabungan/, assets/, dan supabase/.
+5. Portal dan game adalah HTML/CSS/JavaScript statis; tidak membutuhkan npm install atau build command.
+6. Untuk login lintas perangkat, streak cloud, kalender, dashboard guru, email, dan Web Push, ikuti README.md bagian Setup Supabase. Isi supabase-config.js dengan URL dan anon key publik milik proyek Anda.
+7. Jalankan migration SQL dan deploy kedua Supabase Edge Functions. Atur secrets email/VAPID dan cron reminder di Supabase.
+8. Pada Vercel, gunakan root directory yang berisi index.html dan biarkan build command kosong.
+9. Setelah deploy, lakukan hard refresh (Ctrl+F5).
 
 ALUR PENGGUNAAN
-- Login peran Siswa/Guru.
-- Beranda menampilkan sapaan, profil/avatar, XP, level, skor, nilai, peran aktif, dan mode belajar.
-- Jelajahi Plaza Belajar Virtual. Klik plaza lalu gunakan tombol panah/WASD, atau gunakan D-pad pada HP.
-- Ketuk NPC untuk sapaan, gunakan emote, buka daftar siswa pendamping, dan buka/tutup gerbang.
-- Pilih salah satu dari delapan kartu permainan.
-- Buka Inventori/Avatar Studio untuk mengganti kostum. Pembelian menggunakan koin pada profil yang sama; item dapat dipakai/dilepas dan outfit dapat disimpan ke tiga slot.
+- Siswa mendaftar dengan email/password dan konfirmasi email jika diminta.
+- Guru masuk menggunakan akun yang sudah disetujui administrator sebagai role guru.
+- Guru membuat kelas dan membagikan kode; siswa memasukkan kode untuk bergabung.
+- Siswa menyelesaikan minimal satu soal per hari untuk menjaga streak.
+- Pengaturan notifikasi berada di Beranda > Pengaturan.
+- Kalender streak tahunan dibuka melalui menu Streak atau ikon api di Arena.
+- Guru membuka Dashboard dari beranda atau menu akun.
 
-CATATAN DATA DAN MULTIPLAYER
-Login email yang sudah ada tetap berupa profil lokal pada browser, bukan autentikasi online terverifikasi. Progres, koin, permata, inventori, dan outfit tetap tersimpan pada record akun lokal yang sama. Sinkronisasi lintas perangkat memerlukan Supabase Auth, database, dan Row Level Security.
-
-Plaza menggunakan karakter pendamping NPC lokal. Daftar siswa dan pesan NPC bukan daftar pemain/chat online. Tombol Mulai Quiz untuk Guru membuka permainan dalam mode proyektor; kuis real-time untuk banyak perangkat memerlukan backend sesi kelas/multiplayer.
-
-PANDUAN LANJUTAN
-- PANDUAN-PLAZA-BELAJAR-INTERAKTIF.txt
-- PANDUAN-AUDIO-MP3.txt
-- PANDUAN-FITUR-STREAK-MUSIK.txt
-- PANDUAN-WAZAN-JUNGLE-EMAIL-SISWA.txt
+CATATAN
+- Jika supabase-config.js kosong, situs masih dapat dibuka dalam mode pratinjau lokal. Mode lokal tidak memverifikasi email, tidak menyinkronkan akun antarperangkat, dan tidak mengirim email/push.
+- Email dan Web Push baru aktif setelah Resend, VAPID, Edge Functions, dan jadwal pengingat dikonfigurasikan.
+- Service role key, Resend API key, VAPID private key, dan cron secret tidak boleh berada di frontend.
+- NPC plaza tetap karakter pendamping lokal; fitur streak dan dashboard tidak mengubahnya menjadi multiplayer online.

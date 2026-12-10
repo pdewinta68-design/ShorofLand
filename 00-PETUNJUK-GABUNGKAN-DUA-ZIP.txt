@@ -1,0 +1,21 @@
+PETUNJUK PENGGABUNGAN ZIP SHOROFLAND
+===================================
+
+Paket ini terdiri dari dua ZIP yang merupakan SATU proyek Shorofland.
+Jangan deploy atau jalankan masing-masing ZIP secara terpisah.
+
+LANGKAH PENGGABUNGAN:
+1. Buat satu folder kosong, misalnya ShorofLand.
+2. Ekstrak ShorofLand_Paket_1_Website_dan_Permainan.zip ke folder tersebut.
+3. Ekstrak ShorofLand_Paket_2_Assets_dan_Backend_Supabase.zip ke FOLDER YANG SAMA.
+4. Pertahankan struktur folder (arena/, assets/, supabase/) sebagaimana adanya.
+5. Setelah kedua ZIP diekstrak, folder tersebut menjadi satu proyek lengkap.
+6. Upload isi folder proyek gabungan ke satu repository GitHub dan deploy ke Vercel.
+
+CATATAN:
+- Paket 1 memuat website utama, portal, permainan, file konfigurasi dan panduan.
+- Paket 2 memuat aset visual/audio serta konfigurasi, migration dan Edge Functions Supabase.
+- Seluruh 102 file dari ZIP sumber dipertahankan tanpa mengubah isi file.
+- File panduan ini adalah tambahan untuk membantu proses penggabungan.
+- Jika ada kredensial Supabase atau layanan email/push, atur melalui environment/secrets
+  sesuai panduan proyek; jangan memasukkan service-role key ke kode publik.

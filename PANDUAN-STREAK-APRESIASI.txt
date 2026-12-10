@@ -1,12 +1,15 @@
-PANDUAN STREAK HARIAN DAN APRESIASI SISWA
-=========================================
+PANDUAN DAILY STREAK DAN APRESIASI SISWA
+=======================================
 
-1. Streak dihitung per akun siswa berdasarkan tanggal lokal perangkat/browser.
-2. Menjawab minimal satu soal dalam satu hari kalender akan menyalakan api streak hari itu. Jawaban benar maupun salah tetap dihitung sebagai aktivitas mengerjakan soal.
-3. Jika siswa mengerjakan soal pada hari berikutnya, streak bertambah satu hari. Jika melewatkan satu hari kalender penuh, streak saat ini padam dan dimulai kembali dari 1 ketika siswa menjawab soal lagi. Rekor terbaik tetap tersimpan.
-4. Setiap hari saat soal pertama dikerjakan, siswa mendapat +5 koin dan +1 bintang. Bonus harian hanya diberikan sekali per hari.
-5. Lencana pencapaian: Langkah Pertama; streak 3, 7, 14, dan 30 hari; serta 10, 25, dan 50 jawaban benar. Lencana milestone memberi bonus koin/bintang; pencapaian tertentu juga memberi permata.
-6. Halaman Streak dapat dibuka dari navigasi Beranda atau tombol api di Arena Game. Kalender menampilkan 28 hari terakhir.
-7. Data disimpan pada localStorage per profil di browser/perangkat yang digunakan. Versi ini tidak menyinkronkan streak antarperangkat; sinkronisasi memerlukan Supabase Auth + database + Row Level Security.
+1. Streak bertambah berdasarkan aktivitas menyelesaikan/mengirim minimal satu soal dalam satu hari kalender Asia/Jakarta, bukan berdasarkan login.
+2. Jawaban benar maupun salah tetap dihitung sebagai aktivitas mengerjakan soal; hasil benar/salah tetap dicatat terpisah untuk nilai dan akurasi.
+3. Soal pertama pada hari itu mengaktifkan streak dan memberi +5 koin serta +1 bintang. Soal berikutnya di hari yang sama menambah riwayat soal, tetapi tidak menambah streak/bonus harian lagi.
+4. Jika siswa aktif pada hari berikutnya secara berurutan, streak bertambah satu. Jika melewatkan satu hari penuh, streak saat ini menjadi 0 ketika hari berikutnya dimulai; rekor terbaik tetap tersimpan.
+5. Penghargaan streak: 3, 7, 14, 30, 100, dan 365 hari. Penghargaan tersimpan satu kali per milestone.
+6. Profil menampilkan ikon api dan jumlah streak. Halaman Streak menampilkan kalender Januari–Desember, tanggal aktif, detail game, jumlah soal, jawaban benar, rekap harian/mingguan/bulanan, dan rekor terpanjang.
+7. Selesaikan soal pertama hari itu untuk mendapatkan animasi apresiasi dan pesan yang menyebut nama siswa.
+8. Pengiriman email aktivitas dilakukan satu kali per hari pada soal pertama agar tidak membanjiri email. Pengingat harian dijalankan pada pukul 17.00 WIB setelah Supabase Cron diaktifkan.
+9. Web Push dapat diaktifkan/dinonaktifkan melalui Beranda > Pengaturan. Izin perangkat harus diberikan pada browser dan perangkat masing-masing.
+10. Saat Supabase aktif, streak dan progres tersimpan pada akun cloud. Jika Supabase belum dikonfigurasi, mode pratinjau lokal hanya menyimpan data di browser dan tidak mendukung notifikasi email/push.
 
-Catatan: streak memakai tanggal lokal perangkat. Pastikan tanggal dan zona waktu perangkat benar.
+Untuk konfigurasi Supabase, Edge Functions, Resend, VAPID, dan cron, ikuti README.md.

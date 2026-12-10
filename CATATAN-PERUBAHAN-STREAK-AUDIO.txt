@@ -1,11 +1,17 @@
-SHOROF LAND — PEMBARUAN KONTROL MUSIK, STREAK, DAN APRESIASI
-===========================================================
+SHOROFLAND — PEMBARUAN DAILY STREAK, KALENDER, DAN NOTIFIKASI
+============================================================
 
-1. Menambahkan tombol Musik ON/OFF mengambang di beranda dan Arena Game. Preferensi musik tersimpan di browser. Efek jawaban benar/salah tetap berjalan terpisah.
-2. Menambahkan halaman Streak dengan jumlah streak saat ini, rekor terbaik, kalender aktivitas 28 hari, progres target, dan koleksi lencana.
-3. Aktivitas streak dicatat saat siswa menjawab minimal satu soal per hari. Hari pertama aktivitas memberi +5 koin dan +1 bintang. Melewatkan satu hari kalender penuh memadamkan streak saat ini, tetapi tidak menghapus rekor terbaik.
-4. Menambahkan lencana Langkah Pertama, streak 3/7/14/30 hari, serta 10/25/50 jawaban benar. Lencana milestone memberi bonus koin dan bintang; pencapaian tertentu juga memberi permata.
-5. Menambahkan notifikasi apresiasi, confetti/animasi, dan shortcut streak di Arena Game.
-6. Mempertahankan audio MP3, permainan, data profil, dan struktur paket versi sebelumnya.
+1. Streak bertambah setelah siswa mengirim minimal satu soal/misi dalam satu hari Asia/Jakarta. Login saja tidak dihitung.
+2. Jawaban benar maupun salah menandai hari aktif; hasilnya tetap dicatat terpisah untuk akurasi.
+3. Satu hari hanya memberi kenaikan streak dan bonus harian satu kali: +5 koin dan +1 bintang.
+4. Jika siswa melewatkan satu hari penuh, streak aktif terputus; rekor terpanjang tetap tersimpan.
+5. Penghargaan streak tersedia pada 3, 7, 14, 30, 100, dan 365 hari.
+6. Kalender diperluas menjadi 12 bulan dari Januari sampai Desember, dengan detail aktivitas, game, jumlah soal, jawaban benar, serta rekap harian, mingguan, bulanan, dan tahunan.
+7. Ikon api ditampilkan pada profil. Pesan apresiasi menyebut nama akun dan karakter avatar memiliki ekspresi sesuai kondisi streak.
+8. Pengaturan notifikasi mencakup email aktivitas, pengingat harian, Web Push, dan digest guru.
+9. Email aktivitas dikirim maksimal satu kali per hari setelah aktivitas pertama. Pengingat siswa dan laporan guru dijadwalkan pukul 17.00 WIB setelah cron Supabase diaktifkan.
+10. Dashboard guru memantau kelas milik guru, siswa yang bergabung, login terakhir, aktivitas terakhir, streak, XP, level, skor, nilai, akurasi per game, grafik, dan kalender siswa.
+11. Autentikasi cloud dan data lintas perangkat menggunakan Supabase Auth/RLS. Role guru hanya dapat ditetapkan administrator.
+12. Musik dan efek jawaban benar/salah yang lama tetap dipertahankan.
 
-Penyimpanan streak lokal per browser. Deployment Vercel tidak dilakukan otomatis oleh ZIP.
+Catatan: Supabase, Resend, VAPID, Edge Functions, dan cron memerlukan konfigurasi akun/proyek pengguna. Panduan lengkap tersedia di README.md.

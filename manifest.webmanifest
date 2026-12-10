@@ -1,0 +1,13 @@
+{
+  "name": "Shorofland · Petualangan Belajar Shorof",
+  "short_name": "Shorofland",
+  "description": "Belajar shorof melalui permainan interaktif.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f0df",
+  "theme_color": "#173f36",
+  "icons": [
+    { "src": "/assets/arena.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -51,7 +51,14 @@
     const walking = options.walking ? ' is-walking' : '';
     const beard = String(character) === 'Guru Ahmad' ? '<path d="M42 65Q60 89 78 65Q76 93 60 94Q44 93 42 65Z" fill="#49392f" opacity=".9"/>' : '';
     const shirtDetails = shirtIndex === 1 ? '<path d="M60 84V122" stroke="#fff" stroke-width="2" opacity=".65"/><circle cx="64" cy="96" r="2" fill="#fff"/>' : shirtIndex === 2 ? '<path d="M44 86L52 101M76 86L68 101" stroke="#fff" stroke-width="2" opacity=".55"/>' : '';
-    return `<svg class="shoro-chibi${walking}" viewBox="0 0 120 156" role="img" aria-label="Avatar ${esc(label)}"><ellipse cx="60" cy="151" rx="36" ry="4" fill="#234c3b" opacity=".2"/>${bag}${skirt}${girl && lowerIndex===2 ? '' : shoesShape}<path d="M34 83L20 107M86 83L100 107" stroke="${shirt}" stroke-width="14" stroke-linecap="round"/><circle cx="19" cy="109" r="7" fill="${skin}"/><circle cx="101" cy="109" r="7" fill="${skin}"/>${shirtShape}${shirtDetails}${headBack}<ellipse cx="60" cy="47" rx="30" ry="34" fill="${skin}" stroke="#fff5df" stroke-width="2"/>${headFront}${cap}<circle cx="48" cy="49" r="3.8" fill="#263934"/><circle cx="72" cy="49" r="3.8" fill="#263934"/><circle cx="40" cy="60" r="5" fill="#ee9f96" opacity=".58"/><circle cx="80" cy="60" r="5" fill="#ee9f96" opacity=".58"/><path d="${mood==='bad'?'M52 68Q60 60 68 68':'M51 64Q60 73 69 64'}" stroke="#874e43" stroke-width="2.7" fill="none" stroke-linecap="round"/>${beard}${glasses}${headset}${accessory}${girl && lowerIndex===2 ? shoesShape : ''}</svg>`;
+    const expression = mood === 'bad'
+      ? '<path d="M52 68Q60 60 68 68" stroke="#874e43" stroke-width="2.7" fill="none" stroke-linecap="round"/>'
+      : mood === 'concerned'
+        ? '<path d="M52 68Q60 64 68 68" stroke="#874e43" stroke-width="2.7" fill="none" stroke-linecap="round"/>'
+        : mood === 'excited'
+          ? '<ellipse cx="60" cy="67" rx="6" ry="8" fill="#874e43"/><ellipse cx="60" cy="70" rx="3" ry="3" fill="#f6a7a0"/>'
+          : '<path d="M51 64Q60 73 69 64" stroke="#874e43" stroke-width="2.7" fill="none" stroke-linecap="round"/>' ;
+    return `<svg class="shoro-chibi${walking}" viewBox="0 0 120 156" role="img" aria-label="Avatar ${esc(label)}"><ellipse cx="60" cy="151" rx="36" ry="4" fill="#234c3b" opacity=".2"/>${bag}${skirt}${girl && lowerIndex===2 ? '' : shoesShape}<path d="M34 83L20 107M86 83L100 107" stroke="${shirt}" stroke-width="14" stroke-linecap="round"/><circle cx="19" cy="109" r="7" fill="${skin}"/><circle cx="101" cy="109" r="7" fill="${skin}"/>${shirtShape}${shirtDetails}${headBack}<ellipse cx="60" cy="47" rx="30" ry="34" fill="${skin}" stroke="#fff5df" stroke-width="2"/>${headFront}${cap}<circle cx="48" cy="49" r="3.8" fill="#263934"/><circle cx="72" cy="49" r="3.8" fill="#263934"/><circle cx="40" cy="60" r="5" fill="#ee9f96" opacity=".58"/><circle cx="80" cy="60" r="5" fill="#ee9f96" opacity=".58"/>${expression}${beard}${glasses}${headset}${accessory}${girl && lowerIndex===2 ? shoesShape : ''}</svg>`;
   }
   window.ShoroAvatarRenderer = { render, female: name => FEMALE.has(String(name)) };
 })();
