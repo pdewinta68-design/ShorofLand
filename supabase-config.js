@@ -2,8 +2,8 @@
  * DILARANG menaruh SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, VAPID_PRIVATE_KEY, atau CRON_SECRET di file ini.
  */
 window.SHOROF_SUPABASE_CONFIG = {
-  url: '',                 // contoh: https://xxxxxxxx.supabase.co
-  anonKey: '',             // Supabase publishable/anon key (aman untuk browser dengan RLS aktif)
+  url: 'https://otvsebruknytckzziacd.supabase.co',                 // contoh: https://xxxxxxxx.supabase.co
+  anonKey: 'sb_publishable_fk_-P2ulbfn6mDhtjmceiA_tX0_nK_U',             // Supabase publishable/anon key (aman untuk browser dengan RLS aktif)
   vapidPublicKey: '',      // VAPID public key untuk Web Push; private key hanya di Edge Function secrets
   timezone: 'Asia/Jakarta'
 };
