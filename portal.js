@@ -29,7 +29,7 @@
     {id:'wazan-puzzle',icon:'⚖️',name:'Wazan Puzzle',house:'Wazan Puzzle',desc:'Susun huruf Fa’, ‘Ain, dan Lam Fi’il dalam tantangan singkat.',href:'/arena/?launch=1#g1',tag:'Akar kata'},
     {id:'tebak-bina',icon:'🔎',name:'Tebak Bina’',house:'Tebak Bina’',desc:'Latihan Mudha’af, Mahmuz, Mitsal/Ajwaf, Naqis/Lafif.',href:'/arena/?launch=1#g2',tag:'Klasifikasi'},
     {id:'word-builder',icon:'🌻',name:'Word Builder',house:'Word Builder',desc:'Rawat kebun kata dan pelajari enam bab Tsulatsi Mujarrad.',href:'/arena/?launch=1#g3',tag:'Kebun'},
-    {id:'wazan-explorer',icon:'🌿',name:'Wazan Explorer: Jungle Adventure',house:'Wazan Explorer',desc:'Jelajahi enam zona bab wazan, lempar dadu, dan selesaikan 10 tantangan.',href:'/arena/?launch=1#g4',tag:'Petualangan'},
+    {id:'wazan-explorer',icon:'🌿',name:'Wazan Explorer: Jungle Adventure',house:'Wazan Explorer',desc:'Jelajahi enam zona bab wazan, lempar dadu, dan selesaikan 5 tantangan.',href:'/arena/?launch=1#g4',tag:'Petualangan'},
     {id:'dhamir-match',icon:'👥',name:'Dhamir Match',house:'Dhamir Match',desc:'Cocokkan dhamir dengan ilustrasi pelaku dalam lima soal.',href:'/arena/?launch=1#g6',tag:'Dhamir'},
     {id:'arabic-movie-maker',icon:'🎬',name:'Arabic Movie Maker',house:'Arabic Movie Maker',desc:'Susun kalimat Arab untuk menghidupkan adegan cerita.',href:'/arena/?launch=1#movie-maker',tag:'Cerita'},
   ];
@@ -210,10 +210,14 @@
     return games.map(g => `<article class="portal-game-card portal-game-card-reference" aria-label="${esc(g.name)} — katalog permainan"><span class="portal-game-tag">${g.tag}</span><span class="portal-game-icon">${g.icon}</span><h3>${esc(g.name)}</h3><p>${esc(g.desc)}</p><span class="portal-game-cta">🏠 Datangi rumah permainan di plaza</span></article>`).join('');
   }
   function plazaGameHouses() {
-    const xs=[32,44,56,68], ys=[43,66];
+    const positions = [
+      [32,36],[50,36],[68,36],
+      [39,54],[61,54],
+      [32,72],[43,72],[68,72]
+    ];
     const colors=[['#e7b96b','#9c633c'],['#9bc6dc','#527f91'],['#a9ca8c','#557d4d'],['#e9a1a0','#a65f59'],['#d7b6df','#795b8d'],['#d7b77d','#8b693e'],['#9dc9ba','#4d7b6c'],['#e4a96e','#a96842']];
     return games.map((g,i)=>{
-      const x=xs[i%4], y=ys[Math.floor(i/4)], palette=colors[i];
+      const [x,y]=positions[i],palette=colors[i];
       return `<button type="button" class="plaza-game-house" data-game-house="${g.id}" data-game-href="${g.href}" data-house-x="${x}" data-house-y="${y}" style="left:${x}%;top:${y}%;--house-wall:${palette[0]};--house-roof:${palette[1]};z-index:${Math.round(y*10)}" aria-label="Rumah ${esc(g.house)}. Dekatkan avatar lalu tekan untuk masuk."><span class="plaza-house-name">${esc(g.house)}</span><span class="plaza-house-roof" aria-hidden="true"></span><span class="plaza-house-front" aria-hidden="true"><i class="plaza-house-window left"></i><i class="plaza-house-window right"></i><i class="plaza-house-door"></i></span><span class="plaza-house-icon" aria-hidden="true">${g.icon}</span><span class="plaza-house-enter">Masuk</span></button>`;
     }).join('');
   }
@@ -248,34 +252,57 @@
   function plazaSection(statsData, isTeacher, profile) {
     const avatarName = statsData.avatarCustom?.name || statsData.avatar || 'Zaid';
     return `<section class="plaza-section" id="plaza">
-      <div class="portal-section-head"><div><span class="portal-eyebrow">BAGIAN 2 · ARENA TUNGGU KELAS</span><h2>Plaza Belajar Virtual</h2><p>Jelajahi area tunggu dan datangi salah satu dari delapan rumah permainan.</p></div><span class="plaza-section-note">🏠 8 rumah destinasi</span></div>
-      <div class="plaza-world" data-plaza-world tabindex="0" role="application" aria-label="Arena tunggu kelas. Gerakkan avatar dengan tombol panah atau WASD, dekati rumah permainan, lalu tekan rumah untuk masuk.">
-        <nav class="plaza-side-nav" aria-label="Navigasi plaza">
-          <button type="button" data-plaza-jump="home">🏡<small>Beranda</small></button>
-          <button type="button" data-plaza-jump="games">🎮<small>Rumah Game</small></button>
-          <button type="button" data-plaza-action="class">👥<small>Kelas</small></button>
-          <button type="button" data-plaza-jump="plaza">📍<small>Destinasi</small></button>
-          <button type="button" data-plaza-action="shop">🛍️<small>Toko</small></button>
-        </nav>
-        <div class="plaza-top-hud"><strong>🏫 Arena Tunggu Kelas</strong><p>${isTeacher?'Dampingi siswa dan gunakan rumah permainan untuk membuka materi kelas.':'Gerakkan avatar menuju rumah permainan. Dekati pintu rumah, lalu tekan untuk mulai bermain.'}<br><b>${isTeacher?'Selamat mengajar!':'Pilih rumah petualanganmu!'}</b></p></div>
+      <div class="portal-section-head"><div><span class="portal-eyebrow">BAGIAN 2 · SĀḤAT AL-LUGHAH</span><h2>Sāḥat al-Lughah · Plaza Bahasa</h2><p>Jelajahi plaza, sapa teman, dan datangi salah satu dari delapan rumah permainan.</p></div><span class="plaza-section-note">🏠 8 rumah destinasi</span></div>
+      <div class="plaza-world" data-plaza-world tabindex="0" role="application" aria-label="Sāḥat al-Lughah. Gerakkan avatar dengan tombol panah atau WASD, dekati rumah permainan, lalu tekan rumah untuk masuk.">
+        <div class="plaza-top-hud"><strong>🌿 Sāḥat al-Lughah</strong><p>${isTeacher?'Dampingi siswa dan gunakan rumah permainan untuk membuka latihan kelas.':'Gerakkan avatar menuju rumah permainan. Dekati pintu rumah, lalu tekan untuk mulai bermain.'}<br><b>${isTeacher?'Selamat mengajar!':'Pilih rumah petualanganmu!'}</b></p></div>
         <span class="plaza-npc-count">👥 12 karakter pendamping · NPC</span>
-        <span class="plaza-world-label">✦ Desa Rumah Permainan Shorofland</span>
-        <div class="plaza-gate-open-visual" aria-hidden="true"><span class="gate-leaf left"></span><span class="gate-leaf right"></span></div>
+        <span class="plaza-world-label">✦ Sāḥat al-Lughah · Desa Shorofland</span>
+        <svg class="plaza-destination-trail" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><path d="M320 205 C390 170 445 175 500 205 S630 245 680 205 C650 285 570 325 500 345 S390 390 390 455 C420 520 500 540 680 520" fill="none" stroke="#e8c77f" stroke-width="22" stroke-linecap="round" opacity=".30"/><path d="M320 205 C390 170 445 175 500 205 S630 245 680 205 C650 285 570 325 500 345 S390 390 390 455 C420 520 500 540 680 520" fill="none" stroke="#fff4d7" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 18" opacity=".8"/></svg>
         <div class="plaza-game-houses" id="plaza-destinations" aria-label="Delapan rumah destinasi permainan">${plazaGameHouses()}</div>
         ${plazaNPCs()}
-        <button type="button" class="plaza-character plaza-player" data-plaza-player style="left:50%;top:84%" aria-label="Avatar pemain ${esc(profile.name)}"><span class="plaza-character-name">${esc(profile.name)}</span>${avatarSVG(statsData,avatarName)}<span class="plaza-player-marker" aria-hidden="true">▼</span></button>
-        <div class="plaza-social" aria-label="Emote plaza"><button type="button" data-emote="💬" aria-label="Chat">💬</button><button type="button" data-emote="😊" aria-label="Senyum">😊</button><button type="button" data-emote="👍" aria-label="Jempol">👍</button><button type="button" data-emote="👋" aria-label="Lambaian">👋</button></div>
+        <button type="button" class="plaza-shop-kiosk" data-plaza-action="shop" style="left:50%;top:84%" aria-label="Buka Kios Kostum dan Toko Shorofland"><span class="plaza-shop-sign">🛍️ Toko Shorofland</span><span class="plaza-shop-roof" aria-hidden="true"></span><span class="plaza-shop-front" aria-hidden="true"><i></i><b>SHOP</b><i></i></span><span class="plaza-shop-counter" aria-hidden="true"></span><span class="plaza-shop-enter">Belanja</span></button>
+        <button type="button" class="plaza-character plaza-player" data-plaza-player style="left:59%;top:88%" aria-label="Avatar pemain ${esc(profile.name)}"><span class="plaza-character-name">${esc(profile.name)}</span>${avatarSVG(statsData,avatarName)}<span class="plaza-player-marker" aria-hidden="true">▼</span></button>
         <div class="plaza-chat" data-plaza-chat role="status" aria-live="polite">${isTeacher?'Selamat datang, Guru! Arahkan siswa untuk mendatangi rumah permainan.':'Halo '+esc(profile.name)+'! Gunakan tombol arah atau W A S D untuk mendatangi rumah permainan.'}</div>
+        <div class="plaza-gate-assembly" aria-hidden="true"><div class="plaza-gate-sign"><strong>GERBANG PLAZA</strong><small>SHOROFLAND</small></div><span class="plaza-gate-door left"></span><span class="plaza-gate-door right"></span></div>
         <div class="plaza-gate-status" data-gate-label>🔒 Gerbang tertutup</div>
         <div class="plaza-bottom-actions">
           <button type="button" data-plaza-action="roster">👥 Daftar Siswa (12)</button>
           <button type="button" class="primary" data-plaza-action="quiz">▶ <span>${isTeacher?'Mulai Quiz':'Petunjuk Kelas'}</span></button>
-          <button type="button" data-plaza-action="gate">🔓 <span>Buka Pintu</span></button>
+          <button type="button" data-plaza-action="gate">🔓 <span>Buka Gerbang</span></button>
         </div>
         <div class="plaza-dpad" aria-label="Kontrol gerak avatar"><button type="button" data-move="up" aria-label="Bergerak ke atas">↑</button><button type="button" data-move="left" aria-label="Bergerak ke kiri">←</button><button type="button" data-move="down" aria-label="Bergerak ke bawah">↓</button><button type="button" data-move="right" aria-label="Bergerak ke kanan">→</button></div>
         <div class="portal-modal-backdrop" data-roster-modal hidden><section class="portal-modal" role="dialog" aria-modal="true" aria-labelledby="plaza-roster-title"><div class="portal-modal-head"><h2 id="plaza-roster-title">Daftar Siswa & Guru Pendamping</h2><button type="button" class="portal-modal-close" data-roster-close aria-label="Tutup">×</button></div><p>Karakter berikut adalah NPC pendamping yang tersedia secara lokal, bukan pemain yang sedang online.</p><div class="plaza-roster-grid">${plazaRosterCards()}</div></section></div>
       </div>
-      <p class="plaza-hint">Gerakkan avatar dengan tombol panah atau W A S D. Di HP, gunakan tombol arah. Jika sudah dekat pintu rumah permainan, tekan rumah tersebut untuk masuk. Karakter selain akunmu adalah NPC pendamping.</p>
+      <p class="plaza-hint">Gerakkan avatar dengan tombol panah atau W A S D. Di HP, gunakan tombol arah. Jika sudah dekat pintu rumah permainan, tekan rumah tersebut untuk masuk. NPC akan berjalan menyusuri jalur plaza.</p>
+      <div class="plaza-social-strip" aria-label="Sapaan untuk teman di plaza"><strong>💬 Sapaan teman</strong><div class="plaza-social"><button type="button" data-emote="💬" aria-label="Chat">💬</button><button type="button" data-emote="😊" aria-label="Senyum">😊</button><button type="button" data-emote="👍" aria-label="Jempol">👍</button><button type="button" data-emote="👋" aria-label="Lambaian">👋</button></div></div>
+    </section>`;
+  }
+
+  function dailyReminderCard(statsData, streak, activeProfile, avatarName) {
+    if (!activeProfile || activeProfile.role !== 'siswa' || streak.completedToday) return '';
+    const reminderKey = `shorof-reminder-dismissed:${String(activeProfile.email||'').trim().toLowerCase()}:${dateKey(new Date())}`;
+    try { if (localStorage.getItem(reminderKey) === '1') return ''; } catch (_) {}
+    const hour = Number(new Intl.DateTimeFormat('en-US',{hour:'2-digit',hourCycle:'h23',timeZone:'Asia/Jakarta'}).format(new Date()));
+    const current = Math.max(0, Number(streak.current) || 0);
+    let tone = 'morning', mood = '😊', headline = `Selamat pagi, ${activeProfile.name}!`;
+    if (hour >= 11 && hour < 16) { tone='day'; mood='🤗'; headline=`Hei, ${activeProfile.name}! Sudah siap latihan?`; }
+    else if (hour >= 16 && hour < 20) { tone='afternoon'; mood='🥺'; headline=`Yuk, luangkan 5 menit, ${activeProfile.name}!`; }
+    else if (hour >= 20 || hour < 5) { tone='night'; mood='😴'; headline=`Sudah malam, ${activeProfile.name}...`; }
+    if (current > 0) {
+      tone = hour >= 20 || hour < 5 ? 'urgent-night' : 'urgent';
+      mood = hour >= 20 || hour < 5 ? '🥺' : '🔥';
+      headline = `Jangan biarkan api ${current} harimu padam, ${activeProfile.name}!`;
+    }
+    const copy = current > 0
+      ? `Kamu sudah menjaga streak ${current} hari berturut-turut. Selesaikan minimal satu soal hari ini agar api belajarmu tetap menyala.`
+      : `Belum ada aktivitas belajar hari ini. Mulai satu misi singkat berisi 5 soal untuk menyalakan streak pertamamu.`;
+    return `<section class="shoro-daily-reminder tone-${tone}" data-daily-reminder data-reminder-key="${esc(reminderKey)}" role="status" aria-live="polite">
+      <button type="button" class="shoro-reminder-close" data-reminder-dismiss aria-label="Tutup pengingat">×</button>
+      <div class="shoro-reminder-avatar"><div class="shoro-reminder-avatar-art">${avatarSVG(statsData,avatarName)}</div><span class="shoro-reminder-mood" aria-hidden="true">${mood}</span></div>
+      <div class="shoro-reminder-copy"><div class="shoro-reminder-count"><span aria-hidden="true">🔥</span><strong>${current}</strong><small>${current ? 'hari berturut-turut' : 'streak dimulai hari ini'}</small></div><span class="shoro-reminder-kicker">🌿 PENGINGAT BELAJAR HARIAN</span><h2>${esc(headline)}</h2><p>${esc(copy)}</p>
+        <div class="shoro-reminder-meta"><span>${current ? `🔥 ${current} hari beruntun` : '🔥 Ayo mulai streak pertamamu'}</span><span>🎯 1 misi · 5 soal</span></div>
+        <a href="#plaza" data-plaza-nav>Mulai belajar sekarang <span aria-hidden="true">→</span></a>
+      </div>
     </section>`;
   }
 
@@ -288,8 +315,9 @@
     const score = Number(statsData.score)||0, nilai = Number(statsData.nilai)||0;
     const coins = Number(statsData.coins)||0;
     const isTeacher = profile.role === 'guru';
-    const resume = '/arena/';
     const avatarName = statsData.avatarCustom?.name || statsData.avatar || 'Zaid';
+    const streak = statsData.streak || {current:0, longest:0, completedToday:false};
+    const dailyReminder = isTeacher ? '' : dailyReminderCard(statsData, streak, profile, avatarName);
     const roleLabel = isTeacher ? 'Guru' : 'Siswa';
     const learningMode = isTeacher ? 'Mengajar' : 'Mandiri';
     const hero = `
@@ -313,15 +341,14 @@
       <div class="portal-stat"><span>Permata</span><strong>💎 ${gems}</strong><small>Hadiah pencapaian khusus</small></div>
       <div class="portal-stat"><span>Bintang</span><strong>⭐ ${stars}</strong><small>Penghargaan belajar</small></div>
     </section>`;
-    const streak = statsData.streak || {current:0, longest:0, completedToday:false};
     const streakPreview = isTeacher ? '' : `<section class="portal-streak-preview"><div class="portal-streak-flame">🔥</div><div class="portal-streak-copy"><span class="portal-eyebrow">STREAK HARIAN</span><strong>${Number(streak.current)||0} hari berturut-turut</strong><p>${streak.completedToday?'Misi hari ini sudah selesai. Api tetap menyala!':'Selesaikan minimal satu soal hari ini agar api tetap menyala.'}</p></div><a href="#streak" data-open-streak>Lihat kalender streak →</a></section>`;
-    const mission = isTeacher ? `<section class="portal-mission"><span class="mission-icon">🧭</span><div><strong>Rancang alur belajar hari ini</strong><p>Pilih satu permainan untuk pembuka, latihan inti, atau penguatan materi di kelas.</p></div><a href="/arena/">Pilih permainan →</a></section>` : `<section class="portal-mission"><span class="mission-icon">🌟</span><div><strong>Misi hari ini: selesaikan satu tantangan shorof</strong><p>Mulai dari permainan favoritmu dan kumpulkan XP untuk menaikkan level.</p></div><a href="#plaza-destinations" data-plaza-nav>Ke rumah permainan →</a></section>`;
+    const mission = isTeacher ? `<section class="portal-mission"><span class="mission-icon">🧭</span><div><strong>Rancang alur belajar hari ini</strong><p>Pilih satu permainan untuk pembuka, latihan inti, atau penguatan materi di kelas.</p></div><a href="/arena/">Pilih permainan →</a></section>` : `<section class="portal-mission"><span class="mission-icon">🌟</span><div><strong>Misi hari ini: selesaikan satu tantangan shorof</strong><p>Setiap permainan berisi 5 soal per misi. Mulai dari permainan favoritmu dan kumpulkan XP untuk menaikkan level.</p></div><a href="#plaza-destinations" data-plaza-nav>Ke rumah permainan →</a></section>`;
     const teacherPanel = isTeacher
       ? `<section class="portal-two-col"><div class="portal-panel"><h3>🧑‍🏫 Dashboard guru</h3><p>Pantau streak, XP, nilai, akurasi per permainan, dan aktivitas siswa yang tergabung di kelasmu.</p><a class="portal-primary-link" href="#teacher-dashboard" data-teacher-dashboard>Buka dashboard kelas →</a><div class="teacher-tools"><div class="teacher-tool"><strong>📊 Analitik belajar</strong><small>Rekap harian, mingguan, dan bulanan</small></div><div class="teacher-tool"><strong>🔥 Pantau streak</strong><small>Kenali siswa yang konsisten dan yang mulai tidak aktif</small></div></div></div><div class="portal-panel portal-guide"><h3>📘 Kelola kelas</h3><p>Buat kelas dan bagikan kode bergabung kepada siswa. Hanya siswa yang terdaftar di kelasmu yang dapat kamu pantau.</p><form id="teacher-create-class" class="portal-inline-form"><input name="className" maxlength="80" placeholder="Nama kelas, mis. VII A" required><button type="submit">Buat kelas</button></form><small class="portal-muted">Akun guru harus lebih dahulu disetujui administrator Supabase.</small></div></section>`
       : `<section class="portal-two-col"><div class="portal-panel"><h3>📖 Jalur belajar yang bisa kamu pilih</h3><p>Mulai dari bentuk kata, lanjutkan ke wazan dan bina’, lalu gunakan dhamir untuk mengenali pelaku dalam kalimat.</p><div class="teacher-tools"><div class="teacher-tool"><strong>01 · Kenali shighat</strong><small>Madhi, mudhari’, amr, dan bentuk lainnya</small></div><div class="teacher-tool"><strong>02 · Temukan wazan</strong><small>Enam bab Tsulatsi Mujarrad</small></div><div class="teacher-tool"><strong>03 · Klasifikasi bina’</strong><small>Shahih dan mu’tal</small></div><div class="teacher-tool"><strong>04 · Cocokkan dhamir</strong><small>Pelaku dan kata ganti</small></div></div></div><div class="portal-panel"><h3>✨ Tips petualangan</h3><p>Jangan terburu-buru memilih jawaban. Perhatikan harakat ‘ain fi’il, posisi huruf asli, dan perubahan bentuk kata. Setiap jawaban yang dikirim membantu menjaga streak harian.</p><a class="portal-secondary" href="#plaza-destinations" data-plaza-nav>Kunjungi rumah permainan →</a></div><div class="portal-panel"><h3>🏫 Gabung kelas guru</h3><p>Minta kode kepada guru. Guru dapat melihat dan menyalinnya di Dashboard Guru → Kode kelas untuk siswa.</p><form id="student-join-class" class="portal-inline-form"><input name="joinCode" maxlength="12" placeholder="Kode kelas" required><button type="submit">Gabung kelas</button></form></div></section>`;
     const plaza = plazaSection(statsData,isTeacher,profile);
-    const adventures = `<section class="portal-adventures" id="adventures"><div class="portal-section-head"><div><h2>${isTeacher?'Katalog permainan untuk kelas':'Pilihan halaman petualangan'}</h2><p>${isTeacher?'Daftar permainan yang tersedia di delapan rumah destinasi.':'Kartu ini adalah katalog bergambar. Untuk bermain, gerakkan avatar di Arena Tunggu Kelas dan datangi rumah permainan.'}</p></div><span class="plaza-section-note">🔒 Akses melalui plaza</span></div><div class="portal-game-grid">${gameCards()}</div></section>`;
-    const html = `<div class="portal-dashboard">${hero}${stats}${plaza}${adventures}${streakPreview}${mission}${teacherPanel}</div>`;
+    const adventures = `<section class="portal-adventures" id="adventures"><div class="portal-section-head"><div><h2>${isTeacher?'Katalog permainan untuk kelas':'Pilihan halaman petualangan'}</h2><p>${isTeacher?'Daftar permainan yang tersedia di delapan rumah destinasi.':'Kartu ini adalah katalog bergambar. Untuk bermain, gerakkan avatar di Sāḥat al-Lughah dan datangi rumah permainan.'}</p></div><span class="plaza-section-note">🔒 Akses melalui plaza</span></div><div class="portal-game-grid">${gameCards()}</div></section>`;
+    const html = `<div class="portal-dashboard">${hero}${dailyReminder}${stats}${plaza}${adventures}${streakPreview}${mission}${teacherPanel}</div>`;
     page(html, isTeacher?'teacher-home':'student-home', animate);
   }
   function buildYearCalendar(year, rows, options={}) {
@@ -499,6 +526,13 @@
     renderLogin(true);
   }
   document.addEventListener('click', (event) => {
+    const dismissReminder = event.target.closest('[data-reminder-dismiss]');
+    if (dismissReminder) {
+      const card = dismissReminder.closest('[data-daily-reminder]');
+      try { if (card?.dataset.reminderKey) localStorage.setItem(card.dataset.reminderKey, '1'); } catch (_) {}
+      card?.remove();
+      return;
+    }
     const portalAction = event.target.closest('[data-portal-action]');
     if (portalAction) {
       const action = portalAction.dataset.portalAction;

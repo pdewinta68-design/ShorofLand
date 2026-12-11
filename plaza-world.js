@@ -25,6 +25,7 @@
     cleanup?.();
     const world=root?.querySelector('[data-plaza-world]');
     if(!world) return;
+    const plazaSection=world.closest('.plaza-section')||world;
     const player=world.querySelector('[data-plaza-player]');
     const chat=world.querySelector('[data-plaza-chat]');
     const modal=world.querySelector('[data-roster-modal]');
@@ -33,13 +34,19 @@
     if(!player) return;
 
     const npcNodes=[...world.querySelectorAll('[data-npc]')];
-    const npcState=npcNodes.map(node=>{const base={x:parsePct(node.style.left),y:parsePct(node.style.top)};node.style.zIndex=String(layer(base.y));return {node,name:node.dataset.npc||'Teman',base};});
+    const npcState=npcNodes.map(node=>{
+      const base={x:parsePct(node.style.left),y:parsePct(node.style.top)};
+      const span=base.y<35?2.6:base.y<80?2.5:3.1;
+      const lane={minX:clamp(base.x-span,9,89),maxX:clamp(base.x+span,11,91),minY:Math.max(24,base.y-(base.y<35?.7:base.y<80?1:0.8)),maxY:Math.min(89,base.y+(base.y<35?.7:base.y<80?1:0.8))};
+      node.style.zIndex=String(layer(base.y));
+      return {node,name:node.dataset.npc||'Teman',base,lane,direction:Math.random()<.5?-1:1,step:Math.random()*6};
+    });
     const houses=[...world.querySelectorAll('[data-game-house]')].map(node=>({
       node,id:node.dataset.gameHouse,name:node.querySelector('.plaza-house-name')?.textContent||node.dataset.gameHouse,
       href:node.dataset.gameHref,x:parsePct(node.dataset.houseX),y:parsePct(node.dataset.houseY),entryY:parsePct(node.dataset.houseY)+4.5
     }));
 
-    let x=50,y=84,facing='down',walkTimer=0,emoteTimer=0,roamTimer=0,gateOpen=false;
+    let x=59,y=88,facing='down',walkTimer=0,emoteTimer=0,roamTimer=0,gateOpen=false;
     const step=2.7;
     const directions={up:[0,-step],down:[0,step],left:[-step,0],right:[step,0]};
     const faceScale={left:-1,right:1,up:1,down:1};
@@ -50,6 +57,7 @@
       {name:'bangku-kiri',x1:21,x2:33,y1:76,y2:85},
       {name:'bangku-kanan',x1:76,x2:89,y1:76,y2:85},
       {name:'papan-kelas',x1:82,x2:96,y1:44,y2:62},
+      {name:'kios-kostum',x1:44,x2:56,y1:73,y2:83},
       {name:'gerbang-bawah',x1:42,x2:58,y1:92,y2:100}
     ];
     const houseBlockers=houses.map(h=>({name:h.name,x1:h.x-4.1,x2:h.x+4.1,y1:h.y-14.5,y2:h.y-1.2}));
@@ -127,8 +135,8 @@
       if(name==='gate'){
         gateOpen=!gateOpen;world.dataset.gate=gateOpen?'open':'closed';
         if(gateLabel){gateLabel.textContent=gateOpen?'🔓 Gerbang terbuka':'🔒 Gerbang tertutup';gateLabel.classList.toggle('is-open',gateOpen);}
-        if(gateButton)gateButton.innerHTML=gateOpen?'🔒 <span>Tutup Pintu</span>':'🔓 <span>Buka Pintu</span>';
-        say(gateOpen?'Gerbang plaza terbuka. Pilih salah satu rumah permainan untuk melanjutkan.':'Gerbang plaza ditutup kembali.');return;
+        if(gateButton)gateButton.innerHTML=gateOpen?'🔒 <span>Tutup Gerbang</span>':'🔓 <span>Buka Gerbang</span>';
+        say(gateOpen?'Dua daun gerbang terbuka ke samping. Silakan lanjutkan petualangan.':'Gerbang plaza ditutup kembali.');return;
       }
       if(name==='quiz'){
         if(profile?.role==='guru'){say('Membuka mode proyektor untuk guru.');window.location.assign('/arena/?present=1&launch=1#g0');}
@@ -144,29 +152,38 @@
       if(name==='shop'){say('Membuka ruang ganti Avatar Studio. Kostum tersimpan pada profil aktif.');window.location.assign('/arena/?launch=1#avatars');return;}
     }
     function moveNpc(entry){
-      const base=entry.base;
-      const current={x:parsePct(entry.node.style.left,base.x),y:parsePct(entry.node.style.top,base.y)};
-      const candidates=[
-        {x:base.x+(Math.random()*2.8-1.4),y:base.y+(Math.random()*2.2-1.1)},
-        {x:current.x+(Math.random()*1.8-.9),y:current.y+(Math.random()*1.4-.7)},
-        {x:base.x,y:base.y}
-      ];
-      const next=candidates.map(p=>({x:clamp(p.x,10,90),y:clamp(p.y,26,87)})).find(p=>{
-        if(near(p,{x,y},7,10))return false;
-        if(staticBlockers.some(r=>rectContains(r,p,.3)))return false;
-        if(houseBlockers.some(r=>rectContains(r,p,.3)))return false;
-        return npcPoints().every(n=>n.node===entry.node||!near(p,n,5.8,8.8));
-      });
-      if(!next)return;
-      entry.node.classList.add('is-walking');entry.node.style.left=`${next.x}%`;entry.node.style.top=`${next.y}%`;entry.node.style.zIndex=String(layer(next.y));
-      window.setTimeout(()=>entry.node.classList.remove('is-walking'),420);
+      const current={x:parsePct(entry.node.style.left,entry.base.x),y:parsePct(entry.node.style.top,entry.base.y)};
+      const lane=entry.lane;
+      let direction=entry.direction||1;
+      let nextX=current.x+direction*1.65;
+      if(nextX>lane.maxX||nextX<lane.minX){direction*=-1;nextX=current.x+direction*1.65;}
+      entry.step=(entry.step||0)+1;
+      const bob=Math.sin(entry.step*.75)*.45;
+      const next={x:clamp(nextX,lane.minX,lane.maxX),y:clamp(entry.base.y+bob,lane.minY,lane.maxY)};
+      if(near(next,{x,y},5.8,8.8)||!canOccupy(next,{ignoreNpc:entry.node})){
+        entry.direction*=-1;
+        return;
+      }
+      entry.direction=direction;
+      entry.node.style.setProperty('--plaza-face-scale',direction<0?-1:1);
+      entry.node.dataset.facing=direction<0?'left':'right';
+      entry.node.classList.add('is-walking');
+      entry.node.style.left=`${next.x}%`;
+      entry.node.style.top=`${next.y}%`;
+      entry.node.style.zIndex=String(layer(next.y));
+      window.setTimeout(()=>entry.node.classList.remove('is-walking'),1250);
     }
     function startNpcRoaming(){
       roamTimer=window.setInterval(()=>{
         const pool=npcState.filter(entry=>!entry.node.matches(':hover,:focus-visible'));
         if(!pool.length)return;
-        moveNpc(pool[Math.floor(Math.random()*pool.length)]);
-      },3200);
+        const chosen=[];
+        while(chosen.length<Math.min(3,pool.length)){
+          const next=pool[Math.floor(Math.random()*pool.length)];
+          if(!chosen.includes(next))chosen.push(next);
+        }
+        chosen.forEach(moveNpc);
+      },1450);
     }
     function click(event){
       const close=event.target.closest('[data-roster-close]');if(close){hideRoster();return;}
@@ -182,7 +199,7 @@
         const target=jump.dataset.plazaJump;
         if(target==='home'){window.scrollTo({top:0,behavior:'smooth'});return;}
         if(target==='games'){world.querySelector('#plaza-destinations')?.scrollIntoView({behavior:'smooth',block:'center'});say('Delapan rumah permainan ada di tengah plaza. Datangi rumah yang kamu inginkan.');return;}
-        if(target==='plaza'){world.focus({preventScroll:true});say('Kamu berada di Arena Tunggu Kelas Shorofland.');return;}
+        if(target==='plaza'){world.focus({preventScroll:true});say('Kamu berada di Sāḥat al-Lughah, Plaza Bahasa Shorofland.');return;}
       }
       if(event.target.closest('[data-plaza-player]'))say('Itu avatarmu! Gunakan tombol arah atau W A S D untuk berjalan.');
     }
@@ -198,12 +215,12 @@
     function focusWorld(){world.focus({preventScroll:true});}
 
     houses.forEach(h=>{h.node.style.zIndex=String(layer(h.y));});
-    world.addEventListener('click',click);
+    plazaSection.addEventListener('click',click);
     world.addEventListener('pointerdown',focusWorld);
     document.addEventListener('keydown',keydown);
     render();startNpcRoaming();
     cleanup=()=>{
-      world.removeEventListener('click',click);world.removeEventListener('pointerdown',focusWorld);document.removeEventListener('keydown',keydown);
+      plazaSection.removeEventListener('click',click);world.removeEventListener('pointerdown',focusWorld);document.removeEventListener('keydown',keydown);
       window.clearTimeout(walkTimer);window.clearTimeout(emoteTimer);window.clearInterval(roamTimer);
     };
   }

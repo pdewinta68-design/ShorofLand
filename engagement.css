@@ -8,3 +8,42 @@
 @media(max-width:760px){.portal-streak-preview{align-items:flex-start;flex-wrap:wrap}.portal-streak-preview>a{margin-left:74px}.streak-hero{grid-template-columns:auto 1fr}.streak-best{grid-column:1/-1;justify-self:start}.streak-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.streak-next-panel{align-items:flex-start;flex-direction:column}.streak-badge-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.shoro-music-toggle{right:10px;bottom:10px;padding:9px 11px;font-size:11px}.shoro-streak-chip{left:10px;bottom:10px;padding:9px 11px}.shoro-mission-toast{top:10px}.streak-calendar{gap:5px}.streak-day{min-height:65px;border-radius:10px}.streak-day strong{font-size:16px}.streak-section-head{align-items:flex-start;flex-direction:column}.streak-summary-grid strong{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.streak-hero-flame,.shoro-mission-toast{animation:none}}
+
+
+/* Personalized daily learning reminder — original Shorofland palette and the student's own avatar. */
+.shoro-daily-reminder{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(116px,160px) minmax(0,1fr);align-items:center;gap:20px;min-height:166px;padding:20px 28px 20px 20px;border:1px solid #e3c987;border-radius:24px;overflow:hidden;background:linear-gradient(125deg,#d9eff2,#eef8ef 62%,#fff9e8);box-shadow:0 9px 24px #244c3b16;animation:shoroReminderIn .55s cubic-bezier(.2,.75,.2,1) both}
+.shoro-daily-reminder:before{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:-55px;top:-95px;border:1px solid #fff9;border-radius:50%;box-shadow:0 0 0 22px #fff3,0 0 0 48px #fff2}
+.shoro-reminder-avatar{position:relative;display:grid;place-items:end center;min-height:128px;border:1px solid #ffffffa8;border-radius:20px;background:radial-gradient(circle at 50% 24%,#fff8d7 0 30%,#cfe7d3 31% 100%);box-shadow:inset 0 -8px 16px #315b3b17}
+.shoro-reminder-avatar-art{display:grid;place-items:end center;width:100px;height:132px;overflow:hidden}
+.shoro-reminder-avatar-art svg{width:100%;height:100%;filter:drop-shadow(0 5px 3px #173f3630);animation:shoroReminderBob 2.6s ease-in-out infinite}
+.shoro-reminder-mood{position:absolute;right:9px;top:7px;display:grid;place-items:center;width:36px;height:36px;border:1px solid #f1d48f;border-radius:50%;background:#fffaf0;font-size:22px;box-shadow:0 3px 8px #173f3620;animation:shoroReminderMood 2s ease-in-out infinite}
+.shoro-reminder-copy{min-width:0;padding-right:18px}
+.shoro-reminder-kicker{display:inline-flex;align-items:center;gap:6px;color:#85662d;font-size:10px;font-weight:950;letter-spacing:1.5px}
+.shoro-reminder-copy h2{margin:6px 0 7px;color:#174c3d;font:900 clamp(20px,2.3vw,29px)/1.12 Georgia,serif}
+.shoro-reminder-copy p{max-width:760px;margin:0;color:#49675a;font-size:13px;line-height:1.55}
+.shoro-reminder-meta{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.shoro-reminder-meta span{display:inline-flex;align-items:center;gap:4px;padding:6px 9px;border:1px solid #ffffffb8;border-radius:999px;background:#ffffffa8;color:#285944;font-size:10px;font-weight:900}
+.shoro-reminder-copy>a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #e5cb8d;border-radius:12px;background:linear-gradient(120deg,#174f40,#2e7858);color:#fff8e8;font-size:12px;font-weight:950;box-shadow:0 4px 0 #124333}
+.shoro-reminder-copy>a:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.shoro-reminder-close{position:absolute;z-index:3;top:10px;right:11px;display:grid;place-items:center;width:29px;height:29px;border:1px solid #ffffffa8;border-radius:50%;background:#ffffff85;color:#315847;font-size:20px;line-height:1;cursor:pointer}
+.shoro-daily-reminder.tone-day{background:linear-gradient(125deg,#cfeef8,#e8f6ee 62%,#fff9e8)}
+.shoro-daily-reminder.tone-afternoon{background:linear-gradient(125deg,#e9defb,#f5e9fa 60%,#fff4e5)}
+.shoro-daily-reminder.tone-night{background:linear-gradient(125deg,#dce3fb,#e9e9fb 62%,#f5efff)}
+.shoro-daily-reminder.tone-urgent{background:linear-gradient(125deg,#ffe5c7,#ffefdc 60%,#fff7e7);border-color:#e6b66e}
+.shoro-daily-reminder.tone-urgent-night{background:linear-gradient(125deg,#f6d9d7,#f6e2e8 60%,#fff0e6);border-color:#d99a8e}
+.shoro-daily-reminder.tone-urgent .shoro-reminder-copy h2,.shoro-daily-reminder.tone-urgent-night .shoro-reminder-copy h2{color:#8c3e2e}
+.shoro-daily-reminder.tone-night .shoro-reminder-avatar{background:radial-gradient(circle at 50% 24%,#fff7d6 0 30%,#d6dff1 31% 100%)}
+.shoro-daily-reminder.tone-urgent .shoro-reminder-avatar,.shoro-daily-reminder.tone-urgent-night .shoro-reminder-avatar{background:radial-gradient(circle at 50% 24%,#fff4d4 0 30%,#f3d5c4 31% 100%)}
+@keyframes shoroReminderIn{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes shoroReminderBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes shoroReminderMood{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@media(max-width:760px){.shoro-daily-reminder{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:15px 35px 15px 12px;border-radius:18px}.shoro-reminder-avatar{min-height:110px;border-radius:14px}.shoro-reminder-avatar-art{width:74px;height:108px}.shoro-reminder-mood{right:3px;top:4px;width:27px;height:27px;font-size:17px}.shoro-reminder-copy h2{font-size:20px}.shoro-reminder-copy p{font-size:11px}.shoro-reminder-kicker{font-size:8px;letter-spacing:1px}.shoro-reminder-meta span{font-size:9px;padding:5px 7px}.shoro-reminder-copy>a{font-size:10px;padding:9px 11px}}
+@media(max-width:420px){.shoro-daily-reminder{grid-template-columns:72px minmax(0,1fr);gap:9px;padding:12px 31px 12px 9px}.shoro-reminder-avatar-art{width:63px;height:95px}.shoro-reminder-copy h2{font-size:17px}.shoro-reminder-copy p{font-size:10px}.shoro-reminder-meta{gap:4px;margin:8px 0}.shoro-reminder-meta span{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.shoro-daily-reminder,.shoro-reminder-avatar-art svg,.shoro-reminder-mood{animation:none!important}}
+
+.shoro-reminder-count{display:inline-flex;align-items:center;gap:6px;margin-bottom:3px;color:#174d3e}
+.shoro-reminder-count>span{font-size:27px;line-height:1;filter:drop-shadow(0 2px 2px #a66b2c33)}
+.shoro-reminder-count strong{font:900 30px/1 Georgia,serif;color:#d46d2d}
+.shoro-reminder-count small{align-self:center;padding-top:6px;color:#6d7560;font-size:10px;font-weight:900}
+.shoro-daily-reminder.tone-urgent .shoro-reminder-count strong,.shoro-daily-reminder.tone-urgent-night .shoro-reminder-count strong{color:#c84d32}
+@media(max-width:760px){.shoro-reminder-count>span{font-size:22px}.shoro-reminder-count strong{font-size:25px}.shoro-reminder-count small{font-size:8px}}

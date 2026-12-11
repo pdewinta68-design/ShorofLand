@@ -157,3 +157,70 @@
 @media(max-width:900px){.plaza-game-house{width:clamp(46px,8.2vw,74px);height:clamp(64px,11vw,90px)}.plaza-house-name{font-size:7px}.plaza-house-icon{font-size:16px}.plaza-house-enter{font-size:6px}.plaza-section-note{font-size:9px;padding:6px 8px}}
 @media(max-width:680px){.plaza-game-house{width:40px;height:64px}.plaza-house-name{top:-14px;max-width:56px;padding:2px 4px;font-size:6px;white-space:normal;text-align:center}.plaza-house-roof{height:40%}.plaza-house-front{left:10%;right:10%;height:60%;border-width:1.5px}.plaza-house-window{border-width:1px}.plaza-house-icon{font-size:14px}.plaza-house-enter{bottom:0;font-size:6px;padding:1px 5px}.plaza-chat{max-width:calc(100% - 150px)}.plaza-section .portal-section-head{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.plaza-game-house,.plaza-npc,.plaza-player{transition:none!important}.plaza-game-house.is-too-far{animation:none!important}}
+
+
+/* Sāḥat al-Lughah redesign: clear open floor, a central costume kiosk, and a compact hinged gate. */
+.plaza-side-nav{display:none!important}
+.plaza-destination-trail{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.plaza-world-label{left:30%;top:29%;max-width:34%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plaza-game-house{width:clamp(50px,7.1vw,116px);height:clamp(68px,8.5vw,108px)}
+.plaza-house-name{max-width:112px;white-space:normal;text-align:center}
+.plaza-npc{transition:left 1.25s ease-in-out,top 1.25s ease-in-out}
+.plaza-character.is-walking .plaza-character-sprite,.plaza-character.is-walking .shoro-chibi{animation:plazaWalk .24s ease-in-out 5 alternate}
+.plaza-shop-kiosk{position:absolute;z-index:11;display:grid;justify-items:center;align-content:end;left:50%;top:84%;width:clamp(78px,8.2vw,126px);height:clamp(72px,8.8vw,104px);padding:0;border:0;background:transparent;color:#234b3b;transform:translate(-50%,-100%);cursor:pointer;filter:drop-shadow(0 5px 3px #29432e45);touch-action:manipulation}
+.plaza-shop-kiosk:hover,.plaza-shop-kiosk:focus-visible{filter:drop-shadow(0 7px 5px #173f3670);transform:translate(-50%,-100%) scale(1.05);outline:none}
+.plaza-shop-sign{position:absolute;z-index:5;top:-12px;left:50%;transform:translateX(-50%);padding:3px 7px;border:1px solid #e8d49f;border-radius:7px;background:#fff9e9;color:#244a3b;font-size:clamp(7px,.7vw,10px);font-weight:950;white-space:nowrap}
+.plaza-shop-roof{position:absolute;z-index:2;top:3%;left:0;width:100%;height:35%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(135deg,#1e7654,#2d8a61);filter:drop-shadow(0 2px 1px #523d2d)}
+.plaza-shop-front{position:absolute;z-index:3;left:12%;right:12%;bottom:16%;height:57%;display:flex;align-items:center;justify-content:space-around;border:2px solid #684a31;border-radius:7px 7px 3px 3px;background:linear-gradient(145deg,#f8e5b8,#d8aa69);box-shadow:inset 0 0 0 2px #fff2d37a}
+.plaza-shop-front i{width:17%;height:35%;border:2px solid #fff1cf;border-radius:4px;background:#9dd5d7}
+.plaza-shop-front b{font-size:clamp(8px,1vw,13px);letter-spacing:1px;color:#fff8e8;text-shadow:0 1px 2px #513a28}
+.plaza-shop-counter{position:absolute;z-index:4;left:7%;right:7%;bottom:11%;height:13%;border:2px solid #68442c;border-radius:4px;background:linear-gradient(180deg,#bd8050,#895333);box-shadow:0 3px 0 #60402d}
+.plaza-shop-enter{position:absolute;z-index:6;bottom:0;left:50%;transform:translate(-50%,50%);padding:2px 8px;border:1px solid #f4d995;border-radius:99px;background:#1e684d;color:#fff9e8;font-size:clamp(6px,.6vw,8px);font-weight:950;white-space:nowrap}
+.plaza-gate-open-visual{display:none!important}
+.plaza-gate-assembly{position:absolute;z-index:6;left:26%;top:85%;width:48.5%;height:13%;pointer-events:none;perspective:650px}
+.plaza-gate-sign{position:absolute;z-index:4;left:50%;top:-3%;transform:translateX(-50%);width:35%;min-height:38%;display:grid;place-content:center;text-align:center;padding:2px 5px;border:3px solid #e9cb83;border-radius:10px;background:linear-gradient(145deg,#315f48,#1d4c3c);color:#fff2ce;box-shadow:0 3px 0 #674a2d}
+.plaza-gate-sign strong{font-size:clamp(7px,.8vw,11px);line-height:1.1;letter-spacing:.4px}
+.plaza-gate-sign small{font-size:clamp(6px,.55vw,8px);font-weight:800;color:#f5d99a}
+.plaza-gate-door{position:absolute;top:28%;bottom:0;width:50%;border:4px solid #60422c;border-bottom:0;background:repeating-linear-gradient(90deg,#a66c3e 0 13px,#d7a46d 14px 19px,#8c5837 20px 23px);box-shadow:inset 0 0 0 3px #e4bd79,0 2px 5px #233b2b55;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.2,.75,.2,1)}
+.plaza-gate-door.left{left:0;transform-origin:left center}
+.plaza-gate-door.right{right:0;transform-origin:right center}
+.plaza-gate-door.left:after,.plaza-gate-door.right:after{content:"";position:absolute;top:48%;width:6px;height:6px;border-radius:50%;background:#f8df92;box-shadow:0 0 0 2px #765032}
+.plaza-gate-door.left:after{right:8%}.plaza-gate-door.right:after{left:8%}
+.plaza-world[data-gate="open"] .plaza-gate-door.left{transform:rotateY(-72deg)}
+.plaza-world[data-gate="open"] .plaza-gate-door.right{transform:rotateY(72deg)}
+.plaza-gate-status{bottom:14.5%}
+.plaza-chat{left:14px;max-width:min(34%,420px)}
+.plaza-social-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 13px;border:1px solid #e1d4b7;border-radius:16px;background:linear-gradient(110deg,#fff9e9,#f1f5e9);box-shadow:0 4px 12px #34553a12}
+.plaza-social-strip>strong{color:#285844;font-size:12px}
+.plaza-social{position:static;z-index:auto;display:flex;align-items:center;gap:8px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.plaza-social button{display:grid;place-items:center;width:38px;height:38px;border:1px solid #d7c69f;border-radius:50%;background:#fff8e9;color:#244a3b;font-size:19px;cursor:pointer;box-shadow:0 2px 0 #d2bd8f}
+.plaza-social button:hover{transform:translateY(-2px) scale(1.05);background:#f4d78d}
+@media(max-width:900px){
+  .plaza-top-hud{width:min(390px,44%);left:50%}
+  .plaza-shop-kiosk{width:76px;height:76px}
+  .plaza-gate-assembly{left:22%;width:56%;height:13%}
+  .plaza-gate-door{border-width:3px}
+}
+@media(max-width:680px){
+  .plaza-world-label{left:30%;top:31%;max-width:40%;font-size:7px}
+  .plaza-game-house{width:36px;height:60px}
+  .plaza-house-name{max-width:36px;font-size:5.5px;padding:2px 3px}
+  .plaza-shop-kiosk{width:58px;height:64px;top:84%}
+  .plaza-shop-sign{font-size:6px;padding:2px 4px}
+  .plaza-shop-front{border-width:1px}
+  .plaza-shop-front i{border-width:1px}
+  .plaza-shop-counter{border-width:1px}
+  .plaza-gate-assembly{left:22%;top:86%;width:56%;height:12%}
+  .plaza-gate-sign{border-width:2px;border-radius:6px}
+  .plaza-gate-door{border-width:2px}
+  .plaza-gate-status{bottom:18%;font-size:8px;padding:4px 9px}
+  .plaza-chat{left:8px;bottom:49px;max-width:calc(100% - 150px)}
+  .plaza-social-strip{align-items:center;padding:8px 10px}
+  .plaza-social-strip>strong{font-size:10px}
+  .plaza-social{gap:5px}
+  .plaza-social button{width:31px;height:31px;font-size:16px}
+}
+@media(max-width:390px){
+  .plaza-social-strip{flex-wrap:wrap}
+  .plaza-social{width:100%;justify-content:space-around}
+}

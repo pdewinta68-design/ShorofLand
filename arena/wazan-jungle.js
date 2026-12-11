@@ -61,7 +61,7 @@
   function home() {
     game = null;
     const best = bestScore(selectedDifficulty);
-    const bestMax = game ? game.total * difficulty[game.difficulty].score : 10 * difficulty[selectedDifficulty].score;
+    const bestMax = game ? game.total * difficulty[game.difficulty].score : 5 * difficulty[selectedDifficulty].score;
     const stats = studentStats();
     mainEl.innerHTML = `${toolbar()}
       <section class="hero wj-hero">
@@ -95,7 +95,7 @@
           <li>Perhatikan zona dan bab wazan pada petak tempat pion berhenti.</li>
           <li>Jawab satu soal yang muncul. Soal dapat berupa tebak mudhari’, menentukan bab, melengkapi pola, mencocokkan pasangan, atau menemukan kesalahan.</li>
           <li>Kumpulkan XP, skor, koin, dan bintang. Perhatikan petak bonus, jebakan, gerbang bab, dan peti harta.</li>
-          <li>Selesaikan 10 soal untuk menuntaskan perjalanan. Pembahasan pola ditampilkan setelah setiap jawaban.</li>
+          <li>Selesaikan 5 soal untuk menuntaskan perjalanan. Pembahasan pola ditampilkan setelah setiap jawaban.</li>
         </ol>
       </section>`;
   }
@@ -157,7 +157,7 @@
   function start() {
     motionId++;
     game = {
-      turn:0, total:10, position:-1, dice:0, status:'ready',
+      turn:0, total:5, position:-1, dice:0, status:'ready',
       difficulty:selectedDifficulty, score:0, errors:0, correct:0,
       question:null, chapterIndex:0, selected:null, special:'',
       specialMessage:'', coinsEarned:0, starsEarned:0, moveTarget:-1
@@ -196,11 +196,11 @@
     let body = '';
     if (game.status === 'ready') {
       body = `<section class="wj-turn-panel panel">
-        <div class="wj-turn-copy"><small>GILIRAN ${game.turn+1} DARI 10</small><h2>Lempar dadu untuk melangkah!</h2><p>Angka dadu menentukan jumlah petak yang dilalui pionmu.</p></div>
+        <div class="wj-turn-copy"><small>GILIRAN ${game.turn+1} DARI ${game.total}</small><h2>Lempar dadu untuk melangkah!</h2><p>Angka dadu menentukan jumlah petak yang dilalui pionmu.</p></div>
         <div class="wj-dice-area"><div class="wj-dice ${game.rolling?'rolling':''}">${game.dice?diceFaces[game.dice]:'🎲'}</div><button type="button" class="wj-roll" onclick="wazanJungleRoll()" ${game.rolling?'disabled':''}>${game.rolling?'Mengocok…':'Lempar dadu'}</button></div>
       </section>`;
     } else if (game.status === 'moving') {
-      body = `<section class="wj-turn-panel panel"><div><small>GILIRAN ${game.turn+1} DARI 10</small><h2>🧭 Pion sedang menjelajah…</h2><p>Angka dadu: <b>${game.dice}</b>. Ikuti jalur menuju petak berikutnya.</p></div><div class="wj-dice rolling">${diceFaces[game.dice]}</div></section>`;
+      body = `<section class="wj-turn-panel panel"><div><small>GILIRAN ${game.turn+1} DARI ${game.total}</small><h2>🧭 Pion sedang menjelajah…</h2><p>Angka dadu: <b>${game.dice}</b>. Ikuti jalur menuju petak berikutnya.</p></div><div class="wj-dice rolling">${diceFaces[game.dice]}</div></section>`;
     } else if (game.status === 'question' || game.status === 'answered') {
       const answered = game.status === 'answered';
       const opts = q.options.map((opt,i)=>{
@@ -210,7 +210,7 @@
         return `<button type="button" class="wj-option ${cls}" onclick="wazanJungleAnswer(${i})" ${answered?'disabled':''}><span>${String.fromCharCode(65+i)}</span><b>${escHtml(opt.label)}</b></button>`;
       }).join('');
       body = `<section class="wj-question-panel panel">
-        <div class="wj-question-top"><span>SOAL ${game.turn+1}/10</span><span>${q.typeName}</span><span>Bab ${q.chapter.bab}</span></div>
+        <div class="wj-question-top"><span>SOAL ${game.turn+1}/${game.total}</span><span>${q.typeName}</span><span>Bab ${q.chapter.bab}</span></div>
         ${game.specialMessage?`<p class="wj-special-message">${escHtml(game.specialMessage)}</p>`:''}
         <h2>${escHtml(q.prompt)}</h2>
         <div class="wj-options">${opts}</div>
@@ -222,8 +222,8 @@
       const best = Math.max(bestScore(game.difficulty),game.score);
       const bestMax = game.total * difficulty[game.difficulty].score;
       body = `<section class="wj-finish panel">
-        <div class="wj-finish-art">🏆🌿✨</div><small>PETUALANGAN SELESAI</small><h2>Hebat, ${escHtml(playerName())}!</h2><p>Kamu telah menyelesaikan 10 tantangan di Wazan Jungle.</p>
-        <div class="wj-results"><div><small>SKOR</small><b>${game.score}</b></div><div><small>JAWABAN BENAR</small><b>${game.correct}/10</b></div><div><small>NILAI SESI</small><b>${nilai}%</b></div><div><small>XP DIDAPAT</small><b>${game.xpEarned||0}</b></div></div>
+        <div class="wj-finish-art">🏆🌿✨</div><small>PETUALANGAN SELESAI</small><h2>Hebat, ${escHtml(playerName())}!</h2><p>Kamu telah menyelesaikan ${game.total} tantangan di Wazan Jungle.</p>
+        <div class="wj-results"><div><small>SKOR</small><b>${game.score}</b></div><div><small>JAWABAN BENAR</small><b>${game.correct}/${game.total}</b></div><div><small>NILAI SESI</small><b>${nilai}%</b></div><div><small>XP DIDAPAT</small><b>${game.xpEarned||0}</b></div></div>
         <p>Hadiah sesi: 🪙 ${game.coinsEarned} koin · ⭐ ${game.starsEarned} bintang</p><p>Rekor terbaik ${difficulty[game.difficulty].label}: <b>${best}/${bestMax}</b></p>
         <button type="button" onclick="wazanJungleStart()">Main lagi</button><button type="button" class="secondary" onclick="location.hash=''">Kembali ke Arena</button>
       </section>`;
@@ -234,7 +234,7 @@
       ${boardMarkup()}
       <section class="wj-board-legend"><span>✨ Bonus</span><span>🕸️ Jebakan</span><span>🧰 Peti harta</span><span>🚪 Gerbang bab</span></section>
       ${body}
-      <p class="wj-session-note">Sesi ini berisi 10 soal. Saat kamu keluar dari permainan, sesi berikutnya dimulai kembali dari awal; progres akun dan hadiah tetap tersimpan.</p>`;
+      <p class="wj-session-note">Sesi ini berisi 5 soal. Saat kamu keluar dari permainan, sesi berikutnya dimulai kembali dari awal; progres akun dan hadiah tetap tersimpan.</p>`;
   }
 
   function applyLanding() {

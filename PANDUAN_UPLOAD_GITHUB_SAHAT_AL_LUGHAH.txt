@@ -1,0 +1,59 @@
+PANDUAN UPLOAD GITHUB — SHOROFLAND SĀḤAT AL-LUGHAH
+
+ZIP PEMBARUAN
+1. Shorofland_Bagian_1_Core_dan_Gameplay.zip — 79 file.
+2. Shorofland_Bagian_2_Aset_dan_Backend.zip — 27 file.
+
+Kedua ZIP masing-masing di bawah batas 100 file (total proyek 106 file).
+
+PENTING
+- Kedua ZIP merupakan satu proyek lengkap yang dibagi agar jumlah file di setiap ZIP kurang dari 100.
+- Unduh dan ekstrak KEDUA ZIP.
+- Ekstrak keduanya ke folder proyek/repository GitHub yang SAMA.
+- Pertahankan struktur folder yang ada. Jangan meratakan folder assets, arena, atau supabase.
+- Jika Windows meminta menggabungkan folder atau menimpa file, pilih gabungkan/Replace.
+- Jangan menghapus file lama yang tidak disebutkan dalam ZIP.
+
+URUTAN
+1. Unduh Bagian 1 dan Bagian 2.
+2. Ekstrak Bagian 1 ke folder proyek Shorofland.
+3. Ekstrak Bagian 2 ke folder proyek Shorofland yang sama.
+4. Periksa bahwa folder assets, arena, arena-gabungan, supabase, dan file root berada pada posisi yang benar.
+5. Upload perubahan ke repository GitHub (bisa dalam beberapa batch di bawah batas 100 file).
+6. Commit perubahan dan tunggu Vercel selesai deployment.
+7. Buka website dan lakukan hard refresh (Ctrl+F5).
+
+FITUR BARU
+1. Pengingat belajar harian siswa: nama siswa diambil dari akun login, jumlah streak dari data siswa, dan pesan berubah sesuai waktu Asia/Jakarta. Pengingat muncul jika belum ada aktivitas hari ini dan dapat ditutup untuk hari tersebut.
+2. Setiap misi berbasis soal memiliki maksimal 5 soal.
+   - Shighat Fishing: 5 soal.
+   - Shighat Express: 5 soal total di 3 stasiun dan 3 gerbong.
+   - Kuis umum (termasuk Wazan Puzzle dan Kuis Tebak Bina'): 5 soal.
+   - Rakit Akar Kata dan Word X-Ray: 5 soal.
+   - Wazan Explorer: 5 soal.
+   - Dhamir Match: 5 soal.
+   - Arabic Movie Maker: 5 adegan.
+   - Klasifikasi Bina': 5 contoh per kelompok.
+   - Wazan Garden tetap menampilkan keenam bab sebagai materi/koleksi belajar; tidak dihapus.
+3. Gerbang plaza dibuka dengan dua daun pintu kecil yang berayun ke samping, bukan dua panel besar diagonal.
+4. NPC berjalan bolak-balik di jalur aman dan menghindari bangunan, rumah permainan, kios, dan karakter lain.
+5. Ikon navigasi vertikal di sisi kiri plaza dihapus.
+6. Kios Kostum berada di zona tengah plaza.
+7. Delapan rumah permainan disebar lebih rapi dengan formasi bertingkat 3–2–3.
+8. Ikon sapaan/chat dipindahkan ke bawah area plaza, di atas katalog permainan.
+9. Nama area berubah menjadi Sāḥat al-Lughah (سَاحَةُ اللُّغَةِ) — Plaza Bahasa.
+
+CARA PENGGUNAAN
+- Siswa login seperti biasa.
+- Jika belum menyelesaikan aktivitas hari ini, kartu pengingat personal muncul di beranda.
+- Untuk bermain, siswa menggerakkan avatar di Sāḥat al-Lughah, mendekati rumah permainan, lalu menekan rumah tersebut.
+- Kartu permainan di katalog tetap hanya sebagai informasi dan tidak membuka permainan secara langsung.
+- Kios Kostum di tengah plaza membuka Avatar Studio/Toko.
+- Tombol Buka Gerbang mengayunkan kedua daun gerbang ke samping. Tekan lagi untuk menutupnya.
+- NPC akan berjalan otomatis pada jalur patroli.
+
+CATATAN
+- Pengingat harian membaca status streak dari penyimpanan siswa yang sudah ada. Pengingat ini tidak membuat streak hanya karena siswa login; streak tetap mengikuti aktivitas menjawab soal.
+- Pengingat di beranda menggunakan nama akun siswa aktif. Pengaturan email/Web Push yang sudah ada tetap mengikuti konfigurasi Supabase dan izin browser.
+- Pembuatan ZIP ini tidak dapat menguji pengiriman email atau push nyata tanpa kredensial/layanan Supabase yang aktif.
+- Setelah deployment, uji akun siswa dan guru, tombol gerbang, gerak NPC, akses rumah permainan, serta penghitungan lima soal per misi.

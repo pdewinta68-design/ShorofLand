@@ -25,7 +25,7 @@ function fishLevelPool(level) {
     normal: [...fishBanks[3], ...fishBanks[4]],
     hard: [...fishBanks[2], ...fishBanks[6]]
   };
-  // Preserve ten questions at Normal after retiring the old Word Builder bank.
+  // Keep a broad pool; each fishing mission selects five questions.
   const normalExtra = [
     ['نَصَرَ','يَنْصُرُ'],['ضَرَبَ','يَضْرِبُ'],['فَتَحَ','يَفْتَحُ'],
     ['حَمِدَ','يَحْمَدُ'],['كَرُمَ','يَكْرُمُ'],['حَسِبَ','يَحْسِبُ'],
@@ -70,7 +70,7 @@ function beginFishing(levelOverride) {
   const level = levelOverride || $('fishlevel')?.value || fishing?.level || 'easy';
   const pool = fishLevelPool(level);
   fishing = {
-    qs: shuffle(pool).slice(0, 10),
+    qs: shuffle(pool).slice(0, 5),
     n: 0, score: 0, streak: 0, locked: false, level
   };
   epoch++;
