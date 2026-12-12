@@ -1,0 +1,40 @@
+PATCH SHOROFLAND — KLIK RUMAH PERMAINAN LANGSUNG MEMBUKA GAME
+
+Tujuan
+Memperbaiki tombol rumah permainan di Sāḥat al-Lughah yang sebelumnya menolak klik ketika avatar berada jauh dari pintu rumah.
+
+Perbaikan
+1. Rumah permainan dapat dibuka langsung dari posisi avatar mana pun.
+2. Nama rumah dan tombol "Masuk" sama-sama dapat diklik karena keduanya berada di dalam tombol rumah.
+3. Delapan rumah diarahkan ke halaman permainan masing-masing.
+4. Token akses sesi tetap ditulis sebelum pindah ke /arena/, sehingga pemeriksaan akses permainan yang sudah ada tetap berjalan.
+5. Shighat Express tetap mengirim penanda sesi khusus agar membuka mode kereta yang benar.
+6. Gerakan avatar, tombol arah/WASD, NPC berjalan, gerbang, sapaan, toko, dan interaksi plaza lainnya tetap dipertahankan.
+7. Pesan dan petunjuk di plaza diperbarui: siswa tidak perlu mendekatkan avatar untuk membuka permainan.
+
+FILE YANG DIGANTI
+- plaza-world.js (satu file di root repository, sejajar dengan index.html)
+
+PENTING — JANGAN TIMPA FILE LAIN
+Patch ini sengaja hanya mengganti plaza-world.js. Jangan mengganti portal.js, index.html, portal.css, plaza.css, file chat, konfigurasi Supabase, atau migration. Dengan begitu, fitur terbaru yang sudah terpasang seperti Mode Siswa Saja, tema pastel, dan Chat Antar Avatar tetap aman.
+
+CARA MEMASANG
+1. Unduh dan ekstrak ZIP.
+2. Buka repository GitHub Shorofland.
+3. Upload file plaza-world.js ke folder utama repository (sejajar dengan index.html).
+4. Pilih Replace/Overwrite untuk plaza-world.js saja.
+5. Commit perubahan.
+6. Tunggu Vercel selesai deployment.
+7. Buka https://shorofland.vercel.app/ lalu lakukan hard refresh: Ctrl + F5 (Windows) atau muat ulang tanpa cache di browser HP.
+
+HASIL YANG DIHARAPKAN
+- Klik tulisan nama rumah: langsung masuk ke game tersebut.
+- Klik tombol Masuk: langsung masuk ke game tersebut.
+- Tidak ada lagi pesan "Rumah ... masih jauh" sebagai penghalang masuk.
+- Delapan rute yang diuji: Shighat Match, Shighat Express, Wazan Puzzle, Tebak Bina', Word Builder, Wazan Explorer, Dhamir Match, dan Arabic Movie Maker.
+
+VALIDASI
+- Sintaks JavaScript: lulus pemeriksaan Node.js.
+- Pemetaan delapan ID rumah ke hash akses Arena: seluruhnya cocok.
+- Pembatasan jarak sebelum navigasi: dihapus.
+- Pengujian akhir setelah deployment Vercel tetap dilakukan di website aktif.

@@ -3,7 +3,7 @@
   'use strict';
   let cleanup = null;
   const messages = {
-    'Ahmad':'Assalamu’alaikum! Selamat datang di plaza. Pilih rumah permainan yang ingin kamu coba.',
+    'Guru Ahmad':'Assalamu’alaikum! Silakan arahkan siswa ke rumah permainan yang ingin dipelajari.',
     'Maryam':'Ayo belajar shorof bersama! Datangi rumah permainan yang kamu pilih.',
     'Fatimah':'Perhatikan harakat ‘ain fi’il, ya. Itu membantu menentukan bab wazan.',
     'Aisyah':'Semangat! Selesaikan satu misi agar api streak-mu tetap menyala.',
@@ -20,6 +20,18 @@
   const rectContains = (r,p,margin=0) => p.x>r.x1-margin&&p.x<r.x2+margin&&p.y>r.y1-margin&&p.y<r.y2+margin;
   const near = (a,b,dx=6,dy=8) => Math.abs(a.x-b.x)<=dx&&Math.abs(a.y-b.y)<=dy;
   const layer = value => 5 + Math.round(value / 100 * 8);
+  const ACCESS_KEY = 'shorof-plaza-active-game';
+  const EXPRESS_KEY = 'shorof-express-from-match';
+  const HOUSE_ROUTES = {
+    'shighat-match':'#sh0',
+    'shighat-express':'#sh1',
+    'wazan-puzzle':'#g1',
+    'tebak-bina':'#g2',
+    'word-builder':'#g3',
+    'wazan-explorer':'#g4',
+    'dhamir-match':'#g6',
+    'arabic-movie-maker':'#movie-maker'
+  };
 
   function mount(root, profile) {
     cleanup?.();
@@ -46,7 +58,7 @@
       href:node.dataset.gameHref,x:parsePct(node.dataset.houseX),y:parsePct(node.dataset.houseY),entryY:parsePct(node.dataset.houseY)+4.5
     }));
 
-    let x=59,y=88,facing='down',walkTimer=0,emoteTimer=0,roamTimer=0,gateOpen=false;
+    let x=59,y=88,facing='down',walkTimer=0,emoteTimer=0,roamTimer=0,gateOpen=false,navigating=false;
     const step=2.7;
     const directions={up:[0,-step],down:[0,step],left:[-step,0],right:[step,0]};
     const faceScale={left:-1,right:1,up:1,down:1};
@@ -56,7 +68,7 @@
       {name:'air-mancur',x1:0,x2:16,y1:78,y2:100},
       {name:'bangku-kiri',x1:21,x2:33,y1:76,y2:85},
       {name:'bangku-kanan',x1:76,x2:89,y1:76,y2:85},
-      {name:'papan-informasi',x1:82,x2:96,y1:44,y2:62},
+      {name:'papan-kelas',x1:82,x2:96,y1:44,y2:62},
       {name:'kios-kostum',x1:44,x2:56,y1:73,y2:83},
       {name:'gerbang-bawah',x1:42,x2:58,y1:92,y2:100}
     ];
@@ -92,7 +104,7 @@
     function updateNearbyHouse(){
       const target=nearestHouse();
       houses.forEach(h=>h.node.classList.toggle('is-near',h===target));
-      if(target) say(`Kamu sudah dekat Rumah ${target.name}. Tekan rumah tersebut untuk masuk ke permainan.`);
+      if(target) say(`Rumah ${target.name} siap dibuka. Klik nama rumah atau tombol Masuk untuk langsung bermain.`);
     }
     function move(direction){
       const delta=directions[direction];if(!delta||(modal&&!modal.hidden))return;
@@ -105,23 +117,34 @@
       player.classList.add('is-walking');window.clearTimeout(walkTimer);
       walkTimer=window.setTimeout(()=>player.classList.remove('is-walking'),320);
       const target=nearestHouse();
-      if(target)say(`Kamu sudah dekat Rumah ${target.name}. Tekan rumah tersebut untuk masuk.`);
-      else say('Terus berjalan menuju salah satu rumah permainan. Jika sudah dekat pintunya, tekan rumah itu untuk mulai bermain.');
+      if(target)say(`Rumah ${target.name} siap dibuka. Klik nama rumah atau tombol Masuk untuk langsung bermain.`);
+      else say('Kamu bisa langsung klik nama rumah atau tombol Masuk tanpa perlu mendekatkan avatar. Avatar tetap bisa digerakkan untuk menjelajahi plaza.');
     }
     function enterHouse(houseNode){
+      if(navigating)return;
       const h=houses.find(item=>item.node===houseNode);if(!h)return;
-      const target={x:h.x,y:h.entryY};
-      if(!near({x,y},target,7,9)){
-        houseNode.classList.remove('is-too-far');void houseNode.offsetWidth;houseNode.classList.add('is-too-far');
-        say(`Rumah ${h.name} masih jauh. Gerakkan avatar ke arah rumah itu sampai berada di depan pintunya, lalu tekan lagi.`);
-        return;
+      const expectedHash=HOUSE_ROUTES[h.id];
+      if(!expectedHash){say(`Tujuan permainan ${h.name} belum terdaftar. Silakan hubungi pengelola Shorofland.`);return;}
+      let target;
+      try{target=new URL(String(h.href||''),window.location.origin);}catch(_){target=null;}
+      if(!target||target.origin!==window.location.origin||target.pathname!=='/arena/'||target.hash!==expectedHash){
+        say(`Tautan Rumah ${h.name} belum sesuai. Permainan belum dibuka agar tidak masuk ke halaman yang keliru.`);return;
       }
-      try{sessionStorage.setItem('shorof-plaza-active-game',JSON.stringify({id:h.id,at:Date.now()}));}catch(_){ }
-      if(h.id==='shighat-express'){
-        try{sessionStorage.setItem('shorof-express-from-match','1');}catch(_){ }
+      try{
+        const access={id:h.id,at:Date.now()};
+        sessionStorage.setItem(ACCESS_KEY,JSON.stringify(access));
+        if(h.id==='shighat-express')sessionStorage.setItem(EXPRESS_KEY,'1');
+        else sessionStorage.removeItem(EXPRESS_KEY);
+        const saved=JSON.parse(sessionStorage.getItem(ACCESS_KEY)||'null');
+        if(!saved||saved.id!==h.id)throw new Error('Sesi akses tidak tersimpan.');
+      }catch(_){
+        say('Browser belum mengizinkan penyimpanan sesi. Aktifkan penyimpanan situs untuk Shorofland, lalu coba lagi.');return;
       }
+      navigating=true;
+      houseNode.classList.remove('is-too-far');
       say(`Membuka Rumah ${h.name}…`);
-      window.location.assign(h.href);
+      try{window.location.assign(target.pathname+target.search+target.hash);}
+      catch(_){navigating=false;say(`Permainan ${h.name} belum dapat dibuka. Silakan coba sekali lagi.`);}
     }
     function showRoster(){if(modal){modal.hidden=false;modal.querySelector('[data-roster-close]')?.focus();}}
     function hideRoster(){if(modal)modal.hidden=true;}
@@ -138,8 +161,17 @@
         if(gateButton)gateButton.innerHTML=gateOpen?'🔒 <span>Tutup Gerbang</span>':'🔓 <span>Buka Gerbang</span>';
         say(gateOpen?'Dua daun gerbang terbuka ke samping. Silakan lanjutkan petualangan.':'Gerbang plaza ditutup kembali.');return;
       }
-      if(name==='quiz'){say('Pilih salah satu rumah permainan di plaza untuk mulai belajar mandiri. Setiap misi berisi lima soal.');return;}
-      if(name==='room'||name==='board'){say('Pilih salah satu dari delapan rumah permainan di tengah plaza. Gerakkan avatar sampai dekat pintu rumah, lalu tekan rumahnya.');return;}
+      if(name==='quiz'){
+        if(profile?.role==='guru'){say('Membuka mode proyektor untuk guru.');window.location.assign('/arena/?present=1&launch=1#g0');}
+        else say('Siswa dapat menunggu arahan guru atau mulai belajar dengan mendatangi salah satu rumah permainan.');
+        return;
+      }
+      if(name==='class'){
+        if(profile?.role==='guru')window.location.assign('/?teacher=1');
+        else{say('Untuk bergabung ke kelas, masukkan kode dari guru pada bagian “Gabung kelas guru” di beranda.');root.querySelector('#student-join-class')?.scrollIntoView({behavior:'smooth',block:'center'});}
+        return;
+      }
+      if(name==='room'||name==='board'){say('Pilih salah satu dari delapan rumah permainan. Klik nama rumah atau tombol Masuk untuk langsung membuka permainan.');return;}
       if(name==='shop'){say('Membuka ruang ganti Avatar Studio. Kostum tersimpan pada profil aktif.');window.location.assign('/arena/?launch=1#avatars');return;}
     }
     function moveNpc(entry){
@@ -205,7 +237,16 @@
     }
     function focusWorld(){world.focus({preventScroll:true});}
 
-    houses.forEach(h=>{h.node.style.zIndex=String(layer(h.y));});
+    houses.forEach(h=>{
+      h.node.style.zIndex=String(layer(h.y));
+      h.node.setAttribute('aria-label',`Buka permainan ${h.name}. Klik untuk langsung masuk tanpa perlu mendekatkan avatar.`);
+      h.node.title=`Klik untuk langsung membuka ${h.name}`;
+    });
+    const hint=plazaSection.querySelector('.plaza-hint');
+    if(hint)hint.textContent='Klik nama rumah atau tombol Masuk untuk langsung membuka permainan yang dipilih. Avatar tetap dapat digerakkan dengan tombol panah atau W A S D untuk menjelajahi plaza.';
+    const topHint=world.querySelector('.plaza-top-hud p');
+    if(topHint)topHint.innerHTML='Klik nama rumah atau tombol <b>Masuk</b> untuk membuka permainan secara langsung. Avatar tetap bisa digerakkan untuk menjelajahi plaza.';
+    say('Pilih salah satu rumah permainan. Klik nama rumah atau tombol Masuk untuk langsung bermain.');
     plazaSection.addEventListener('click',click);
     world.addEventListener('pointerdown',focusWorld);
     document.addEventListener('keydown',keydown);
