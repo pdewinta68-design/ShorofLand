@@ -3,7 +3,7 @@
   'use strict';
   let cleanup = null;
   const messages = {
-    'Guru Ahmad':'Assalamu’alaikum! Silakan arahkan siswa ke rumah permainan yang ingin dipelajari.',
+    'Ahmad':'Assalamu’alaikum! Selamat datang di plaza. Pilih rumah permainan yang ingin kamu coba.',
     'Maryam':'Ayo belajar shorof bersama! Datangi rumah permainan yang kamu pilih.',
     'Fatimah':'Perhatikan harakat ‘ain fi’il, ya. Itu membantu menentukan bab wazan.',
     'Aisyah':'Semangat! Selesaikan satu misi agar api streak-mu tetap menyala.',
@@ -56,7 +56,7 @@
       {name:'air-mancur',x1:0,x2:16,y1:78,y2:100},
       {name:'bangku-kiri',x1:21,x2:33,y1:76,y2:85},
       {name:'bangku-kanan',x1:76,x2:89,y1:76,y2:85},
-      {name:'papan-kelas',x1:82,x2:96,y1:44,y2:62},
+      {name:'papan-informasi',x1:82,x2:96,y1:44,y2:62},
       {name:'kios-kostum',x1:44,x2:56,y1:73,y2:83},
       {name:'gerbang-bawah',x1:42,x2:58,y1:92,y2:100}
     ];
@@ -138,16 +138,7 @@
         if(gateButton)gateButton.innerHTML=gateOpen?'🔒 <span>Tutup Gerbang</span>':'🔓 <span>Buka Gerbang</span>';
         say(gateOpen?'Dua daun gerbang terbuka ke samping. Silakan lanjutkan petualangan.':'Gerbang plaza ditutup kembali.');return;
       }
-      if(name==='quiz'){
-        if(profile?.role==='guru'){say('Membuka mode proyektor untuk guru.');window.location.assign('/arena/?present=1&launch=1#g0');}
-        else say('Siswa dapat menunggu arahan guru atau mulai belajar dengan mendatangi salah satu rumah permainan.');
-        return;
-      }
-      if(name==='class'){
-        if(profile?.role==='guru')window.location.assign('/?teacher=1');
-        else{say('Untuk bergabung ke kelas, masukkan kode dari guru pada bagian “Gabung kelas guru” di beranda.');root.querySelector('#student-join-class')?.scrollIntoView({behavior:'smooth',block:'center'});}
-        return;
-      }
+      if(name==='quiz'){say('Pilih salah satu rumah permainan di plaza untuk mulai belajar mandiri. Setiap misi berisi lima soal.');return;}
       if(name==='room'||name==='board'){say('Pilih salah satu dari delapan rumah permainan di tengah plaza. Gerakkan avatar sampai dekat pintu rumah, lalu tekan rumahnya.');return;}
       if(name==='shop'){say('Membuka ruang ganti Avatar Studio. Kostum tersimpan pada profil aktif.');window.location.assign('/arena/?launch=1#avatars');return;}
     }

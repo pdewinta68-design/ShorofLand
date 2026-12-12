@@ -199,7 +199,7 @@
     let dailyCoins = 0, dailyStars = 0;
     let newAchievements = [];
     let achievementCoins = 0, achievementStars = 0, achievementGems = 0;
-    const isStudent = !!profile && profile.role !== 'guru';
+    const isStudent = !!profile && profile.role === 'siswa';
     if (isStudent) {
       const today = localDayKey();
       const last = String(streak.lastActivity || '');
@@ -288,7 +288,7 @@
   function leaderboard(className = '') {
     const wantedClass = String(className || '').trim();
     return Object.values(readAll())
-      .filter(record => record && record.role !== 'guru' && record.name && (!wantedClass || String(record.className || '').trim() === wantedClass))
+      .filter(record => record && record.role === 'siswa' && record.name && (!wantedClass || String(record.className || '').trim() === wantedClass))
       .map(record => ({ name: String(record.name), className: String(record.className || ''), xp: Math.max(0, Number(record.xp) || 0), score: Math.max(0, Number(record.score) || 0) }))
       .sort((a,b) => b.xp-a.xp || b.score-a.score || a.name.localeCompare(b.name, 'id'))
       .slice(0, 30);

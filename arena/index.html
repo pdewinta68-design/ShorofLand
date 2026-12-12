@@ -8,7 +8,7 @@ try{
  var u=new URL(location.href);
  var launch=u.searchParams.get('launch')==='1';
  var p=JSON.parse(localStorage.getItem('shorofland-profile-v1')||'null');
- if(!p||!p.name||!p.email||!['siswa','guru'].includes(p.role)){
+ if(!p||!p.name||!p.email||p.role !== 'siswa'){
    document.documentElement.style.display='none';
    var next=location.pathname+location.search+location.hash;
    location.replace('/?next='+encodeURIComponent(next));
@@ -23,11 +23,11 @@ try{
  window.addEventListener('pageshow',function(e){if(e.persisted&&location.hash)location.hash='';});
 }catch(e){document.documentElement.style.display='none';location.replace('/');}
 })();</script>
-<link rel="stylesheet" href="../engagement.css?v=engagement1"><link rel="stylesheet" href="style.css?v=plaza-access1"><link rel="stylesheet" href="bina-match.css?v=1.0"><link rel="stylesheet" href="wazan-train.css?v=1.0"><link rel="stylesheet" href="shighat-express.css?v=2.0"><link rel="stylesheet" href="word-garden.css?v=2"><link rel="stylesheet" href="new-features.css?v=moviefix1"><link rel="stylesheet" href="wazan-jungle.css?v=1.0"><link rel="stylesheet" href="avatar-plus.css?v=avatar3"><link rel="stylesheet" href="portal-ui.css?v=portal1"><link rel="stylesheet" href="../book-transition.css?v=book1">
+<link rel="stylesheet" href="../engagement.css?v=engagement1"><link rel="stylesheet" href="style.css?v=studentonly1"><link rel="stylesheet" href="bina-match.css?v=1.0"><link rel="stylesheet" href="wazan-train.css?v=1.0"><link rel="stylesheet" href="shighat-express.css?v=2.0"><link rel="stylesheet" href="word-garden.css?v=2"><link rel="stylesheet" href="new-features.css?v=moviefix1"><link rel="stylesheet" href="wazan-jungle.css?v=1.0"><link rel="stylesheet" href="avatar-plus.css?v=avatar3"><link rel="stylesheet" href="portal-ui.css?v=studentonly1"><link rel="stylesheet" href="../book-transition.css?v=book1">
 </head>
 <body>
 <header><a href="/" class="arena-home-link">✦ SHOROF LAND <small>عَالَمُ الصَّرْفِ</small></a><a href="/" class="arena-home-link">Beranda</a><span id="points"></span></header>
 <div class="layout"><aside id="menu"></aside><main id="main"><p>Memuat permainan… Jika pesan ini tidak hilang, muat ulang halaman.</p></main></div>
-<script src="../book-transition.js?v=book2"></script><script src="../student-data.js?v=students6"></script><script src="../supabase-config.js?v=streak-cloud1"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../supabase-client.js?v=streak-cloud1"></script><script src="../avatar-renderer.js?v=avatar5"></script><script src="portal-gate.js?v=plaza-access1"></script>
-<script src="bank.js?v=garden2"></script><script src="app.js?v=fivequestion2"></script><script src="avatar-plus.js?v=avatar4"></script><script src="sfx.js?v=students2"></script><script src="dhamir.js?v=students2"></script><script src="fishing.js?v=fivequestion2"></script><script src="bina-match.js?v=students2"></script><script src="wazan-train.js?v=students2"></script><script src="shighat-express.js?v=fivequestion2"></script><script src="word-garden.js?v=fivequestion2"></script><script src="new-features.js?v=fivequestion2"></script><script src="../audio-manager.js?v=audio2"></script><script src="global-audio.js?v=streak1"></script><script src="wazan-jungle.js?v=fivequestion2"></script><script src="role-home.js?v=students2"></script><script src="avatar-cleanup.js?v=students2"></script>
+<script src="../book-transition.js?v=book2"></script><script src="../student-data.js?v=studentonly1"></script><script src="../supabase-config.js?v=studentonly1"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../supabase-client.js?v=studentonly1"></script><script src="../avatar-renderer.js?v=studentonly1"></script><script src="portal-gate.js?v=studentonly1"></script>
+<script src="bank.js?v=garden2"></script><script src="app.js?v=fivequestion2"></script><script src="avatar-plus.js?v=avatar4"></script><script src="sfx.js?v=students2"></script><script src="dhamir.js?v=students2"></script><script src="fishing.js?v=fivequestion2"></script><script src="bina-match.js?v=students2"></script><script src="wazan-train.js?v=students2"></script><script src="shighat-express.js?v=fivequestion2"></script><script src="word-garden.js?v=fivequestion2"></script><script src="new-features.js?v=fivequestion2"></script><script src="../audio-manager.js?v=audio2"></script><script src="global-audio.js?v=studentonly1"></script><script src="wazan-jungle.js?v=fivequestion2"></script><script src="role-home.js?v=studentonly1"></script><script src="avatar-cleanup.js?v=students2"></script>
 </body></html>

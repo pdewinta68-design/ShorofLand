@@ -1,11 +1,11 @@
-/* Shorofland cloud streak calendar, notifications and teacher analytics. */
+/* Shorofland student streak calendar and private notifications. */
 .auth-mode-switch{display:flex;gap:8px;margin:16px 0 4px;padding:5px;border:1px solid #e2d7c2;border-radius:14px;background:#f5f0e3}
 .auth-mode-switch button{flex:1;border:0;border-radius:10px;padding:10px 12px;background:transparent;color:#496355;font-weight:850;cursor:pointer}
 .auth-mode-switch button.selected{background:#1c5b47;color:#fff8e8;box-shadow:0 3px 9px #173f3622}
 .portal-form [hidden]{display:none!important}
 .portal-inline-form{display:flex;gap:9px;align-items:center;margin-top:13px;flex-wrap:wrap}
 .portal-inline-form input{flex:1;min-width:180px;border:1px solid #d9cfb8;border-radius:11px;padding:11px 13px;background:#fffdf7;color:#173f36;font:inherit}
-.portal-inline-form button,.teacher-filter-form button{border:0;border-radius:11px;padding:11px 15px;background:#1c634c;color:#fff8e9;font-weight:850;cursor:pointer}
+.portal-inline-form button{border:0;border-radius:11px;padding:11px 15px;background:#1c634c;color:#fff8e9;font-weight:850;cursor:pointer}
 .portal-muted{display:block;color:#829083;font-size:11px;margin-top:9px}
 .portal-notification-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}
 .portal-notif-option{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border:1px solid #e4dccb;border-radius:14px;background:#fbf8ef;cursor:pointer}
@@ -40,26 +40,9 @@
 .streak-month-grid .streak-day.is-empty{visibility:hidden;pointer-events:none;border:0;background:transparent}
 .streak-day-detail{margin-top:14px;padding:13px 15px;border-radius:12px;background:#f4f0e4;color:#5d6e61;font-size:12px;line-height:1.55}
 .streak-year-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
-.teacher-dashboard-page{gap:16px}
-.teacher-metric-grid{margin:0 0 14px}
-.teacher-filter-form{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;align-items:end}
-.teacher-filter-form label{display:flex;flex-direction:column;gap:5px;color:#526557;font-size:11px;font-weight:800}
-.teacher-filter-form input,.teacher-filter-form select{width:100%;min-width:0;border:1px solid #dcd2bd;border-radius:10px;padding:10px;background:#fffdf7;color:#173f36;font:inherit;font-size:12px}
-.teacher-filter-form button{min-height:39px}
-.teacher-chart{height:170px;display:flex;align-items:end;gap:7px;padding:15px 8px 0;border-bottom:1px solid #d9dfd3;background:linear-gradient(#fffdf7,#f8f5e9);border-radius:12px 12px 0 0}
-.teacher-chart-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:6px}
-.teacher-chart-col span{display:block;width:min(100%,24px);min-height:4px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#e8bd66,#277658);box-shadow:0 2px 4px #1d4c3a18}
-.teacher-chart-col small{font-size:9px;color:#758476}
 .portal-table-wrap{width:100%;overflow:auto;border:1px solid #e7deca;border-radius:12px}
-.teacher-data-table{width:100%;border-collapse:collapse;min-width:780px;background:#fffdf7;font-size:12px}
-.teacher-data-table th,.teacher-data-table td{padding:10px 11px;text-align:left;border-bottom:1px solid #eee7d8;vertical-align:middle}
-.teacher-data-table th{background:#f4efdf;color:#45614f;font-size:10px;text-transform:uppercase;letter-spacing:.45px;white-space:nowrap}
-.teacher-data-table td strong,.teacher-data-table td small{display:block}.teacher-data-table td small{color:#849083;font-size:10px;margin-top:3px}
-.portal-mini-button{border:1px solid #c8d7c7;background:#edf4e9;color:#205b43;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:850;cursor:pointer;white-space:nowrap}
-.teacher-result{display:inline-block;padding:5px 8px;border-radius:99px;font-size:10px;font-weight:850}.teacher-result.is-correct{background:#e2f2e4;color:#1e714c}.teacher-result.is-wrong{background:#fae8dd;color:#9a5734}
-.teacher-class-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.teacher-class-chip{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:10px 12px;border-radius:11px;background:#f7f1e2;border:1px solid #e4d8bf;font-size:12px}.teacher-class-chip span{color:#637365}.teacher-class-chip button{border:0;border-radius:7px;padding:6px 8px;background:#1d684c;color:#fff;font-size:10px;font-weight:800;cursor:pointer}
-@media(max-width:1000px){.streak-year-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-filter-form{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:650px){.portal-notification-settings{grid-template-columns:1fr}.streak-hero-personal{grid-template-columns:78px 1fr;gap:12px}.streak-mascot{width:76px;height:90px}.streak-mascot .shoro-chibi{width:65px;height:80px}.streak-best{grid-column:1/-1;justify-self:start}.streak-year-grid{grid-template-columns:1fr}.streak-year-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-filter-form{grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-filter-form button{grid-column:1/-1}.streak-month-grid{gap:3px}.streak-month-grid .streak-day{min-height:32px}}
+@media(max-width:1000px){.streak-year-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.portal-notification-settings{grid-template-columns:1fr}.streak-hero-personal{grid-template-columns:78px 1fr;gap:12px}.streak-mascot{width:76px;height:90px}.streak-mascot .shoro-chibi{width:65px;height:80px}.streak-best{grid-column:1/-1;justify-self:start}.streak-year-grid{grid-template-columns:1fr}.streak-year-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.streak-month-grid{gap:3px}.streak-month-grid .streak-day{min-height:32px}}
 @media(prefers-reduced-motion:reduce){.streak-mascot .shoro-chibi{animation:none}}
 .streak-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:4px;text-align:center;color:#9aa496;font-size:8px;font-weight:850}
 .streak-month-grid .streak-day{min-height:31px}

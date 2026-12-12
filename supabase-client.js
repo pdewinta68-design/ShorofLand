@@ -36,7 +36,7 @@
   function setLocalProfile(profile, authUser) {
     if (!profile) return null;
     const normalized = {
-      id:profile.id, role:profile.role === 'guru' ? 'guru' : 'siswa',
+      id:profile.id, role:profile.role === 'siswa' ? 'siswa' : 'non_student',
       name:profile.full_name || profile.name || authUser?.user_metadata?.full_name || 'Siswa Shorofland',
       email:normalizeEmail(profile.email || authUser?.email),
       className:profile.class_name || profile.className || '', school:profile.school || '', subject:profile.subject || '',
@@ -90,6 +90,11 @@
       if (error) throw error;
     }
     const profile = setLocalProfile(profileData, authData.user);
+    if (profile.role !== 'siswa') {
+      activeProfile = null; window.SHOROF_PROFILE = null;
+      try { localStorage.removeItem(PROFILE_KEY); } catch (_) {}
+      return null;
+    }
     // Import an existing browser profile once, before cloud values populate the local cache.
     await importLegacyProgress();
     const year = Number(jakartaDateKey().slice(0,4));
@@ -114,7 +119,7 @@
       const { data, error } = await client.auth.getSession();
       if (error || !data?.session) { activeProfile = null; window.SHOROF_PROFILE = null; return null; }
       const profile = await getMyProfile();
-      if (profile) await touchLogin();
+      if (!profile) { await client.auth.signOut(); return null; }
       return profile;
     } catch (error) {
       console.error('[Shorofland] restore session failed:',error);
@@ -122,18 +127,12 @@
       return null;
     }
   }
-  async function touchLogin() {
-    if (!client || !activeProfile?.id) return;
-    const { error } = await client.from('shorof_profiles').update({last_login_at:new Date().toISOString()}).eq('id',activeProfile.id);
-    if (error) console.warn('[Shorofland] last login:',error.message);
-  }
   async function signIn(email,password) {
     if (!client) throw new Error('Supabase belum dikonfigurasi. Isi supabase-config.js terlebih dahulu.');
     const { error } = await client.auth.signInWithPassword({email:normalizeEmail(email),password});
     if (error) throw error;
     const profile = await getMyProfile();
-    if (!profile) throw new Error('Profil akun belum tersedia.');
-    await touchLogin();
+    if (!profile) { await client.auth.signOut(); throw new Error('Akun ini bukan akun siswa. Login hanya tersedia untuk akun siswa.'); }
     return profile;
   }
   async function signUpStudent({name,email,password,className,school}) {
@@ -221,25 +220,19 @@
     const {data,error}=await client.from('shorof_learning_days').select('*').eq('student_id',activeProfile.id).gte('activity_date',from).lte('activity_date',to).order('activity_date');
     if(error) throw error; return data||[];
   }
-  async function getStudentActivityYear(studentId,year) {
-    if(!client || activeProfile?.role!=='guru') throw new Error('Hanya guru yang dapat melihat kalender siswa.');
-    const from=`${year}-01-01`,to=`${year}-12-31`;
-    const {data,error}=await client.from('shorof_learning_days').select('*').eq('student_id',studentId).gte('activity_date',from).lte('activity_date',to).order('activity_date');
-    if(error) throw error; return data||[];
-  }
   async function getNotificationPreferences() {
-    if(!client || !activeProfile?.id) return {email_activity:true,email_reminder:true,push_enabled:false,teacher_digest:true,timezone:TZ};
+    if(!client || !activeProfile?.id) return {email_activity:true,email_reminder:true,push_enabled:false,timezone:TZ};
     const {data,error}=await client.from('shorof_notification_preferences').select('*').eq('student_id',activeProfile.id).maybeSingle();
     if(error) throw error;
-    return data||{email_activity:true,email_reminder:true,push_enabled:false,teacher_digest:true,timezone:TZ};
+    return data||{email_activity:true,email_reminder:true,push_enabled:false,timezone:TZ};
   }
   async function saveNotificationPreferences(patch) {
     if(!client || !activeProfile?.id) throw new Error('Masuk dengan akun Supabase untuk menyimpan pengaturan notifikasi.');
     const allowed={};
-    ['email_activity','email_reminder','push_enabled','teacher_digest','timezone'].forEach(k=>{if(Object.prototype.hasOwnProperty.call(patch,k))allowed[k]=patch[k];});
+    ['email_activity','email_reminder','push_enabled','timezone'].forEach(k=>{if(Object.prototype.hasOwnProperty.call(patch,k))allowed[k]=patch[k];});
     const current=await getNotificationPreferences();
     const merged={student_id:activeProfile.id,email_activity:current.email_activity??true,email_reminder:current.email_reminder??true,
-      push_enabled:current.push_enabled??false,teacher_digest:current.teacher_digest??true,timezone:current.timezone||TZ,...allowed,updated_at:new Date().toISOString()};
+      push_enabled:current.push_enabled??false,timezone:current.timezone||TZ,...allowed,updated_at:new Date().toISOString()};
     const {data,error}=await client.from('shorof_notification_preferences').upsert(merged,{onConflict:'student_id'}).select().single();
     if(error) throw error; return data;
   }
@@ -269,24 +262,6 @@
     if(subscription) await subscription.unsubscribe();
     if(endpoint){const {error}=await client.from('shorof_push_subscriptions').delete().eq('endpoint',endpoint);if(error)throw error;}
     await saveNotificationPreferences({push_enabled:false}); return true;
-  }
-  async function getTeacherDashboard(filters={}) {
-    if(!client || activeProfile?.role!=='guru') throw new Error('Dashboard hanya tersedia untuk akun guru yang disetujui.');
-    const {data,error}=await client.rpc('shorof_teacher_dashboard',{
-      p_class_id:filters.classId||null,p_search:filters.search||'',p_game_id:filters.gameId||null,
-      p_from:filters.from||null,p_to:filters.to||null
-    });
-    if(error) throw error; return data||{classes:[],students:[],activities:[],student_game_stats:[]};
-  }
-  async function createClass(name) {
-    if(!client || activeProfile?.role!=='guru') throw new Error('Hanya guru yang dapat membuat kelas.');
-    const {data,error}=await client.rpc('shorof_create_class',{p_name:String(name||'').trim()});
-    if(error) throw error; return data;
-  }
-  async function joinClass(code) {
-    if(!client || activeProfile?.role!=='siswa') throw new Error('Hanya siswa yang dapat bergabung ke kelas.');
-    const {data,error}=await client.rpc('shorof_join_class_by_code',{p_code:String(code||'').trim().toUpperCase()});
-    if(error) throw error; return data;
   }
   function bindStore() {
     const store=window.ShoroStudentStore;
@@ -330,10 +305,9 @@
   }
   window.ShoroCloud={
     isConfigured:()=>validConfig&&!!window.supabase?.createClient,isReady:()=>!!client,init,client:()=>client,activeProfile:()=>activeProfile,
-    restoreSession,signIn,signUpStudent,signOut,getMyProfile,touchLogin,importLegacyProgress,
-    recordAnswer,queueProgressSync,getActivityYear,getStudentActivityYear,jakartaDateKey,dayDistance,
-    getNotificationPreferences,saveNotificationPreferences,enablePush,disablePush,
-    getTeacherDashboard,createClass,joinClass,getGameId
+    restoreSession,signIn,signUpStudent,signOut,getMyProfile,importLegacyProgress,
+    recordAnswer,queueProgressSync,getActivityYear,jakartaDateKey,dayDistance,
+    getNotificationPreferences,saveNotificationPreferences,enablePush,disablePush,getGameId
   };
   if(validConfig&&window.supabase?.createClient) init();
 })();

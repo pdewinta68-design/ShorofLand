@@ -44,7 +44,7 @@
       streakChip.innerHTML = '<span aria-hidden="true">🔥</span><b>0</b><small>hari</small>';
       document.body.appendChild(streakChip);
     }
-    if (!profile || profile.role === 'guru') { streakChip.hidden = true; return; }
+    if (!profile) { streakChip.hidden = true; return; }
     streakChip.hidden = false;
     const streak = store.summary(profile).streak || { current: 0, completedToday: false };
     streakChip.querySelector('b').textContent = String(streak.current || 0);

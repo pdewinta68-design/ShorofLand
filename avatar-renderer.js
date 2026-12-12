@@ -9,7 +9,7 @@
   function render(config = {}, character = 'Zaid', label = 'Avatar', options = {}) {
     const cfg = config && typeof config === 'object' ? config : {};
     const girl = cfg.gender === 'akhwat' || cfg.gender === 'female' || FEMALE.has(String(character));
-    const skin = SKIN[Math.max(0, ['Zaid','Aisyah','Umar','Maryam','Hasan','Fatimah','Ali','Khadijah','Yusuf','Hafshah','Bilal','Salma','Hamzah','Nadia','Faris','Hana','Nabila','Zakiyah','Hafiz','Guru Ahmad'].indexOf(String(character))) % SKIN.length];
+    const skin = SKIN[Math.max(0, ['Zaid','Aisyah','Umar','Maryam','Hasan','Fatimah','Ali','Khadijah','Yusuf','Hafshah','Bilal','Salma','Hamzah','Nadia','Faris','Hana','Nabila','Zakiyah','Hafiz'].indexOf(String(character))) % SKIN.length];
     const shirt = color(cfg.shirtColor, 0), lower = color(cfg.pantsColor, 8), shoes = color(cfg.shoesColor, 8);
     const hair = color(cfg.hairColor, 8), hijab = color(cfg.hijabColor, 2), accessoryColor = color(cfg.accessoryColor, 4);
     const shirtIndex = Math.max(0, Number(cfg.shirt) || 0), lowerIndex = Math.max(0, Number(cfg.pants) || 0), shoeIndex = Math.max(0, Number(cfg.shoes) || 0);
@@ -49,7 +49,7 @@
       : '<path d="M76 87L88 101" stroke="'+accessoryColor+'" stroke-width="5"/><circle cx="89" cy="103" r="6" fill="'+accessoryColor+'"/>';
     const mood = options.mood || 'idle';
     const walking = options.walking ? ' is-walking' : '';
-    const beard = String(character) === 'Guru Ahmad' ? '<path d="M42 65Q60 89 78 65Q76 93 60 94Q44 93 42 65Z" fill="#49392f" opacity=".9"/>' : '';
+    const beard = '';
     const shirtDetails = shirtIndex === 1 ? '<path d="M60 84V122" stroke="#fff" stroke-width="2" opacity=".65"/><circle cx="64" cy="96" r="2" fill="#fff"/>' : shirtIndex === 2 ? '<path d="M44 86L52 101M76 86L68 101" stroke="#fff" stroke-width="2" opacity=".55"/>' : '';
     const expression = mood === 'bad'
       ? '<path d="M52 68Q60 60 68 68" stroke="#874e43" stroke-width="2.7" fill="none" stroke-linecap="round"/>'
