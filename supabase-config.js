@@ -3,7 +3,7 @@
  */
 window.SHOROF_SUPABASE_CONFIG = {
   url: 'https://otvsebruknytckzziacd.supabase.co',',                 // contoh: https://xxxxxxxx.supabase.co
-  anonKey: '',             // Supabase publishable/anon key (aman untuk browser dengan RLS aktif)
+  anonKey: 'sb_publishable_fk_-P2ulbfn6mDhtjmceiA_tX0_nK_U',             // Supabase publishable/anon key (aman untuk browser dengan RLS aktif)
   vapidPublicKey: '',      // VAPID public key untuk Web Push; private key hanya di Edge Function secrets
   timezone: 'Asia/Jakarta'
 };
