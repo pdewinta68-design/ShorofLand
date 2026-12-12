@@ -16,6 +16,7 @@
   let authMode = 'signin';
   let calendarYear = new Date().getFullYear();
   let lastActivityMap = {};
+  let chatPeers = [], selectedChatPeerId = '', chatCleanup = null, presenceCleanup = null, chatOnlineIds = new Set(), chatRenderToken = 0;
   let profile = readProfile();
   const cloudConfigured = !!window.ShoroCloud?.isConfigured?.();
   if (cloudConfigured) {
@@ -76,6 +77,10 @@
       <button type="button" class="portal-logout" data-portal-action="logout">Keluar</button>`;
   }
   function page(html, view, animate=true) {
+    if(view!=='messages-page'){
+      chatRenderToken++;
+      chatCleanup?.();chatCleanup=null;presenceCleanup?.();presenceCleanup=null;chatOnlineIds=new Set();selectedChatPeerId='';
+    }
     const render = () => { root.innerHTML = html; root.dataset.view = view; if (window.ShoroPlaza && root.querySelector('[data-plaza-world]')) window.ShoroPlaza.mount(root, profile); };
     if (animate && window.ShoroBookTurn) window.ShoroBookTurn.change(render); else render();
     header();
@@ -248,7 +253,7 @@
         <div class="portal-modal-backdrop" data-roster-modal hidden><section class="portal-modal" role="dialog" aria-modal="true" aria-labelledby="plaza-roster-title"><div class="portal-modal-head"><h2 id="plaza-roster-title">Karakter Pendamping Plaza</h2><button type="button" class="portal-modal-close" data-roster-close aria-label="Tutup">×</button></div><p>Karakter berikut adalah NPC pendamping yang tersedia secara lokal, bukan pemain yang sedang online.</p><div class="plaza-roster-grid">${plazaRosterCards()}</div></section></div>
       </div>
       <p class="plaza-hint">Gerakkan avatar dengan tombol panah atau W A S D. Di HP, gunakan tombol arah. Jika sudah dekat pintu rumah permainan, tekan rumah tersebut untuk masuk. NPC akan berjalan menyusuri jalur plaza.</p>
-      <div class="plaza-social-strip" aria-label="Sapaan untuk teman di plaza"><strong>💬 Sapaan teman</strong><div class="plaza-social"><button type="button" data-emote="💬" aria-label="Chat">💬</button><button type="button" data-emote="😊" aria-label="Senyum">😊</button><button type="button" data-emote="👍" aria-label="Jempol">👍</button><button type="button" data-emote="👋" aria-label="Lambaian">👋</button></div></div>
+      <div class="plaza-social-strip" aria-label="Chat antar avatar"><div class="plaza-social-copy"><strong>💬 Chat antar Avatar</strong><small>Kirim pesan langsung kepada siswa lain</small></div><button type="button" class="plaza-chat-launch" data-portal-action="messages">Buka Chat <span>→</span></button><div class="plaza-social" aria-label="Sapaan cepat"><button type="button" data-emote="😊" aria-label="Senyum">😊</button><button type="button" data-emote="👍" aria-label="Jempol">👍</button><button type="button" data-emote="👋" aria-label="Lambaian">👋</button></div></div>
     </section>`;
   }
   function dailyReminderCard(statsData, streak, activeProfile, avatarName) {
@@ -394,17 +399,125 @@
     const list = `<div class="portal-rank-row"><span class="portal-rank-medal">🏅</span><div><strong>${esc(entry.name)}</strong><small>Perkembangan akun pribadimu · Level ${Math.floor((Number(entry.xp)||0)/100)+1}</small></div><b>${Number(entry.xp)||0} XP</b></div>`;
     page(`<div class="portal-action-page"><section class="portal-action-hero"><span class="portal-eyebrow">RUANG PRESTASI PRIBADI</span><h1>🏆 Perkembangan Belajar</h1><p>Halaman ini hanya menampilkan progres akunmu sendiri.</p></section><section class="portal-panel"><div class="portal-section-head"><div><h2>Ringkasan pribadimu</h2><p>XP, level, dan hasil belajarmu.</p></div><a class="portal-secondary" href="#plaza-destinations" data-plaza-nav>Ke rumah permainan →</a></div><div class="portal-rank-list">${list}</div></section><a class="portal-secondary" href="/">← Kembali ke beranda</a></div>`, 'leaderboard-page', animate);
   }
-  const localMessages = [
-    {name:'Ahmad · NPC',icon:'🙂',text:'Assalamu’alaikum! Sudah siap belajar shorof hari ini?'},
-    {name:'Maryam',icon:'🧕',text:'Ayo selesaikan satu tantangan bersama!'},
-    {name:'Bilal',icon:'🧢',text:'Jangan lupa kumpulkan XP dan jaga streak-mu.'}
-  ];
-  function renderMessagesPage(animate=true) {
-    profile = readProfile();
-    if (!profile) return renderLogin(animate);
-    header();
-    const rows = localMessages.map(m=>`<div class="portal-message"><span>${m.icon}</span><div><b>${esc(m.name)}</b><p>${esc(m.text)}</p></div></div>`).join('');
-    page(`<div class="portal-action-page"><section class="portal-action-hero"><span class="portal-eyebrow">RUANG PESAN</span><h1>💬 Pesan & Sapaan</h1><p>Ruang percakapan latihan dengan karakter pendamping (NPC). Pesan tidak dikirim ke siswa lain atau ke internet.</p></section><section class="portal-panel"><div class="portal-message-list" id="portal-message-list">${rows}</div><form class="portal-message-compose" id="portal-message-form"><input id="portal-message-input" maxlength="180" placeholder="Tulis sapaan untuk karakter pendamping…" aria-label="Tulis pesan"><button type="submit">Kirim</button></form></section><a class="portal-secondary" href="/">← Kembali ke beranda</a></div>`, 'messages-page', animate);
+  function chatAvatar(peer) {
+    return avatarSVG({avatar:peer.avatar||'Zaid',avatarCustom:peer.avatar_custom||{}},peer.display_name||'Teman');
+  }
+  function chatTime(value) {
+    const date=new Date(value||Date.now());
+    return Number.isNaN(date.getTime())?'':date.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  }
+  function appendChatMessage(row) {
+    const thread=$('#chat-thread');
+    if(!thread || !row?.id || [...thread.children].some(node=>node.dataset.chatMessage===row.id)) return;
+    const outgoing=row.sender_id===profile?.id;
+    const article=document.createElement('article');
+    article.className=`chat-message ${outgoing?'is-outgoing':'is-incoming'}`;
+    article.dataset.chatMessage=row.id;
+    const bubble=document.createElement('div');bubble.className='chat-message-bubble';
+    const body=document.createElement('p');body.textContent=String(row.body||'');
+    const meta=document.createElement('div');meta.className='chat-message-meta';
+    const time=document.createElement('time');time.textContent=chatTime(row.created_at);
+    meta.append(time);
+    if(outgoing){const status=document.createElement('span');status.textContent=row.read_at?'✓✓':'✓';status.title=row.read_at?'Dibaca':'Terkirim';meta.append(status);}
+    bubble.append(body,meta);article.append(bubble);thread.append(article);
+    thread.scrollTop=thread.scrollHeight;
+  }
+  function renderChatThread(rows) {
+    const thread=$('#chat-thread');if(!thread)return;
+    thread.innerHTML='';
+    if(!rows?.length){
+      const empty=document.createElement('div');empty.className='chat-thread-empty';
+      empty.innerHTML='<span>🌷</span><strong>Mulai percakapan!</strong><p>Kirim salam atau ajak temanmu belajar shorof bersama.</p>';
+      thread.append(empty);return;
+    }
+    rows.forEach(appendChatMessage);
+    thread.scrollTop=thread.scrollHeight;
+  }
+  function renderChatPeerList() {
+    const list=$('#chat-peer-list');if(!list)return;
+    const count=$('#chat-contact-count');if(count)count.textContent=String(chatPeers.length);
+    if(!chatPeers.length){
+      list.innerHTML='<div class="chat-no-peers"><span>🫧</span><strong>Belum ada teman di sini</strong><p>Temanmu akan muncul setelah siswa lain membuat akun ShorofLand.</p></div>';
+      return;
+    }
+    list.innerHTML=chatPeers.map(peer=>{
+      const id=esc(peer.user_id),name=esc(peer.display_name||'Siswa ShorofLand'),unread=Number(peer.unread_count)||0;
+      const online=chatOnlineIds.has(peer.user_id);
+      return `<button type="button" class="chat-peer ${peer.user_id===selectedChatPeerId?'is-selected':''}" data-chat-peer="${id}">
+        <span class="chat-peer-avatar">${chatAvatar(peer)}</span><span class="chat-peer-copy"><strong>${name}</strong><small><i class="chat-status-dot ${online?'is-online':''}"></i>${online?'Sedang online':'Siswa ShorofLand'}</small></span>
+        ${unread?`<span class="chat-unread-count">${unread>99?'99+':unread}</span>`:'<span class="chat-peer-arrow">›</span>'}
+      </button>`;
+    }).join('');
+  }
+  async function refreshChatPeers() {
+    if(!window.ShoroCloud?.isReady?.())return;
+    try{chatPeers=await window.ShoroCloud.listChatStudents();renderChatPeerList();}
+    catch(error){console.warn('[Shorofland] refresh chat contacts:',error);}
+  }
+  async function openChatConversation(peerId) {
+    const peer=chatPeers.find(item=>item.user_id===peerId);
+    if(!peer || !window.ShoroCloud?.isReady?.())return;
+    selectedChatPeerId=peerId;
+    renderChatPeerList();
+    const empty=$('#chat-empty-state'),conversation=$('#chat-active-conversation'),header=$('#chat-peer-header'),thread=$('#chat-thread');
+    if(empty)empty.hidden=true;if(conversation)conversation.hidden=false;
+    if(header)header.innerHTML=`<span class="chat-peer-avatar chat-peer-avatar-large">${chatAvatar(peer)}</span><span><strong>${esc(peer.display_name||'Siswa ShorofLand')}</strong><small>Chat pribadi · hanya kamu dan teman ini</small></span><span class="chat-live-dot" title="Chat realtime"></span>`;
+    if(thread)thread.innerHTML='<div class="chat-loading">Menghubungkan percakapan…</div>';
+    chatCleanup?.();chatCleanup=null;
+    try{
+      chatCleanup=window.ShoroCloud.subscribeChatMessages(peerId,row=>{
+        if(selectedChatPeerId!==peerId)return;
+        appendChatMessage(row);
+        if(row.sender_id!==profile?.id){
+          window.ShoroCloud.markChatRead(peerId).then(refreshChatPeers).catch(error=>console.warn('[Shorofland] mark chat read:',error));
+        }
+      },status=>{
+        const live=$('.chat-live-dot');
+        if(live){live.dataset.state=status==='SUBSCRIBED'?'connected':'connecting';live.title=status==='SUBSCRIBED'?'Terhubung langsung':'Menghubungkan chat…';}
+      });
+      const rows=await window.ShoroCloud.getChatMessages(peerId);
+      if(selectedChatPeerId!==peerId)return;
+      renderChatThread(rows);
+      await window.ShoroCloud.markChatRead(peerId);
+      await refreshChatPeers();
+    }catch(error){
+      if(thread){thread.innerHTML=`<div class="chat-load-error">${esc(error.message||'Percakapan belum dapat dimuat. Pastikan migrasi chat Supabase sudah dijalankan.')}</div>`;}
+    }
+  }
+  async function renderMessagesPage(animate=true, preferredPeerId='') {
+    profile=readProfile();
+    if(!profile)return renderLogin(animate);
+    chatCleanup?.();chatCleanup=null;presenceCleanup?.();presenceCleanup=null;chatOnlineIds=new Set();chatPeers=[];selectedChatPeerId='';
+    const token=++chatRenderToken;
+    page(`<div class="portal-action-page chat-page">
+      <section class="portal-action-hero chat-hero"><span class="portal-eyebrow">RUANG TEMAN SHOROFLAND</span><h1>💬 Chat Antar Avatar</h1><p>Sapa teman, berbagi semangat, dan belajar bersama. Pesan pribadi hanya dapat dibaca oleh pengirim dan penerimanya.</p></section>
+      <section class="chat-workspace">
+        <aside class="chat-contact-panel"><div class="chat-contact-heading"><div><h2>Teman Belajar</h2><p>Pilih avatar untuk memulai chat.</p></div><span id="chat-contact-count" class="chat-contact-count">…</span></div>
+          <div id="chat-peer-list" class="chat-peer-list"><div class="chat-loading">Memuat daftar teman…</div></div>
+        </aside>
+        <section class="chat-dialog-panel" aria-label="Percakapan pribadi">
+          <div id="chat-empty-state" class="chat-empty-state"><span class="chat-empty-art">💌</span><h2>Ruang ngobrolmu</h2><p>Pilih salah satu avatar di sebelah kiri untuk mulai mengirim pesan.</p><div class="chat-empty-chips"><span>😊 Saling menyapa</span><span>📚 Belajar bersama</span><span>✨ Berbagi semangat</span></div></div>
+          <div id="chat-active-conversation" hidden><div id="chat-peer-header" class="chat-dialog-header"></div><div id="chat-thread" class="chat-thread" aria-live="polite"></div>
+            <form id="chat-compose-form" class="chat-compose"><textarea id="chat-compose-input" maxlength="500" rows="2" placeholder="Tulis pesan untuk temanmu…" aria-label="Tulis pesan" required></textarea><button type="submit"><span>Kirim</span> <b>➤</b></button></form>
+            <p class="chat-privacy-note">🔒 Percakapan ini bersifat pribadi antara dua siswa.</p>
+          </div>
+        </section>
+      </section>
+      <a class="portal-secondary" href="/">← Kembali ke beranda</a>
+    </div>`, 'messages-page', animate);
+    if(!window.ShoroCloud?.isReady?.()){
+      const list=$('#chat-peer-list');if(list)list.innerHTML='<div class="chat-load-error">Fitur chat memerlukan koneksi akun siswa melalui Supabase.</div>';
+      return;
+    }
+    try{
+      presenceCleanup=window.ShoroCloud.subscribeChatPresence(ids=>{chatOnlineIds=new Set(ids||[]);renderChatPeerList();});
+      chatPeers=await window.ShoroCloud.listChatStudents();
+      if(token!==chatRenderToken)return;
+      renderChatPeerList();
+      if(preferredPeerId && chatPeers.some(peer=>peer.user_id===preferredPeerId)) await openChatConversation(preferredPeerId);
+    }catch(error){
+      const list=$('#chat-peer-list');if(list)list.innerHTML=`<div class="chat-load-error">${esc(error.message||'Daftar teman belum dapat dimuat. Jalankan migrasi chat di Supabase terlebih dahulu.')}</div>`;
+    }
   }
   async function renderSettingsPage(animate=true) {
     profile=readProfile(); if(!profile) return renderLogin(animate); header();
@@ -441,6 +554,8 @@
       card?.remove();
       return;
     }
+    const chatPeerButton=event.target.closest('[data-chat-peer]');
+    if(chatPeerButton){event.preventDefault();openChatConversation(chatPeerButton.dataset.chatPeer);return;}
     const portalAction = event.target.closest('[data-portal-action]');
     if (portalAction) {
       const action = portalAction.dataset.portalAction;
@@ -480,17 +595,17 @@
   });
   document.addEventListener('submit', async event => {
     const form=event.target;
-    if(form.id!=='portal-message-form')return;
+    if(form.id!=='chat-compose-form')return;
     event.preventDefault();
-    const input=document.getElementById('portal-message-input'),value=String(input?.value||'').trim();if(!value)return;
-    const list=document.getElementById('portal-message-list');
-    if(list){
-      const item=document.createElement('div');item.className='portal-message';const icon=document.createElement('span');icon.textContent='🙂';
-      const body=document.createElement('div'),name=document.createElement('b');name.textContent=profile?.name||'Pemain';const msg=document.createElement('p');msg.textContent=value;body.append(name,msg);item.append(icon,body);list.append(item);list.scrollTop=list.scrollHeight;
-      const reply=document.createElement('div');reply.className='portal-message';const replyIcon=document.createElement('span');replyIcon.textContent='🧑‍🏫';
-      const replyBody=document.createElement('div'),replyName=document.createElement('b');replyName.textContent='Ahmad · NPC';const replyText=document.createElement('p');replyText.textContent='Terima kasih sudah menyapa! Yuk lanjutkan petualangan belajarmu.';replyBody.append(replyName,replyText);reply.append(replyIcon,replyBody);list.append(reply);list.scrollTop=list.scrollHeight;
-    }
-    input.value='';
+    const input=$('#chat-compose-input'),value=String(input?.value||'').trim(),peerId=selectedChatPeerId;
+    if(!value||!peerId)return;
+    const button=form.querySelector('button');if(button)button.disabled=true;
+    try{
+      const row=await window.ShoroCloud.sendChatMessage(peerId,value);
+      appendChatMessage(row);input.value='';
+    }catch(error){
+      const thread=$('#chat-thread');if(thread){const note=document.createElement('div');note.className='chat-load-error';note.textContent=error.message||'Pesan belum dapat dikirim.';thread.append(note);thread.scrollTop=thread.scrollHeight;}
+    }finally{if(button)button.disabled=false;input?.focus();}
   });
   document.addEventListener('change', async event => {
     const input=event.target.closest('[data-notif-pref]');if(!input)return;

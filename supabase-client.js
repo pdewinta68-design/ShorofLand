@@ -8,7 +8,7 @@
   const PROFILE_KEY = 'shorofland-profile-v1';
   const RECORDS_KEY = 'shorofland-student-records-v1';
   const TZ = cfg.timezone || 'Asia/Jakarta';
-  let client = null, activeProfile = null, syncTimer = 0, lastSynced = '', storeBound = false;
+  let client = null, activeProfile = null, syncTimer = 0, lastSynced = '', storeBound = false, activeChatChannel = null, activePresenceChannel = null;
   const gameNames = {
     g0:'shighat_match', sh1:'shighat_express', sh2:'shighat_express', g1:'wazan_puzzle',
     g2:'tebak_bina', g3:'word_builder', g4:'wazan_explorer', g5:'tashrif_lab',
@@ -145,6 +145,8 @@
     return {user:data.user,session:data.session,needsEmailConfirmation:!data.session};
   }
   async function signOut() {
+    if (client && activeChatChannel) { try { await client.removeChannel(activeChatChannel); } catch (_) {} activeChatChannel = null; }
+    if (client && activePresenceChannel) { try { await client.removeChannel(activePresenceChannel); } catch (_) {} activePresenceChannel = null; }
     // Remove this account's device subscription before another learner uses the same browser.
     if(client && activeProfile?.id){try{await disablePush();}catch(error){console.warn('[Shorofland] push cleanup on sign out:',error.message);}}
     if (client) { const {error}=await client.auth.signOut(); if(error) console.warn('[Shorofland] sign out:',error.message); }
@@ -263,6 +265,83 @@
     if(endpoint){const {error}=await client.from('shorof_push_subscriptions').delete().eq('endpoint',endpoint);if(error)throw error;}
     await saveNotificationPreferences({push_enabled:false}); return true;
   }
+  // Private one-to-one student chat. RLS ensures only sender and recipient can read a message.
+  async function listChatStudents() {
+    if(!client || !activeProfile?.id) throw new Error('Masuk dengan akun siswa untuk membuka chat.');
+    const {data,error}=await client.rpc('shorof_chat_students');
+    if(error) throw error;
+    return Array.isArray(data)?data:[];
+  }
+  async function getChatMessages(peerId) {
+    if(!client || !activeProfile?.id) throw new Error('Masuk dengan akun siswa untuk membuka chat.');
+    const me=activeProfile.id, peer=String(peerId||'');
+    if(!peer || peer===me) throw new Error('Pilih teman chat yang valid.');
+    const filter=`and(sender_id.eq.${me},recipient_id.eq.${peer}),and(sender_id.eq.${peer},recipient_id.eq.${me})`;
+    const {data,error}=await client.from('shorof_chat_messages')
+      .select('id,sender_id,recipient_id,body,created_at,read_at')
+      .or(filter).order('created_at',{ascending:true}).limit(150);
+    if(error) throw error;
+    return data||[];
+  }
+  async function sendChatMessage(peerId, body) {
+    if(!client || !activeProfile?.id) throw new Error('Masuk dengan akun siswa untuk mengirim pesan.');
+    const recipient=String(peerId||''), message=String(body||'').trim();
+    if(!recipient || recipient===activeProfile.id) throw new Error('Pilih teman chat terlebih dahulu.');
+    if(!message || message.length>500) throw new Error('Pesan harus berisi 1–500 karakter.');
+    const {data,error}=await client.from('shorof_chat_messages')
+      .insert({sender_id:activeProfile.id,recipient_id:recipient,body:message})
+      .select('id,sender_id,recipient_id,body,created_at,read_at').single();
+    if(error) throw error;
+    return data;
+  }
+  async function markChatRead(peerId) {
+    if(!client || !activeProfile?.id || !peerId) return false;
+    const {error}=await client.from('shorof_chat_messages').update({read_at:new Date().toISOString()})
+      .eq('sender_id',String(peerId)).eq('recipient_id',activeProfile.id).is('read_at',null);
+    if(error) throw error;
+    return true;
+  }
+  function subscribeChatMessages(peerId, onMessage, onStatus) {
+    if(!client || !activeProfile?.id) throw new Error('Masuk dengan akun siswa untuk mengaktifkan chat.');
+    if(activeChatChannel) { try { client.removeChannel(activeChatChannel); } catch (_) {} activeChatChannel=null; }
+    const me=activeProfile.id, peer=String(peerId||'');
+    if(!peer || peer===me) throw new Error('Pilih teman chat yang valid.');
+    const channel=client.channel(`shorof-chat-${me}-${peer}-${Date.now()}`)
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'shorof_chat_messages',filter:`recipient_id=eq.${me}`},payload=>{
+        const row=payload?.new;if(row?.sender_id===peer && row?.recipient_id===me) onMessage?.(row);
+      })
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'shorof_chat_messages',filter:`sender_id=eq.${me}`},payload=>{
+        const row=payload?.new;if(row?.sender_id===me && row?.recipient_id===peer) onMessage?.(row);
+      })
+      .subscribe(status=>onStatus?.(status));
+    activeChatChannel=channel;
+    return () => {
+      if(activeChatChannel===channel) activeChatChannel=null;
+      try { client?.removeChannel(channel); } catch (_) {}
+    };
+  }
+  function subscribeChatPresence(onChange, onStatus) {
+    if(!client || !activeProfile?.id) throw new Error('Masuk dengan akun siswa untuk melihat teman yang online.');
+    if(activePresenceChannel) { try { client.removeChannel(activePresenceChannel); } catch (_) {} activePresenceChannel=null; }
+    const me=activeProfile.id;
+    const channel=client.channel('shorof-student-chat-presence',{config:{presence:{key:me}}})
+      .on('presence',{event:'sync'},()=>{
+        const state=channel.presenceState?.()||{};
+        onChange?.(Object.keys(state));
+      })
+      .subscribe(async status=>{
+        onStatus?.(status);
+        if(status==='SUBSCRIBED'){
+          try{await channel.track({user_id:me,display_name:activeProfile.name,online_at:new Date().toISOString()});}
+          catch(error){console.warn('[Shorofland] chat presence track:',error);}
+        }
+      });
+    activePresenceChannel=channel;
+    return () => {
+      if(activePresenceChannel===channel) activePresenceChannel=null;
+      try { client?.removeChannel(channel); } catch (_) {}
+    };
+  }
   function bindStore() {
     const store=window.ShoroStudentStore;
     if(!store || storeBound) return;
@@ -307,7 +386,8 @@
     isConfigured:()=>validConfig&&!!window.supabase?.createClient,isReady:()=>!!client,init,client:()=>client,activeProfile:()=>activeProfile,
     restoreSession,signIn,signUpStudent,signOut,getMyProfile,importLegacyProgress,
     recordAnswer,queueProgressSync,getActivityYear,jakartaDateKey,dayDistance,
-    getNotificationPreferences,saveNotificationPreferences,enablePush,disablePush,getGameId
+    getNotificationPreferences,saveNotificationPreferences,enablePush,disablePush,getGameId,
+    listChatStudents,getChatMessages,sendChatMessage,markChatRead,subscribeChatMessages,subscribeChatPresence
   };
   if(validConfig&&window.supabase?.createClient) init();
 })();
